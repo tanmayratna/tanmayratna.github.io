@@ -694,13 +694,14 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const tick = t => {
       const dt = Math.min((t - last) / 1000, .05); last = t;
       if (held && clampHold && fine && scrollY > st.end + 1) toEnd();
-      const gap = target - pos, cap = (held ? HOLD_FPS : FPS) * pace(pos) * dt;
+      // the story always comes to rest on a whole frame, so a paused scroll never shows two frames blended
+      const goal = Math.round(target), gap = goal - pos, cap = (held ? HOLD_FPS : FPS) * pace(pos) * dt;
       let step = gap * (1 - Math.exp(-dt / GLIDE));
       if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
-      pos += step; if (Math.abs(target - pos) < .02) pos = target;
+      pos += step; if (Math.abs(goal - pos) < .02) pos = goal;
       draw(pos); zoom(pos / (N - 1));
-      if (held && (pos >= Math.min(target, N - 1) - .5 || t - held > 7000)) release();
-      raf = pos === target && !held ? 0 : requestAnimationFrame(tick);
+      if (held && (pos >= Math.min(goal, N - 1) - .5 || t - held > 7000)) release();
+      raf = pos === goal && !held ? 0 : requestAnimationFrame(tick);
     };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
