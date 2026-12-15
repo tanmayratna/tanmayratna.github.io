@@ -158,8 +158,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .cup{position:absolute;z-index:3;left:0;top:6px;width:32px;height:44px;margin:-24px 0 0 -16px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px rgba(90,50,20,.18))}
 .cup img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0}.cup img:first-child{opacity:1}
 .step{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:0 0 clamp(60px,8vw,110px) clamp(48px,6vw,80px)}
-/* each job is a tea biscuit on the line: pale and grey until the glass reaches it, then full colour */
-.step .pin{position:absolute;left:-1px;top:3px;width:26px;height:26px;background:url(pop/cookie.webp?v=35) center/contain no-repeat;filter:grayscale(1) brightness(1.08);opacity:.42;transition:filter 500ms var(--ease-out),opacity 500ms var(--ease-out),scale 500ms var(--ease-out)}
+/* each job is a glucose biscuit on the line: pale and grey until the glass reaches it, then full colour */
+.step .pin{position:absolute;z-index:2;left:-4px;top:0;width:32px;height:32px;background:url(pop/biscuit.webp?v=35) center/contain no-repeat;filter:grayscale(1) brightness(1.08);opacity:.42;transition:filter 500ms var(--ease-out),opacity 500ms var(--ease-out),scale 500ms var(--ease-out)}
 .step.on .pin{filter:none;opacity:1;scale:1.06}
 .step .txt{align-self:start}
 .co-row{display:flex;align-items:center;gap:12px}
