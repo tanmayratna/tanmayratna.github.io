@@ -74,27 +74,27 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero h1{font-size:clamp(52px,8.6vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em}
 .hero h1 .w.accent{color:var(--blue)}
-.hero h1.fly .w.accent{transform-origin:0 50%;will-change:transform;backface-visibility:hidden;position:relative;z-index:41}
+.hero h1.fly .grp{transform-origin:0 50%;will-change:transform;backface-visibility:hidden;position:relative;z-index:41}
 .hero h1.fly .w:not(.accent){will-change:opacity,transform}
-.logo-word{display:inline-block}
+.logo-word{display:inline-block;letter-spacing:-.05em}
+.logo-word .lw-name{display:inline-block;color:var(--blue)}
 .logo.docking .logo-word{opacity:0}
 .hero .lede{color:var(--grey);font-size:clamp(17px,1.45vw,19.5px);max-width:40ch;margin-top:16px}
 .rot{display:inline-block;color:var(--ink);font-weight:500;transition:opacity 300ms var(--ease-out),filter 300ms var(--ease-out),transform 300ms var(--ease-out)}
 .rot.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .stage{position:relative;width:100vw;margin:clamp(28px,4vw,52px) 0 0 calc(50% - 50vw)}
-.stage .shot{position:relative;width:min(100vw,calc((100svh - 40px) * 16 / 9));aspect-ratio:16/9;margin:0 auto;--bh:clamp(40px,5.6vw,92px)}
+.stage .shot{position:relative;width:100vw;height:min(56.25vw,100svh);margin:0;--bh:clamp(40px,5.6vw,92px)}
 .stage .shot .clip{position:absolute;inset:0;overflow:hidden;background:#efe2d2}
-.stage .shot canvas,.stage .shot .poster{transform-origin:52% 4%;transform:scale(1.1);will-change:transform;backface-visibility:hidden}
+.stage .shot canvas,.stage .shot .poster{transform-origin:52% 50%;transform:none;will-change:transform;backface-visibility:hidden}
 .stage .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .brush{position:absolute;left:0;width:100%;height:var(--bh);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:none;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=20)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.36);background-image:url(brush/right.webp?v=20)}
-@media (min-aspect-ratio:16/9) and (min-width:901px){.stage .brush.side{display:block}}
-.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 58%}
+.stage .brush.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=21)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.36);background-image:url(brush/right.webp?v=21)}
+.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
 .stage .hint.gone{opacity:0}
@@ -260,7 +260,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 <body id="top">
 
 <header class="top">
-  <a class="logo" href="#top" aria-label="Tanmay, back to top"><img src="scenes/face.webp" alt=""><span class="logo-word">tanmay</span></a>
+  <a class="logo" href="#top" aria-label="Tanmay, back to top"><img src="scenes/face.webp" alt=""><span class="logo-word"><span class="lw-name">Tanmay</span><span class="lw-dot">.</span></span></a>
   <nav class="nav" aria-label="Sections">
     <a href="#work" data-nav="work">Work</a>
     <a href="#story" data-nav="story">Journey</a>
@@ -279,7 +279,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       <h1 data-split data-accent="Tanmay">Hi, I'm Tanmay.</h1>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=20" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=21" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -513,11 +513,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   document.querySelectorAll('.reveal,.split,.stage').forEach(el => io.observe(el));
 
   // the name glides up into the header logo as you scroll
-  const nh = document.querySelector('.hero h1'), acc = nh && nh.querySelector('.w.accent');
+  const nh = document.querySelector('.hero h1'), acc = nh && (nh.querySelector('.grp') || nh.querySelector('.w.accent'));
   const logo = document.querySelector('.logo'), lw = logo && logo.querySelector('.logo-word');
   if (nh && acc && lw && !reduce) {
     nh.classList.add('fly'); logo.classList.add('docking');
-    const rest = [...nh.querySelectorAll('.w:not(.accent)')];
+    const rest = [...nh.querySelectorAll('.w')].filter(w => !acc.contains(w));
     const rgb = c => (c.match(/[\d.]+/g) || [0,0,0]).slice(0,3).map(Number);
     let m = null, pp = -1, last = '';
     const measure = () => {
@@ -541,7 +541,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       const key = tx.toFixed(1) + ty.toFixed(1) + sc.toFixed(4) + k.toFixed(3) + col + p.toFixed(3);
       if (key === last) return; last = key;
       acc.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      acc.style.opacity = (1 - k).toFixed(3); acc.style.color = 'rgb(' + col + ')';
+      acc.style.opacity = (1 - k).toFixed(3);
       lw.style.opacity = k.toFixed(3);
       const f = Math.max(0, 1 - p / .45).toFixed(3);
       rest.forEach(w => { w.style.opacity = f; });
@@ -588,11 +588,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       want = i; let k = i; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--;
       const im = imgs[k]; if (!im || !im.complete || !im.naturalWidth || k === cur) return;
       cur = k; const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = innerWidth <= 900 ? .46 : .55, fy = .58;
+      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = innerWidth <= 900 ? .46 : .55, fy = innerWidth <= 900 ? .58 : .5;
       ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), Math.min(0, Math.max(ch - h, ch * fy - h * fy)), w, h);
       shot.classList.add('live');
     };
-    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=20'; imgs[i] = im; });
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=21'; imgs[i] = im; });
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       // no scroll story: show the wave
       hint.remove(); cv.style.transform = shot.querySelector('.poster').style.transform = 'none'; load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
@@ -610,7 +610,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const hold = () => { if (held) return; held = performance.now(); ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, opts)); };
     const release = () => { if (!held) return; held = 0; ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, stop, opts)); };
     let st; const poster = shot.querySelector('.poster');
-    const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .1 * (1 - e)).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
+    const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .06 * e).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
     const tick = t => {
       const dt = Math.min((t - last) / 1000, .05); last = t;
       if (held && scrollY > st.end + 1) scrollTo({ top: st.end, behavior: 'instant' });
