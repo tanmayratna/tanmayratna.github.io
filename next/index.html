@@ -645,7 +645,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     // If a fast flick leaves the pin before the wave, the page holds at the pin's end and finishes quickly.
     const FPS = 12, HOLD_FPS = 12, GLIDE = .12;
     // the opening 2.5s always plays at the video's pace; after it the limit eases up to 3x over the next second of story
-    const pace = p => { const k = Math.min(1, Math.max(0, (p - 30) / 12)); return 1 + 2 * k * k * (3 - 2 * k); };
+    const pace = p => { const k = Math.min(1, Math.max(0, (p - 30) / 10)); return 1 + 2.5 * k * k * (3 - 2 * k); };
     let target = 0, pos = 0, last = 0, raf = 0, held = 0, ready = false;
     const keys = new Set([' ', 'ArrowDown', 'PageDown', 'End', 'Spacebar']);
     const stop = e => { if (e.type !== 'keydown' || keys.has(e.key)) e.preventDefault(); };
