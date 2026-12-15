@@ -78,10 +78,14 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .rot.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .stage{position:relative;margin:clamp(40px,6vw,64px) auto 0}
-.stage .shot{position:relative;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;aspect-ratio:3/2;max-height:78vh;width:100%;background:#efe7da;
+.stage .shot{position:relative;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;aspect-ratio:16/9;max-height:78vh;width:100%;margin:0 auto;background:#efe2d2;
   clip-path:inset(6% 9% 0 9% round 30px);transition:clip-path 1400ms var(--ease-io)}
 .stage.in .shot{clip-path:inset(0 0 0 0 round 30px)}
-.stage .shot img{width:100%;height:100%;object-fit:cover;object-position:40% 45%;transform:scale(var(--z,1.08));transition:transform 120ms linear;will-change:transform}
+.stage .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.stage .shot.live .poster{visibility:hidden}
+.stage .hint{position:absolute;left:50%;bottom:clamp(12px,2.2vw,22px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
+.stage .hint.gone{opacity:0}
 .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   font:500 14px/1 var(--body);color:var(--ink-2);box-shadow:0 12px 24px -14px rgba(30,20,0,.4),0 0 0 1px rgba(255,255,255,.6);
   opacity:0;transform:translateY(10px);translate:var(--mx,0px) var(--my,0px);transition:opacity 700ms var(--ease-out) var(--d,0ms),transform 700ms var(--ease-out) var(--d,0ms),translate 600ms var(--ease-out) 0ms}
@@ -206,7 +210,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 @media (max-width:900px){
   .nav{display:none}
   .stage .shot{aspect-ratio:4/5;max-height:none}
-  .stage .shot img{object-position:30% 50%}
+  .stage .shot .poster{object-position:52% 50%}
   .chip.city{display:none}
   .step{grid-template-columns:1fr;padding-left:44px;gap:20px}
   .folders .gap{height:10vh}
@@ -235,7 +239,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important;scroll-behavior:auto!important}
   .split .l,.reveal,.chip,.step .txt,.step figure,.step .minis,.ch{transform:none!important;filter:none!important;opacity:1!important}
-  .stage .shot{clip-path:none!important}.stage .shot img,.step .img img,.folder .pic img,.frame .ph img{transform:none!important}
+  .stage .shot{clip-path:none!important}.step .img img,.folder .pic img,.frame .ph img{transform:none!important}
 }
 </style>
 </head>
@@ -267,11 +271,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot"><img id="heroimg" src="scenes/hero.webp" alt="A clay figure of a designer waving from a desk by a window, with a laptop, a sketchbook of phone screens and a glass of tea" fetchpriority="high"></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
       <span class="chip now" style="--d:700ms" data-depth="10"><span class="dot"></span>Now at Infosys Finacle</span>
       <span class="chip time" style="--d:820ms" data-depth="14">Delhi · <span id="clock">--:--</span></span>
       <span class="chip city" style="--d:940ms" data-depth="8">UI/UX designer</span>
-      <figcaption class="cap"><b>Fig. 01</b><span>A usual morning, mid-wireframe. <em>Stand-in character for now.</em></span></figcaption>
+      <figcaption class="cap"><b>Fig. 01</b><span>Chai first, then hello.</span></figcaption>
     </figure>
   </div>
 </section>
@@ -475,6 +479,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   <div class="base"><span>Tanmay Ratna · Delhi, India</span><a href="#top">Back to the start ↑</a></div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -524,6 +530,38 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     stage.addEventListener('pointerleave', () => chips.forEach(c => { c.style.setProperty('--mx','0px'); c.style.setProperty('--my','0px'); }));
   }
 
+
+  // hero: a short chai story drawn frame by frame on a canvas, tied to scroll
+  (() => {
+    const N = 91, pad = n => String(n).padStart(3, '0');
+    const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d'), hint = document.getElementById('hint');
+    const imgs = new Array(N); let cur = -1, want = 0;
+    const size = () => { const r = shot.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1; draw(want); };
+    const draw = i => {
+      want = i; let k = i; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--;
+      const im = imgs[k]; if (!im || !im.complete || !im.naturalWidth || k === cur) return;
+      cur = k; const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55;
+      ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), (ch - h) / 2, w, h);
+      shot.classList.add('live');
+    };
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp'; imgs[i] = im; });
+    if (reduce || !window.gsap || !window.ScrollTrigger) {
+      // no scroll story: show the wave
+      hint.remove(); load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    load(0).then(size);
+    // load the rest in order, a few at a time
+    (async () => { const q = [...Array(N).keys()].slice(1); const run = async () => { while (q.length) await load(q.shift()); }; await Promise.all([run(), run(), run(), run()]); draw(want); })();
+    const state = { f: 0 };
+    gsap.to(state, { f: N - 1, ease: 'none', snap: 'f',
+      scrollTrigger: { trigger: '#stage', start: 'center center', end: '+=' + Math.round(innerHeight * 1.6), pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: st => hint.classList.toggle('gone', st.progress > .02) },
+      onUpdate: () => draw(Math.round(state.f)) });
+    addEventListener('resize', size);
+  })();
+
   // about: one photo that changes with the chapter you're reading
   const chs = [...document.querySelectorAll('.ch')], aimgs = [...document.querySelectorAll('#aboutph img')], aticks = [...document.querySelectorAll('#aboutticks i')];
   let achap = -1;
@@ -533,7 +571,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   const cb = document.getElementById('chaibtn'), cc = document.getElementById('chaicount');
   cb.addEventListener('click', () => { cc.textContent = +cc.textContent + 1; cc.classList.add('bump'); setTimeout(() => cc.classList.remove('bump'), 200); });
 
-  const heroimg = document.getElementById('heroimg');
   const journey = document.getElementById('journey'), railfill = document.getElementById('railfill');
   const steps = [...journey.querySelectorAll('.step')];
   const folders = [...document.querySelectorAll('.folder')];
@@ -544,7 +581,6 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     ticking = false;
     const vh = innerHeight;
     // hero picture settles from a slight zoom as you scroll
-    if (!reduce) { const r = stage.getBoundingClientRect(); const p = Math.min(1, Math.max(0, 1 - r.top / vh)); heroimg.style.setProperty('--z', (1.08 - p*.08).toFixed(4)); }
     // journey line
     const jr = journey.getBoundingClientRect(), line = vh * .55;
     const jp = Math.min(1, Math.max(0, (line - jr.top) / jr.height));
