@@ -78,6 +78,33 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .hero h1 > .w{font-family:'Caveat','Segoe Print',cursive;font-size:.6em;font-weight:600;letter-spacing:0;color:var(--blue);line-height:1.1}
 .hero h1 .grp{display:block;margin-top:-.04em}
 .hero h1 .grp .w{color:#000}
+/* handwritten side notes around the name: same Caveat hand, grey, thin pen strokes */
+.hero .intro{position:relative}
+.hn{position:absolute;inset:0;--e:clamp(64px,8.6vw,128px);pointer-events:none;color:#26262a}
+.hn .nt{position:absolute;font:600 clamp(18px,1.6vw,25px)/1.15 'Caveat','Segoe Print',cursive;white-space:nowrap;letter-spacing:.005em;opacity:0;translate:0 5px;transition:opacity .7s cubic-bezier(.22,1,.36,1) var(--d,0ms),translate .7s cubic-bezier(.22,1,.36,1) var(--d,0ms)}
+.hn svg{position:absolute;overflow:visible}
+.hn path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.65,0,.35,1) var(--d,0ms)}
+.hn.on .nt{opacity:1;translate:0 0}.hn.on path{stroke-dashoffset:0}
+.hn .nl{right:calc(50% + var(--e) * 2.5);top:calc(var(--e) * .36);rotate:-6deg}
+.hn .al{left:calc(50% - var(--e) * 2.5);top:calc(var(--e) * .5);width:calc(var(--e) * .6);height:calc(var(--e) * .62)}
+.hn .ss{left:calc(50% + var(--e) * 2.7);top:calc(var(--e) * -.05);width:calc(var(--e) * .62);height:calc(var(--e) * .62)}
+.hn .fin{display:inline-block;height:1.02em;width:auto;vertical-align:-.2em;margin-left:.2em}
+.hn .nr{left:calc(50% + var(--e) * 1.45);top:calc(var(--e) * 2.02);rotate:-3deg}
+.hn .ar{left:calc(50% + var(--e) * 1.02);top:calc(var(--e) * 1.93);width:calc(var(--e) * .4);height:calc(var(--e) * .22)}
+.hn .nl,.hn .nr{display:inline-flex;align-items:center;gap:.3em}
+.hn .nr .tx{display:block;line-height:1.12;text-align:left}
+.hn .nt .dd{position:relative;flex:none;width:2.6em;height:2.6em}
+.hn path.tf{fill:var(--t);stroke:none;stroke-dasharray:none;opacity:0;transition:opacity .6s ease var(--d,0ms)}
+.hn.on path.tf{opacity:1}
+@media (max-width:999px){
+  .hn{position:static;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:14px}
+  .hn svg{display:none}
+  .hn .nt{position:static;rotate:none;font-size:clamp(17px,4.6vw,21px);white-space:normal;text-align:left}
+  .hn .nt .dd{display:block;width:1.9em;height:1.9em}
+  .hn .ss{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hn .nt,.hn path,.hn path.tf{transition:none}}
+
 /* letters of the name swap for a picture on hover */
 .pc{display:inline-block;position:relative;width:var(--w,auto);transition:width .38s cubic-bezier(.22,.8,.28,1)}
 .pg{display:inline-block;font-style:normal;transform-origin:50% 62%;transition:opacity .15s linear,transform .24s cubic-bezier(.22,.8,.28,1)}
@@ -105,8 +132,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=31)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=31)}
+.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=36)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=36)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -123,11 +150,17 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 /* ---------- 02 journey (line fills as you scroll) ---------- */
 .journey-sec{padding:clamp(80px,10vw,130px) 0 clamp(40px,6vw,80px)}
 .journey{position:relative;margin-top:clamp(40px,6vw,70px)}
-.rail{position:absolute;left:11px;top:6px;bottom:0;width:2px;background:var(--line);border-radius:2px}
-.rail b{position:absolute;inset:0;background:var(--blue);transform-origin:top;transform:scaleY(0);border-radius:2px}
+.rail{position:absolute;left:0;top:6px;width:24px;overflow:visible}
+.rail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rail .rb{stroke:#dcdce3;stroke-width:2}
+.rail .rf{stroke:#b5713a;stroke-width:2.4}
+/* the chai glass rides the head of the line and fills up from your first job to your latest */
+.cup{position:absolute;z-index:3;left:0;top:6px;width:32px;height:44px;margin:-24px 0 0 -16px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px rgba(90,50,20,.18))}
+.cup img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0}.cup img:first-child{opacity:1}
 .step{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:0 0 clamp(60px,8vw,110px) clamp(48px,6vw,80px)}
-.step .pin{position:absolute;left:4px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line-2);transition:background 400ms var(--ease-out),border-color 400ms var(--ease-out),scale 400ms var(--ease-out)}
-.step.on .pin{background:var(--blue);border-color:var(--blue);scale:1.1}
+/* each job is a glucose biscuit on the line: pale and grey until the glass reaches it, then full colour */
+.step .pin{position:absolute;z-index:2;left:-4px;top:0;width:32px;height:32px;background:url(pop/biscuit.webp?v=36) center/contain no-repeat;filter:grayscale(1) contrast(.9);opacity:.6;transition:filter 500ms var(--ease-out),opacity 500ms var(--ease-out),scale 500ms var(--ease-out)}
+.step.on .pin{filter:none;opacity:1;scale:1.06}
 .step .txt{align-self:start}
 .co-row{display:flex;align-items:center;gap:12px}
 .co{width:46px;height:46px;border-radius:13px;flex:none;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:0 0 0 1px var(--line-2),0 8px 18px -12px rgba(20,20,40,.35)}
@@ -216,9 +249,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
 .end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=31) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=36) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=31)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=36)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -294,9 +327,16 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   <div class="wrap">
     <div class="intro">
       <h1 data-split data-accent="Tanmay">Hi, I'm Tanmay.</h1>
+      <div class="hn" id="hn" aria-hidden="true">
+        <span class="nt nl" style="--d:0ms"><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:700ms;--t:#ffcd9c" transform="translate(2 2)" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:0ms" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:250ms" d="M48 46C44 46 41 48 40 54"/><path pathLength="1" style="--d:350ms" d="M16 26C19 21 21 31 24 26C27 21 29 31 32 26C33 24 35 24 36 26"/><path pathLength="1" style="--d:450ms" d="M16 36C22 35 27 35 31 36"/><path pathLength="1" style="--d:500ms" d="M57 5C59 3 62 6 61 8L44 33L37 37L39 30L57 5Z"/><path pathLength="1" style="--d:650ms" d="M54 9L59 12"/></svg><span>product designer</span></span>
+        <svg class="al" viewBox="0 0 100 100"><path pathLength="1" style="--d:150ms" d="M3 15C17 7 34 6 42 17C50 28 45 42 34 40C23 38 27 23 40 24C56 25 70 44 79 65C83 75 86 83 89 91"/><path pathLength="1" style="--d:900ms" d="M77 85C81 87 85 90 89 92C90 88 91 83 92 79"/></svg>
+        <svg class="ar" viewBox="0 0 60 30"><path pathLength="1" style="--d:450ms" d="M3 4C9 2 12 12 19 11C26 10 27 19 35 19C42 19 46 24 56 26"/></svg>
+        <span class="nt nr" style="--d:550ms"><span class="tx">currently designing<br>banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=36" alt="Infosys Finacle" width="132" height="22"></span><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:1250ms;--t:#b7cfff" transform="translate(2 2)" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:600ms" d="M21 6C29 5 37 5 44 6C47 6 48 8 48 11C49 25 49 40 48 54C48 57 46 58 43 58C35 59 28 59 21 58C18 58 16 57 16 54C15 40 15 25 16 11C16 8 18 6 21 6Z"/><path pathLength="1" style="--d:850ms" d="M28 11C31 11 33 11 36 11"/><path pathLength="1" style="--d:900ms" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:1000ms" d="M22 27C29 27 36 27 43 27"/><path pathLength="1" style="--d:1080ms" d="M26 31.5C27.5 31.5 29 31.5 30 31.5"/><path pathLength="1" style="--d:1120ms" d="M29 52C31 52 33 52 35 52"/></svg></span>
+        <svg class="ss" viewBox="0 0 64 64"><path class="tf" style="--d:800ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path class="tf" style="--d:880ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path class="tf" style="--d:960ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/><path pathLength="1" style="--d:300ms" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path pathLength="1" style="--d:380ms" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path pathLength="1" style="--d:460ms" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/></svg>
+      </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=31" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=36" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -374,7 +414,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     <p class="sub reveal" style="--d:200ms">Four years, five places. Keep scrolling and the line catches up.</p>
 
     <div class="journey" id="journey">
-      <div class="rail" aria-hidden="true"><b id="railfill"></b></div>
+      <svg class="rail" id="rail" aria-hidden="true"><path class="rb" id="railbase"/><path class="rf" id="railfill"/></svg>
+      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=36" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=36" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=36" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=36" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=36" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=36" alt="" width="115" height="156" decoding="async"></div>
 
       <div class="step">
         <span class="pin" aria-hidden="true"></span>
@@ -548,13 +589,13 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
-      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=31)';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=36)';
       c.append(g, o); l.textContent = ''; l.append(c);
-      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=31';
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=36';
       return { c, o, w0: 0, on: false, out: 0 };
     });
     const h1 = nameW.closest('h1');
-    let tile = 0;
+    let tile = 0, intro = true;
     const measure = () => {
       const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .78;
       cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? Math.max(k.w0, tile * .96) : k.w0).toFixed(2) + 'px'); });
@@ -572,7 +613,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     if (fine) {
       let px = -9999, py = -9999, raf = 0;
       const tick = () => {
-        raf = 0; const now = performance.now(), rad = tile / .78 * .45;
+        raf = 0; if (intro) return; const now = performance.now(), rad = tile / .78 * .45;
         let busy = false;
         cells.forEach(k => {
           const b = k.c.getBoundingClientRect(), near = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) < rad;
@@ -586,20 +627,27 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
       addEventListener('scroll', kick, { passive: true });
       document.documentElement.addEventListener('pointerleave', () => { px = py = -9999; kick(); });
       addEventListener('blur', () => { px = py = -9999; kick(); });
-    } else {
-      // no hover on phones: play it once, letter by letter, after the headline has come in
-      addEventListener('load', () => setTimeout(() => {
-        cells.forEach((k, i) => setTimeout(() => on(k), i * 110));
-        cells.forEach((k, i) => setTimeout(() => off(k), 1500 + i * 110));
-      }, 900));
     }
+    // on every load, on laptops and phones alike, play it once letter by letter so people see the name does something;
+    // on laptops the hover takes over once the last picture has gone back
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
+      cells.forEach((k, i) => setTimeout(() => on(k), i * 110));
+      cells.forEach((k, i) => setTimeout(() => off(k), 1400 + i * 110));
+      setTimeout(() => { intro = false; if (fine) dispatchEvent(new Event('scroll')); }, 1400 + cells.length * 110 + 450);
+    }, 500));
   }
+
+  // side notes write themselves in just after the name appears, then stay still
+  const hn = document.getElementById('hn');
+  if (hn) { if (reduce) hn.classList.add('on'); else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => hn.classList.add('on'), 2300)); } // after the name's pictures have popped and gone back
 
   // in-page links glide (kept out of CSS: smooth CSS scrolling breaks ScrollTrigger's measuring)
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const id = a.getAttribute('href').slice(1), el = id === 'top' ? document.body : document.getElementById(id);
     if (!el) return; e.preventDefault();
     const y = id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY;
+    // a menu jump passes straight through the chai story without pausing on it
+    window.__navJump = true; clearTimeout(window.__navT); window.__navT = setTimeout(() => { window.__navJump = false; }, 1600);
     if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#' + id);
   }));
@@ -662,7 +710,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     };
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=31';
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=36';
       im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
@@ -707,9 +755,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: s => { target = s.progress * (N - 1); if (!ready) pos = target; hint.classList.toggle('gone', s.progress > .02);
         // a hard flick near the end: pause the page inside the pin, so nothing has to jump back
-        if (ready && s.direction > 0 && s.progress > .8 && s.progress < 1 && target - pos > 10) hold(false);
+        if (ready && !window.__navJump && s.direction > 0 && s.progress > .8 && s.progress < 1 && target - pos > 10) hold(false);
         kick(); },
-      onLeave: () => { if (ready && pos < N - 1.5) { hold(true); kick(); } } });
+      onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
     setTimeout(() => { ready = true; }, 700);
     window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; } };
     addEventListener('resize', size);
@@ -725,6 +773,28 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   cb.addEventListener('click', () => { cc.textContent = +cc.textContent + 1; cc.classList.add('bump'); setTimeout(() => cc.classList.remove('bump'), 200); });
 
   const journey = document.getElementById('journey'), railfill = document.getElementById('railfill');
+  const cup = document.getElementById('cup'), rail = document.getElementById('rail'), railbase = document.getElementById('railbase');
+  const cupImgs = [...cup.querySelectorAll('img')];
+  // a pen-drawn line: gentle, fixed wobble so it looks hand-made but never moves
+  let railLen = 0, railH = 0;
+  // the line runs from the top of the list down to the last job's dot (Infosys Finacle) and stops there
+  const drawRail = (end) => {
+    const last = journey.querySelector('.step:last-of-type');
+    const h = Math.max(10, Math.round(end ?? (last ? last.offsetTop + 16 - 6 : journey.offsetHeight - 6))); if (h === railH) return; railH = h;
+    let d = 'M12 0', y = 0, k = 0;
+    const wob = n => Math.sin(n * 1.7) * 1.1 + Math.sin(n * 0.63 + 1) * .7;
+    while (y < h) { const y2 = Math.min(h, y + 46), x2 = 12 + wob(++k); d += `Q${(12 + wob(k + .5) * 1.3).toFixed(2)} ${((y + y2) / 2).toFixed(1)} ${x2.toFixed(2)} ${y2.toFixed(1)}`; y = y2; }
+    rail.setAttribute('viewBox', `0 0 24 ${h}`); rail.style.height = h + 'px';
+    railbase.setAttribute('d', d); railfill.setAttribute('d', d);
+    railLen = railbase.getTotalLength(); railfill.style.strokeDasharray = railLen + ' ' + railLen;
+  };
+  drawRail(); addEventListener('resize', () => drawRail());
+  // the glass shows his staged pictures (empty to full) and fades between neighbours; one picture means it stays as is
+  let lastFill = -1;
+  const setFill = f => { const n = cupImgs.length; if (n < 2) return; const x = Math.round(f * (n - 1) * 100) / 100; if (x === lastFill) return; lastFill = x;
+    // each level sits on top of the one below, so the next one fades in over a solid glass and nothing looks see-through mid-way
+    cupImgs.forEach((im, i) => { im.style.opacity = i <= x ? 1 : i - 1 < x ? (x - (i - 1)).toFixed(2) : 0; }); };
+
   const steps = [...journey.querySelectorAll('.step')];
   const folders = [...document.querySelectorAll('.folder')];
   const navs = [...document.querySelectorAll('[data-nav]')];
@@ -740,9 +810,17 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const chTops = chs.map(c => c.getBoundingClientRect().top);
     const secs = ['work','story','about','hi'].map(id => [id, document.getElementById(id).getBoundingClientRect()]);
     // journey line
-    const jp = Math.min(1, Math.max(0, (line - jr.top) / jr.height));
-    railfill.style.transform = `scaleY(${reduce ? 1 : jp.toFixed(4)})`;
-    steps.forEach((st, i) => st.classList.toggle('on', reduce || stepTops[i] + 40 < line));
+    // dot centres measured along the line (the line starts 6px below the top of the list)
+    const pins = stepTops.map(t => t - jr.top + 16 - 6), p0 = pins[0], p1 = pins[pins.length - 1];
+    drawRail(p1);
+    // the head follows the reading line and stops at the last dot, so the trip ends at Infosys Finacle
+    const want = reduce ? railH : Math.min(railH, Math.max(0, line - jr.top - 6));
+    const jpp = railH ? want / railH : 0; railfill.style.strokeDashoffset = (railLen * (1 - jpp)).toFixed(1);
+    // glass rides the head of the line; it fills from the first job's dot to the last, full when it arrives
+    const pt = railLen ? railbase.getPointAtLength(railLen * jpp) : { x: 12, y: 0 }, head = pt.y;
+    cup.style.transform = `translate3d(${pt.x.toFixed(1)}px,${head.toFixed(1)}px,0)`;
+    setFill(reduce ? 1 : Math.min(1, Math.max(0, (head - p0) / (p1 - p0))));
+    steps.forEach((st, i) => st.classList.toggle('on', reduce || head >= pins[i] - 2));
     // folders: each one sticks and stays; the ones underneath dim a little, tab and all
     folders.forEach((f, i) => {
       if (fTops[i] < vh*.85) f.classList.add('seen');
