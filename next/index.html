@@ -75,11 +75,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero h1{font-size:clamp(52px,8.6vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em}
 .hero h1 .w.accent{color:var(--blue)}
-.hero h1.fly .w.accent{transform-origin:0 50%;will-change:transform;backface-visibility:hidden;position:relative;z-index:41}
+.hero h1.fly .grp{transform-origin:0 50%;will-change:transform;backface-visibility:hidden;position:relative;z-index:41}
 .hero h1.fly .w:not(.accent){will-change:opacity,transform}
 .logo-word{display:inline-block;letter-spacing:-.05em}
 .logo-word .lw-name{display:inline-block;color:var(--blue)}
-.logo.docking .lw-name,.logo.docking .lw-dot{opacity:0}
+.logo.docking .logo-word{opacity:0}
 .hero .lede{color:var(--grey);font-size:clamp(17px,1.45vw,19.5px);max-width:40ch;margin-top:16px}
 .rot{display:inline-block;color:var(--ink);font-weight:500;transition:opacity 300ms var(--ease-out),filter 300ms var(--ease-out),transform 300ms var(--ease-out)}
 .rot.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
@@ -514,11 +514,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   document.querySelectorAll('.reveal,.split,.stage').forEach(el => io.observe(el));
 
   // the name glides up into the header logo as you scroll
-  const nh = document.querySelector('.hero h1'), acc = nh && nh.querySelector('.w.accent');
-  const logo = document.querySelector('.logo'), lw = logo && logo.querySelector('.lw-name'), ld = logo && logo.querySelector('.lw-dot');
+  const nh = document.querySelector('.hero h1'), acc = nh && (nh.querySelector('.grp') || nh.querySelector('.w.accent'));
+  const logo = document.querySelector('.logo'), lw = logo && logo.querySelector('.logo-word');
   if (nh && acc && lw && !reduce) {
     nh.classList.add('fly'); logo.classList.add('docking');
-    const rest = [...nh.querySelectorAll('.w:not(.accent)')];
+    const rest = [...nh.querySelectorAll('.w')].filter(w => !acc.contains(w));
     const rgb = c => (c.match(/[\d.]+/g) || [0,0,0]).slice(0,3).map(Number);
     let m = null, pp = -1, last = '';
     const measure = () => {
@@ -542,8 +542,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       const key = tx.toFixed(1) + ty.toFixed(1) + sc.toFixed(4) + k.toFixed(3) + col + p.toFixed(3);
       if (key === last) return; last = key;
       acc.style.transform = 'translate3d(' + tx.toFixed(2) + 'px,' + ty.toFixed(2) + 'px,0) scale(' + sc.toFixed(4) + ')';
-      acc.style.opacity = (1 - k).toFixed(3); acc.style.color = 'rgb(' + col + ')';
-      lw.style.opacity = k.toFixed(3); if (ld) ld.style.opacity = k.toFixed(3);
+      acc.style.opacity = (1 - k).toFixed(3);
+      lw.style.opacity = k.toFixed(3);
       const f = Math.max(0, 1 - p / .45).toFixed(3);
       rest.forEach(w => { w.style.opacity = f; });
     };
