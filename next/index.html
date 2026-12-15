@@ -557,7 +557,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     if (fine) {
       let px = -9999, py = -9999, raf = 0;
       const tick = () => {
-        raf = 0; const now = performance.now(), rad = tile / .78 * .75;
+        raf = 0; const now = performance.now(), rad = tile / .78 * .45;
         let busy = false;
         cells.forEach(k => {
           const b = k.c.getBoundingClientRect(), near = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) < rad;
