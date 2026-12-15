@@ -75,6 +75,15 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
 .hero h1{font-size:clamp(52px,8.6vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em}
 .hero h1 .grp .w{color:var(--blue)}
+/* letters of the name swap for a picture on hover */
+.pc{display:inline-block;position:relative;width:var(--w,auto);transition:width .38s cubic-bezier(.22,.8,.28,1)}
+.pg{display:inline-block;font-style:normal;transform-origin:50% 62%;transition:opacity .15s linear,transform .24s cubic-bezier(.22,.8,.28,1)}
+.pc.on .pg{opacity:0;transform:scale(.34)}
+.po{position:absolute;left:50%;top:50%;width:var(--tile);height:var(--tile);margin:calc(var(--tile) / -2) 0 0 calc(var(--tile) / -2);background:center/contain no-repeat;pointer-events:none;opacity:0;
+  filter:drop-shadow(0 .1em .12em rgba(20,18,14,.18));
+  transform:translateY(var(--rise)) perspective(500px) rotateX(var(--rx)) rotate(var(--r0)) scale(.14);
+  transition:transform .3s cubic-bezier(.45,0,.75,.35),opacity .13s linear .14s}
+.pc.on .po{opacity:1;transform:translateY(0) perspective(500px) rotateX(0deg) rotate(var(--r)) scale(1);transition:transform .46s cubic-bezier(.16,1.42,.4,1),opacity .13s linear}
 .logo-word{display:inline-block;letter-spacing:-.05em}
 .logo-word{color:#000}
 .logo-word .lw-name{display:inline-block}
@@ -515,6 +524,61 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   // reveal once
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15, rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.reveal,.split,.stage').forEach(el => io.observe(el));
+
+  // the name: each letter swaps for one of his things when the pointer comes near (on phones, once on load)
+  const nameW = document.querySelector('.hero h1 .w.accent');
+  if (nameW && !reduce) {
+    const pics = ['bike', 'chai', 'laptop', 'headphones', 'backpack', 'pencil'];
+    const R = (a, b) => a + Math.random() * (b - a);
+    const cells = [...nameW.querySelectorAll('.l')].map((l, i) => {
+      const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
+      c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=26)';
+      c.append(g, o); l.textContent = ''; l.append(c);
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=26';
+      return { c, o, w0: 0, on: false, out: 0 };
+    });
+    const h1 = nameW.closest('h1');
+    let tile = 0;
+    const measure = () => {
+      const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .78;
+      cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? Math.max(k.w0, tile * .96) : k.w0).toFixed(2) + 'px'); });
+      h1.style.setProperty('--tile', tile.toFixed(2) + 'px');
+    };
+    const on = k => {
+      if (k.on) return; k.on = true; k.out = 0;
+      k.o.style.setProperty('--r', R(-9, 9).toFixed(1) + 'deg'); k.o.style.setProperty('--r0', R(-40, 40).toFixed(1) + 'deg');
+      k.o.style.setProperty('--rx', R(38, 74).toFixed(0) + 'deg'); k.o.style.setProperty('--rise', R(.16, .42).toFixed(3) + 'em');
+      k.c.style.setProperty('--w', Math.max(k.w0, tile * .96).toFixed(2) + 'px'); k.c.classList.add('on');
+    };
+    const off = k => { if (!k.on) return; k.on = false; k.out = 0; k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.remove('on'); };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
+    addEventListener('resize', measure);
+    if (fine) {
+      let px = -9999, py = -9999, raf = 0;
+      const tick = () => {
+        raf = 0; const now = performance.now(), rad = tile / .78 * .75;
+        let busy = false;
+        cells.forEach(k => {
+          const b = k.c.getBoundingClientRect(), near = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) < rad;
+          if (near) { k.out = 0; on(k); }
+          else if (k.on) { k.out = k.out || now; if (now - k.out > 380) off(k); else busy = true; }
+        });
+        if (busy && !raf) raf = requestAnimationFrame(tick);
+      };
+      const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+      addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; px = e.clientX; py = e.clientY; kick(); }, { passive: true });
+      addEventListener('scroll', kick, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { px = py = -9999; kick(); });
+      addEventListener('blur', () => { px = py = -9999; kick(); });
+    } else {
+      // no hover on phones: play it once, letter by letter, after the headline has come in
+      addEventListener('load', () => setTimeout(() => {
+        cells.forEach((k, i) => setTimeout(() => on(k), i * 110));
+        cells.forEach((k, i) => setTimeout(() => off(k), 1500 + i * 110));
+      }, 900));
+    }
+  }
 
   // in-page links glide (kept out of CSS: smooth CSS scrolling breaks ScrollTrigger's measuring)
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
