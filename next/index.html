@@ -564,7 +564,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .4 * (1 - e)).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
     const tick = t => {
       const dt = Math.min((t - last) / 1000, .05); last = t;
-      if (held && scrollY > st.end + 1) scrollTo(0, st.end);
+      if (held && scrollY > st.end + 1) scrollTo({ top: st.end, behavior: 'instant' });
       const gap = target - pos, cap = (held ? HOLD_FPS : FPS) * dt;
       let step = gap * (1 - Math.exp(-dt / GLIDE));
       if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
