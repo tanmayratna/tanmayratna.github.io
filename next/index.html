@@ -126,8 +126,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=33)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=33)}
+.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=34)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=34)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -149,8 +149,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .rail .rb{stroke:#dcdce3;stroke-width:2}
 .rail .rf{stroke:#b5713a;stroke-width:2.4}
 /* the chai glass rides the head of the line and fills up from your first job to your latest */
-.cup{position:absolute;z-index:3;left:0;top:6px;width:34px;height:34px;margin:-17px 0 0 -17px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px rgba(90,50,20,.18))}
-.cup img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}
+.cup{position:absolute;z-index:3;left:0;top:6px;width:32px;height:44px;margin:-24px 0 0 -16px;pointer-events:none;will-change:transform;filter:drop-shadow(0 3px 4px rgba(90,50,20,.18))}
+.cup img{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;opacity:0}.cup img:first-child{opacity:1}
 .step{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:0 0 clamp(60px,8vw,110px) clamp(48px,6vw,80px)}
 .step .pin{position:absolute;left:4px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--line-2);transition:background 400ms var(--ease-out),border-color 400ms var(--ease-out),scale 400ms var(--ease-out)}
 .step.on .pin{background:#b5713a;border-color:#b5713a;scale:1.1}
@@ -242,9 +242,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
 .end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=33) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=34) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=33)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=34)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -325,12 +325,12 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
         <span class="nt nl" style="--d:0ms">product designer</span>
         <svg class="al" viewBox="0 0 100 100"><path pathLength="1" style="--d:150ms" d="M3 15C17 7 34 6 42 17C50 28 45 42 34 40C23 38 27 23 40 24C56 25 70 44 79 65C83 75 86 83 89 91"/><path pathLength="1" style="--d:900ms" d="M77 85C81 87 85 90 89 92C90 88 91 83 92 79"/></svg>
         <svg class="ar" viewBox="0 0 60 30"><path pathLength="1" style="--d:450ms" d="M3 4C9 2 12 12 19 11C26 10 27 19 35 19C42 19 46 24 56 26"/></svg>
-        <span class="nt nr" style="--d:550ms">currently designing banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=33" alt="Infosys Finacle" width="132" height="22"></span>
+        <span class="nt nr" style="--d:550ms">currently designing banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=34" alt="Infosys Finacle" width="132" height="22"></span>
         <svg class="sr" viewBox="0 0 60 60"><path pathLength="1" style="--d:900ms" d="M8 48C27 50 43 37 46 14"/><path pathLength="1" style="--d:980ms" d="M19 57C39 57 53 44 56 24"/></svg>
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=33" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=34" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -409,7 +409,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 
     <div class="journey" id="journey">
       <svg class="rail" id="rail" aria-hidden="true"><path class="rb" id="railbase"/><path class="rf" id="railfill"/></svg>
-      <div class="cup" id="cup" aria-hidden="true"><img src="pop/chai.webp?v=33" alt="" width="34" height="34"></div>
+      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=34" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=34" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=34" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=34" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=34" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=34" alt="" width="115" height="156" decoding="async"></div>
 
       <div class="step">
         <span class="pin" aria-hidden="true"></span>
@@ -583,9 +583,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
-      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=33)';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=34)';
       c.append(g, o); l.textContent = ''; l.append(c);
-      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=33';
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=34';
       return { c, o, w0: 0, on: false, out: 0 };
     });
     const h1 = nameW.closest('h1');
@@ -703,7 +703,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     };
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=33';
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=34';
       im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
@@ -770,8 +770,10 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   const cupImgs = [...cup.querySelectorAll('img')];
   // a pen-drawn line: gentle, fixed wobble so it looks hand-made but never moves
   let railLen = 0, railH = 0;
-  const drawRail = () => {
-    const h = Math.max(10, journey.offsetHeight - 6); if (h === railH) return; railH = h;
+  // the line runs from the top of the list down to the last job's dot (Infosys Finacle) and stops there
+  const drawRail = (end) => {
+    const last = journey.querySelector('.step:last-of-type');
+    const h = Math.max(10, Math.round(end ?? (last ? last.offsetTop + 16 - 6 : journey.offsetHeight - 6))); if (h === railH) return; railH = h;
     let d = 'M12 0', y = 0, k = 0;
     const wob = n => Math.sin(n * 1.7) * 1.1 + Math.sin(n * 0.63 + 1) * .7;
     while (y < h) { const y2 = Math.min(h, y + 46), x2 = 12 + wob(++k); d += `Q${(12 + wob(k + .5) * 1.3).toFixed(2)} ${((y + y2) / 2).toFixed(1)} ${x2.toFixed(2)} ${y2.toFixed(1)}`; y = y2; }
@@ -779,9 +781,12 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     railbase.setAttribute('d', d); railfill.setAttribute('d', d);
     railLen = railbase.getTotalLength(); railfill.style.strokeDasharray = railLen + ' ' + railLen;
   };
-  drawRail(); addEventListener('resize', drawRail);
+  drawRail(); addEventListener('resize', () => drawRail());
   // the glass shows his staged pictures (empty to full) and fades between neighbours; one picture means it stays as is
-  const setFill = f => { const n = cupImgs.length; if (n < 2) return; const x = f * (n - 1); cupImgs.forEach((im, i) => { im.style.opacity = Math.max(0, 1 - Math.abs(x - i)).toFixed(3); }); };
+  let lastFill = -1;
+  const setFill = f => { const n = cupImgs.length; if (n < 2) return; const x = Math.round(f * (n - 1) * 100) / 100; if (x === lastFill) return; lastFill = x;
+    // each level sits on top of the one below, so the next one fades in over a solid glass and nothing looks see-through mid-way
+    cupImgs.forEach((im, i) => { im.style.opacity = i <= x ? 1 : i - 1 < x ? (x - (i - 1)).toFixed(2) : 0; }); };
 
   const steps = [...journey.querySelectorAll('.step')];
   const folders = [...document.querySelectorAll('.folder')];
@@ -798,14 +803,17 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const chTops = chs.map(c => c.getBoundingClientRect().top);
     const secs = ['work','story','about','hi'].map(id => [id, document.getElementById(id).getBoundingClientRect()]);
     // journey line
-    const jp = Math.min(1, Math.max(0, (line - jr.top) / jr.height));
-    const jpp = reduce ? 1 : jp; railfill.style.strokeDashoffset = (railLen * (1 - jpp)).toFixed(1);
-    // glass follows the head of the line; it fills between the first and the last job's dots
+    // dot centres measured along the line (the line starts 6px below the top of the list)
+    const pins = stepTops.map(t => t - jr.top + 16 - 6), p0 = pins[0], p1 = pins[pins.length - 1];
+    drawRail(p1);
+    // the head follows the reading line and stops at the last dot, so the trip ends at Infosys Finacle
+    const want = reduce ? railH : Math.min(railH, Math.max(0, line - jr.top - 6));
+    const jpp = railH ? want / railH : 0; railfill.style.strokeDashoffset = (railLen * (1 - jpp)).toFixed(1);
+    // glass rides the head of the line; it fills from the first job's dot to the last, full when it arrives
     const pt = railLen ? railbase.getPointAtLength(railLen * jpp) : { x: 12, y: 0 }, head = pt.y;
     cup.style.transform = `translate3d(${pt.x.toFixed(1)}px,${head.toFixed(1)}px,0)`;
-    const p0 = stepTops[0] - jr.top + 16 - 6, p1 = stepTops[stepTops.length - 1] - jr.top + 16 - 6;
     setFill(reduce ? 1 : Math.min(1, Math.max(0, (head - p0) / (p1 - p0))));
-    steps.forEach((st, i) => st.classList.toggle('on', reduce || stepTops[i] + 40 < line));
+    steps.forEach((st, i) => st.classList.toggle('on', reduce || head >= pins[i] - 2));
     // folders: each one sticks and stays; the ones underneath dim a little, tab and all
     folders.forEach((f, i) => {
       if (fTops[i] < vh*.85) f.classList.add('seen');
