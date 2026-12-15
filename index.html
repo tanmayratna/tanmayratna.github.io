@@ -7,7 +7,9 @@
 <meta name="description" content="Tanmay Ratna, UI/UX designer in Delhi. I design apps, and sometimes I build them too.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter+Tight:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#16161a; --ink-2:#3a3a40; --grey:#6b6b72; --grey-2:#a0a0a8; --line:#e9e9ee; --line-2:#dcdce3;
@@ -72,8 +74,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 /* ---------- 01 hero ---------- */
 .hero{padding-top:clamp(150px,24vh,240px)}
 .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(64px,8.6vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em;word-spacing:-.07em;color:#000}
-.hero h1 > .w{font-family:'Caveat Brush','Segoe Print',cursive;font-size:.56em;font-weight:400;letter-spacing:0;color:var(--blue);line-height:1.1}
+.hero h1{font-size:clamp(64px,8.6vw,128px);font-family:'Clash Display','Inter Tight',system-ui,sans-serif;font-weight:600;line-height:1;letter-spacing:-.02em;word-spacing:-.07em;color:#000}
+.hero h1 > .w{font-family:'Caveat','Segoe Print',cursive;font-size:.6em;font-weight:600;letter-spacing:0;color:var(--blue);line-height:1.1}
 .hero h1 .grp{display:block;margin-top:-.04em}
 .hero h1 .grp .w{color:#000}
 /* letters of the name swap for a picture on hover */
@@ -101,8 +103,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=27)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=27)}
+.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=28)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=28)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -212,9 +214,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
 .end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=27) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=28) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=27)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=28)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -292,7 +294,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       <h1 data-split data-accent="Tanmay">Hi, I'm Tanmay.</h1>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=27" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=28" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -534,9 +536,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const cells = [...nameW.querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
-      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=27)';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=28)';
       c.append(g, o); l.textContent = ''; l.append(c);
-      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=27';
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=28';
       return { c, o, w0: 0, on: false, out: 0 };
     });
     const h1 = nameW.closest('h1');
@@ -629,7 +631,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), Math.min(0, Math.max(ch - h, ch * fy - h * fy)), w, h);
       shot.classList.add('live');
     };
-    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=27'; imgs[i] = im; });
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=28'; imgs[i] = im; });
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       // no scroll story: show the wave
       hint.remove(); cv.style.transform = shot.querySelector('.poster').style.transform = 'none'; load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
