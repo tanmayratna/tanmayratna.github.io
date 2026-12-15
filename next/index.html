@@ -81,13 +81,13 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .rot.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
 .stage{position:relative;width:100vw;margin:clamp(28px,4vw,52px) 0 0 calc(50% - 50vw)}
-.stage .shot{position:relative;overflow:hidden;width:100%;height:min(56.25vw,84svh);background:#efe2d2;--bh:clamp(46px,6.4vw,104px)}
+.stage .shot{position:relative;overflow:hidden;width:100%;height:min(56.25vw,92svh);background:#efe2d2;--bh:clamp(46px,6.4vw,104px)}
 .stage .shot canvas,.stage .shot .poster{transform-origin:52% 18%;transform:scale(1.4);will-change:transform;backface-visibility:hidden}
 .stage .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage .brush{position:absolute;left:0;width:100%;height:var(--bh);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .stage .brush.top{top:-1px}
 .stage .brush.bot{bottom:-1px;background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
-.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 58%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:calc(var(--bh) + 4px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
 .stage .hint.gone{opacity:0}
@@ -215,7 +215,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 @media (max-width:900px){
   .nav{display:none}
   .stage .shot{height:min(128vw,74svh)}
-  .stage .shot .poster{object-position:52% 50%}
+  .stage .shot .poster{object-position:52% 58%}
   .chip.city{display:none}
   .step{grid-template-columns:1fr;padding-left:44px;gap:20px}
   .folders .gap{height:10vh}
@@ -539,8 +539,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       want = i; let k = i; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--;
       const im = imgs[k]; if (!im || !im.complete || !im.naturalWidth || k === cur) return;
       cur = k; const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55;
-      ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), (ch - h) / 2, w, h);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55, fy = .58;
+      ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), Math.min(0, Math.max(ch - h, ch * fy - h * fy)), w, h);
       shot.classList.add('live');
     };
     const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=18'; imgs[i] = im; });
