@@ -70,21 +70,24 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 .cap em{color:var(--grey-2)}
 
 /* ---------- 01 hero ---------- */
-.hero{padding-top:clamp(110px,15vh,150px)}
+.hero{padding-top:clamp(130px,20vh,200px)}
 .hero .intro{text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.04em;max-width:17ch}
+.hero h1{font-size:clamp(52px,8.6vw,128px);font-weight:700;line-height:.98;letter-spacing:-.05em}
+.hero h1 .w.accent{color:var(--blue)}
 .hero .lede{color:var(--grey);font-size:clamp(17px,1.45vw,19.5px);max-width:40ch;margin-top:16px}
 .rot{display:inline-block;color:var(--ink);font-weight:500;transition:opacity 300ms var(--ease-out),filter 300ms var(--ease-out),transform 300ms var(--ease-out)}
 .rot.out{opacity:0;filter:blur(4px);transform:translateY(-6px)}
 .hero .ctas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:26px}
-.stage{position:relative;margin:clamp(40px,6vw,64px) auto 0}
-.stage .shot{position:relative;border-radius:clamp(18px,2.4vw,30px);overflow:hidden;aspect-ratio:16/9;max-height:78vh;width:100%;margin:0 auto;background:#efe2d2;
-  clip-path:inset(6% 9% 0 9% round 30px);transition:clip-path 1400ms var(--ease-io)}
-.stage.in .shot{clip-path:inset(0 0 0 0 round 30px)}
+.stage{position:relative;width:100vw;margin:clamp(28px,4vw,52px) 0 0 calc(50% - 50vw)}
+.stage .shot{position:relative;overflow:hidden;width:100%;height:min(56.25vw,92svh);background:#efe2d2;--bh:clamp(46px,6.4vw,104px)}
+.stage .shot canvas,.stage .shot .poster{transform-origin:52% 18%;transform:scale(1.4);will-change:transform;backface-visibility:hidden}
 .stage .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
+.stage .brush{position:absolute;left:0;width:100%;height:var(--bh);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.stage .brush.top{top:-1px}
+.stage .brush.bot{bottom:-1px;background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
+.stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 58%}
 .stage .shot.live .poster{visibility:hidden}
-.stage .hint{position:absolute;left:50%;bottom:clamp(12px,2.2vw,22px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
+.stage .hint{position:absolute;z-index:3;left:50%;bottom:calc(var(--bh) + 4px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
 .stage .hint.gone{opacity:0}
 .chip{position:absolute;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   font:500 14px/1 var(--body);color:var(--ink-2);box-shadow:0 12px 24px -14px rgba(30,20,0,.4),0 0 0 1px rgba(255,255,255,.6);
@@ -209,8 +212,8 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 /* ---------- small screens ---------- */
 @media (max-width:900px){
   .nav{display:none}
-  .stage .shot{aspect-ratio:4/5;max-height:none}
-  .stage .shot .poster{object-position:52% 50%}
+  .stage .shot{height:min(128vw,74svh)}
+  .stage .shot .poster{object-position:52% 58%}
   .chip.city{display:none}
   .step{grid-template-columns:1fr;padding-left:44px;gap:20px}
   .folders .gap{height:10vh}
@@ -237,6 +240,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   .end .art-end{position:relative;right:auto;top:auto;width:220px;margin-top:26px}
 }
 @media (prefers-reduced-motion:reduce){
+  .stage .shot canvas,.stage .shot .poster{transform:none}
   *,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important;scroll-behavior:auto!important}
   .split .l,.reveal,.chip,.step .txt,.step figure,.step .minis,.ch{transform:none!important;filter:none!important;opacity:1!important}
   .stage .shot{clip-path:none!important}.step .img img,.folder .pic img,.frame .ph img{transform:none!important}
@@ -263,19 +267,10 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 <section class="hero" aria-label="Intro">
   <div class="wrap">
     <div class="intro">
-      <h1 data-split>Hi, I'm Tanmay. I design apps, and sometimes I build them too.</h1>
-      <p class="lede reveal" style="--d:350ms">Right now I'm at Infosys Finacle, working for banks. Before that, I designed apps for <span class="rot" id="rot">ride-sharing</span>.</p>
-      <div class="ctas reveal" style="--d:480ms">
-        <a class="pill dark" href="#work">See the work</a>
-        <a class="pill" href="#story">How I got here</a>
-      </div>
+      <h1 data-split data-accent="Tanmay">Hi, I'm Tanmay.</h1>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=17" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
-      <span class="chip now" style="--d:700ms" data-depth="10"><span class="dot"></span>Now at Infosys Finacle</span>
-      <span class="chip time" style="--d:820ms" data-depth="14">Delhi · <span id="clock">--:--</span></span>
-      <span class="chip city" style="--d:940ms" data-depth="8">UI/UX designer</span>
-      <figcaption class="cap"><b>Fig. 01</b><span>Chai first, then hello.</span></figcaption>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=18" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -495,6 +490,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       if (!part) return;
       if (/^\s+$/.test(part)) { frag.append(document.createTextNode(' ')); return; }
       const w = document.createElement('span'); w.className = 'w'; w.setAttribute('aria-hidden','true');
+      if (el.dataset.accent && part.replace(/[^\w]/g,'') === el.dataset.accent) w.classList.add('accent');
       [...part].forEach(ch => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', i++); w.append(l); });
       frag.append(w);
     });
@@ -508,12 +504,12 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
   // rotating word
   const words = ['ride-sharing','real estate','home appliances','fitness'];
   const rot = document.getElementById('rot'); let wi = 0;
-  if (!reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300); }, 2400);
+  if (rot && !reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300); }, 2400);
 
   // live Delhi time
   const clock = document.getElementById('clock');
   const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toUpperCase(); };
-  tick(); setInterval(tick, 20000);
+  if (clock) { tick(); setInterval(tick, 20000); }
 
   // hero chips drift a little with the cursor
   const stage = document.getElementById('stage');
@@ -541,14 +537,14 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       want = i; let k = i; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--;
       const im = imgs[k]; if (!im || !im.complete || !im.naturalWidth || k === cur) return;
       cur = k; const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55;
-      ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), (ch - h) / 2, w, h);
+      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55, fy = .58;
+      ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), Math.min(0, Math.max(ch - h, ch * fy - h * fy)), w, h);
       shot.classList.add('live');
     };
-    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=17'; imgs[i] = im; });
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=18'; imgs[i] = im; });
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       // no scroll story: show the wave
-      hint.remove(); load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
+      hint.remove(); cv.style.transform = shot.querySelector('.poster').style.transform = 'none'; load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
     }
     gsap.registerPlugin(ScrollTrigger);
     load(0).then(size);
@@ -562,15 +558,16 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const opts = { passive: false };
     const hold = () => { if (held) return; held = performance.now(); ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, opts)); };
     const release = () => { if (!held) return; held = 0; ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, stop, opts)); };
-    let st;
+    let st; const poster = shot.querySelector('.poster');
+    const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .4 * (1 - e)).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
     const tick = t => {
       const dt = Math.min((t - last) / 1000, .05); last = t;
-      if (held && scrollY > st.end + 1) scrollTo(0, st.end);
+      if (held && scrollY > st.end + 1) scrollTo({ top: st.end, behavior: 'instant' });
       const gap = target - pos, cap = (held ? HOLD_FPS : FPS) * dt;
       let step = gap * (1 - Math.exp(-dt / GLIDE));
       if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
       pos += step; if (Math.abs(target - pos) < .02) pos = target;
-      draw(Math.round(pos));
+      draw(Math.round(pos)); zoom(pos / (N - 1));
       if (held && (pos >= N - 1 || t - held > 7000)) release();
       raf = pos === target && !held ? 0 : requestAnimationFrame(tick);
     };
