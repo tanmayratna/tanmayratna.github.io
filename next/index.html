@@ -524,8 +524,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const measure = () => {
       acc.style.transform = ''; last = '';
       const a = acc.getBoundingClientRect(), b = lw.getBoundingClientRect();
-      const fa = parseFloat(getComputedStyle(acc).fontSize), fb = parseFloat(getComputedStyle(lw).fontSize);
-      m = { ax: a.left, ay: a.top + scrollY + a.height / 2, bx: b.left, by: b.top + b.height / 2, s: fb / fa,
+            m = { ax: a.left, ay: a.top + scrollY + a.height / 2, bx: b.left, by: b.top + b.height / 2, s: b.width / a.width,
             c0: rgb(getComputedStyle(acc).color), c1: rgb(getComputedStyle(lw).color) };
       m.S = Math.max(60, m.ay - m.by);
     };
@@ -533,9 +532,9 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       requestAnimationFrame(flight);
       if (!m) return;
       const y = scrollY; ys += (y - ys) * .16; if (Math.abs(y - ys) < .25) ys = y;
-      const p = Math.min(1, Math.max(0, ys / m.S)), e = p * p * (3 - 2 * p);
+      const p = Math.min(1, Math.max(0, ys / m.S)), pm = Math.min(1, p / .86), e = pm * pm * (3 - 2 * pm);
       const tx = (m.bx - m.ax) * e, cy = m.ay + (m.by - m.ay) * e, ty = cy - (m.ay - y);
-      const sc = 1 + (m.s - 1) * e, k = Math.min(1, Math.max(0, (p - .82) / .18)), q = Math.min(1, Math.max(0, (p - .55) / .45));
+      const sc = 1 + (m.s - 1) * e, k = Math.min(1, Math.max(0, (p - .86) / .14)), q = Math.min(1, Math.max(0, (p - .5) / .36));
       const col = m.c0.map((v, i) => Math.round(v + (m.c1[i] - v) * q)).join(',');
       const key = tx.toFixed(1) + ty.toFixed(1) + sc.toFixed(4) + k.toFixed(3) + col + p.toFixed(3);
       if (key === last) return; last = key;
