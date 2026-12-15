@@ -90,7 +90,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch;font-family:
 /* his crayon hearts: solid orange, a few sizes and tilts, pop in with a small overshoot */
 .hn .hs{position:absolute;left:calc(50% - var(--e) * 3.2);top:calc(var(--e) * 1.32);width:calc(var(--e) * .8);height:calc(var(--e) * .75)}
 /* when the name's pictures pop, the word grows and the hearts glide aside with it, same easing as the letters */
-.hn .hs i{position:absolute;background:url(pop/heart.webp?v=59) center/contain no-repeat;opacity:0;scale:.35;translate:calc(var(--push,0px) * -1) 0;transition:opacity .3s ease var(--d,0ms),scale .6s cubic-bezier(.34,1.5,.64,1) var(--d,0ms),translate .38s cubic-bezier(.22,.8,.28,1),rotate .38s cubic-bezier(.22,.8,.28,1)}
+.hn .hs i{position:absolute;background:url(pop/heart.webp?v=60) center/contain no-repeat;opacity:0;scale:.35;translate:calc(var(--push,0px) * -1) 0;transition:opacity .3s ease var(--d,0ms),scale .6s cubic-bezier(.34,1.5,.64,1) var(--d,0ms),translate .38s cubic-bezier(.22,.8,.28,1),rotate .38s cubic-bezier(.22,.8,.28,1)}
 .hn .hs i:nth-child(1){left:0;top:calc(var(--e) * .26);width:calc(var(--e) * .44);height:calc(var(--e) * .44);rotate:calc(-6deg - var(--k,0) * 5deg)}
 .hn .hs i:nth-child(2){left:calc(var(--e) * .46);top:0;width:calc(var(--e) * .28);height:calc(var(--e) * .28);rotate:calc(16deg + var(--k,0) * 7deg)}
 .hn .hs i:nth-child(3){left:calc(var(--e) * .52);top:calc(var(--e) * .46);width:calc(var(--e) * .19);height:calc(var(--e) * .19);rotate:calc(-20deg - var(--k,0) * 9deg)}
@@ -148,8 +148,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=59)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=59)}
+.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=60)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=60)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -180,10 +180,10 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 /* each job is a whole biscuit on the line; when the glass reaches it, it breaks in two */
 .step .pin{position:absolute;z-index:2;left:-4px;top:0;width:32px;height:32px}
 .step .pin::before,.step .pin i{content:"";position:absolute;inset:0;background:center/contain no-repeat;transition:opacity 420ms cubic-bezier(.22,1,.36,1),transform 520ms cubic-bezier(.22,1,.36,1)}
-.step .pin::before{background-image:url(pop/biscuit.webp?v=59)}
+.step .pin::before{background-image:url(pop/biscuit.webp?v=60)}
 .step .pin i{left:-4.5px;right:auto;width:41px;opacity:0}
-.step .pin i.l{background-image:url(pop/biscuit-l.webp?v=59);transform:translate(1.5px,0) rotate(2deg)}
-.step .pin i.r{background-image:url(pop/biscuit-r.webp?v=59);transform:translate(-1.5px,0) rotate(-2deg)}
+.step .pin i.l{background-image:url(pop/biscuit-l.webp?v=60);transform:translate(1.5px,0) rotate(2deg)}
+.step .pin i.r{background-image:url(pop/biscuit-r.webp?v=60);transform:translate(-1.5px,0) rotate(-2deg)}
 .step.on .pin::before{opacity:0;transform:scale(1.04)}
 .step.on .pin i{opacity:1}
 .step.on .pin i.l{transform:translate(-1px,.5px) rotate(-3deg)}
@@ -287,9 +287,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
 .end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=59) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=60) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=59)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=60)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -319,16 +319,12 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   opacity:0;visibility:hidden;translate:0 4px;transition:opacity .45s ease,translate .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s,box-shadow 200ms var(--ease-out)}
 .end .back.show{opacity:1;visibility:visible;translate:0 0;transition:opacity .45s ease,translate .45s cubic-bezier(.22,1,.36,1),box-shadow 200ms var(--ease-out)}
 .end .back:active{scale:.97}
+.end .back:disabled{cursor:default;opacity:.5}
+.end .back:disabled:active{scale:1}
 @media (hover:hover) and (pointer:fine){.end .back:hover{box-shadow:0 10px 18px -8px rgba(20,20,30,.28),0 0 0 1px var(--line-2),inset 0 1px 0 #fff}}
 .end .wee{position:absolute;left:0;top:0;z-index:4;pointer-events:none;display:flex;align-items:center;gap:3px;white-space:nowrap;
   font:600 var(--wf,16px)/1 'Caveat','Segoe Print',cursive;color:var(--blue);opacity:0;will-change:transform,opacity}
 .end .wee svg{width:.9em;height:.7em;overflow:visible}
-.end .nudge{position:absolute;left:0;top:0;z-index:4;pointer-events:none;display:flex;align-items:flex-start;gap:2px;white-space:nowrap;
-  font:600 var(--wf,16px)/1 'Caveat','Segoe Print',cursive;color:var(--blue);opacity:0;transition:opacity .45s ease}
-.end .nudge.show{opacity:1;animation:nudge 1.8s ease-in-out infinite}
-.end .nudge svg{width:1.7em;height:1.15em;margin-top:.35em;overflow:visible}
-.end .nudge path{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-@keyframes nudge{50%{translate:-2px 2px}}
 .end .wee path{fill:none;stroke:var(--blue);stroke-width:1.4;stroke-linecap:round}
 
 /* ---------- small screens ---------- */
@@ -393,13 +389,13 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
         <span class="nt nl" style="--d:0ms"><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:700ms;--t:#ffcd9c" transform="translate(2 2)" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:0ms" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:250ms" d="M48 46C44 46 41 48 40 54"/><path pathLength="1" style="--d:350ms" d="M16 26C19 21 21 31 24 26C27 21 29 31 32 26C33 24 35 24 36 26"/><path pathLength="1" style="--d:450ms" d="M16 36C22 35 27 35 31 36"/><path pathLength="1" style="--d:500ms" d="M57 5C59 3 62 6 61 8L44 33L37 37L39 30L57 5Z"/><path pathLength="1" style="--d:650ms" d="M54 9L59 12"/></svg><span>product designer</span></span>
         <svg class="al" viewBox="0 0 100 100"><path pathLength="1" style="--d:150ms" d="M3 15C17 7 34 6 42 17C50 28 45 42 34 40C23 38 27 23 40 24C56 25 70 44 79 65C83 75 86 83 89 91"/><path pathLength="1" style="--d:900ms" d="M77 85C81 87 85 90 89 92C90 88 91 83 92 79"/></svg>
         <svg class="ar" viewBox="0 0 60 30"><path pathLength="1" style="--d:450ms" d="M3 4C9 2 12 12 19 11C26 10 27 19 35 19C42 19 46 24 56 26"/></svg>
-        <span class="nt nr" style="--d:550ms"><span class="tx">currently designing<br>banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=59" alt="Infosys Finacle" width="132" height="22"></span><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:1250ms;--t:#b7cfff" transform="translate(2 2)" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:600ms" d="M21 6C29 5 37 5 44 6C47 6 48 8 48 11C49 25 49 40 48 54C48 57 46 58 43 58C35 59 28 59 21 58C18 58 16 57 16 54C15 40 15 25 16 11C16 8 18 6 21 6Z"/><path pathLength="1" style="--d:850ms" d="M28 11C31 11 33 11 36 11"/><path pathLength="1" style="--d:900ms" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:1000ms" d="M22 27C29 27 36 27 43 27"/><path pathLength="1" style="--d:1080ms" d="M26 31.5C27.5 31.5 29 31.5 30 31.5"/><path pathLength="1" style="--d:1120ms" d="M29 52C31 52 33 52 35 52"/></svg></span>
+        <span class="nt nr" style="--d:550ms"><span class="tx">currently designing<br>banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=60" alt="Infosys Finacle" width="132" height="22"></span><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:1250ms;--t:#b7cfff" transform="translate(2 2)" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:600ms" d="M21 6C29 5 37 5 44 6C47 6 48 8 48 11C49 25 49 40 48 54C48 57 46 58 43 58C35 59 28 59 21 58C18 58 16 57 16 54C15 40 15 25 16 11C16 8 18 6 21 6Z"/><path pathLength="1" style="--d:850ms" d="M28 11C31 11 33 11 36 11"/><path pathLength="1" style="--d:900ms" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:1000ms" d="M22 27C29 27 36 27 43 27"/><path pathLength="1" style="--d:1080ms" d="M26 31.5C27.5 31.5 29 31.5 30 31.5"/><path pathLength="1" style="--d:1120ms" d="M29 52C31 52 33 52 35 52"/></svg></span>
         <span class="hs"><i style="--d:300ms"></i><i style="--d:420ms"></i><i style="--d:520ms"></i></span>
         <svg class="ss" viewBox="0 0 64 64"><path class="tf" style="--d:800ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path class="tf" style="--d:880ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path class="tf" style="--d:960ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/><path pathLength="1" style="--d:300ms" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path pathLength="1" style="--d:380ms" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path pathLength="1" style="--d:460ms" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/></svg>
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=59" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=60" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -478,7 +474,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 
     <div class="journey" id="journey">
       <svg class="rail ink" id="rail" aria-hidden="true"><defs><clipPath id="railclip"><rect id="railcut" x="-20" y="-10" width="64" height="0"/></clipPath></defs><path class="rb" id="railbase"/><path class="rf" id="railfill"/><path class="ib" id="inkbase"/><path class="if" id="inkfill" clip-path="url(#railclip)"/></svg>
-      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=59" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=59" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=59" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=59" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=59" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=59" alt="" width="115" height="156" decoding="async"></div>
+      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=60" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=60" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=60" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=60" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=60" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=60" alt="" width="115" height="156" decoding="async"></div>
 
       <div class="step">
         <span class="pin" aria-hidden="true"><i class="l"></i><i class="r"></i></span>
@@ -601,10 +597,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     </nav>
   </div>
   <div class="word-mark" aria-hidden="true">tanmay</div>
-  <div class="ride" aria-hidden="true"><img class="st" src="pop/bike-still.webp?v=59" alt="" width="480" height="428"><img class="sp" src="pop/bike-spin.webp?v=59" alt="" width="480" height="428" loading="lazy"></div>
+  <div class="ride" aria-hidden="true"><img class="st" src="pop/bike-still.webp?v=60" alt="" width="480" height="428"><img class="sp" src="pop/bike-spin.webp?v=60" alt="" width="480" height="428" loading="lazy"></div>
   <span class="wee" aria-hidden="true"><svg viewBox="0 0 14 10"><path d="M1 3.2 Q6 2.4 12 3"/><path d="M3 7.2 Q7 6.6 12 7"/></svg><b style="font-weight:inherit">weeeee!</b></span>
-  <span class="nudge" aria-hidden="true"><svg viewBox="0 0 30 20"><path d="M28 5 C19 2.5 9 6 4 15"/><path d="M4.6 8.6 4 15 10 13.4"/></svg>tap to go</span>
-  <button class="back" type="button">Bring me back</button>
+  <button class="back" type="button" disabled>Go vroom</button>
   <div class="base"><span>Tanmay Ratna · Delhi, India</span><a href="#top">Back to the start ↑</a></div>
 </footer>
 
@@ -655,9 +650,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
-      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=59)';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=60)';
       c.append(g, o); l.textContent = ''; l.append(c);
-      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=59';
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=60';
       return { c, o, w0: 0, on: false, out: 0 };
     });
     const h1 = nameW.closest('h1'), hs = document.querySelector('.hn .hs');
@@ -714,18 +709,19 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const t = mo < 12 ? Math.max(1, mo) + (mo === 1 ? ' month' : ' months') : yrs + (yrs === 1 ? ' year' : ' years');
     el.querySelector('b').textContent = t + ' and counting';
   });
-  // footer: the bike rides in from the left, brakes onto the "t" and "a", waits, shouts "weeeee!", rides the letters and drops out past the "y"
+  // footer: the bike jumps in from the left, lands bridging the "t" arm and the "a", waits, rides the letters with a "weeeee!" and drops out past the "y",
+  // then comes back by itself and parks; "Go vroom" (or a tap on the bike) sends it off again
   (() => {
-    const foot = document.querySelector('.end'), wm = foot && foot.querySelector('.word-mark'), bike = foot && foot.querySelector('.ride'), back = foot && foot.querySelector('.back'), wee = foot && foot.querySelector('.wee'), nudge = foot && foot.querySelector('.nudge');
-    if (!wm || !bike || !back || !wee || !nudge) return;
+    const foot = document.querySelector('.end'), wm = foot && foot.querySelector('.word-mark'), bike = foot && foot.querySelector('.ride'), btn = foot && foot.querySelector('.back'), wee = foot && foot.querySelector('.wee');
+    if (!wm || !bike || !btn || !wee) return;
     const word = wm.textContent; wm.textContent = '';
     const ls = [...word].map(ch => { const e = document.createElement('span'); e.className = 'l'; e.textContent = ch; wm.appendChild(e); return e; });
     const bl = document.createElement('i'); bl.className = 'bl'; wm.appendChild(bl);
     // geometry of the picture (fractions of its width / height)
     const RX = .179, FX = .845, WY = .829, WR = .1477, AR = 428 / 480;
-    let t0l = 0, yR = 0, env = null, fs = 0, W = 0, H = 0, R = 0, wb = 0, G = 0, ACC = 0, VMAX = 0, parkX = 0, fh = 0, fw = 0;
-    let st = 'idle', face = 1, x = 0, vx = 0, brake = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false;
-    let wx = 0, wy = 0, wt = -1, ww = 0, auto = true;
+    let env = null, fs = 0, W = 0, H = 0, R = 0, wb = 0, G = 0, ACC = 0, VMAX = 0, parkX = 0, fh = 0, fw = 0;
+    let st = 'idle', x = 0, vx = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false, auto = true, beat = 0;
+    let wx = 0, wy = 0, wt = -1, ww = 0;
     const wR = { y: 0, vy: 0, air: false }, wF = { y: 0, vy: 0, air: false };
     const ground = gx => { const i = Math.round(gx); return env && i >= 0 && i < env.length ? env[i] : Infinity; };
     const measure = () => {
@@ -742,67 +738,68 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
       ls.forEach(l => cx.fillText(l.textContent, l.getBoundingClientRect().left - fr.left, base));
       const d = cx.getImageData(0, 0, cw, ch).data, top = new Float32Array(cw).fill(Infinity);
       for (let i = 0; i < cw; i++) for (let j = 0; j < ch; j++) if (d[(j * cw + i) * 4 + 3] > 110) { top[i] = j; break; }
+      // where a wheel's centre can be over each column: a narrow footprint, so a wheel can sit on the t's short arm beside the stem
       env = new Float32Array(cw);
-      const r = Math.ceil(R);
+      const r = Math.ceil(R * .5);
       for (let i = 0; i < cw; i++) { let m = Infinity; for (let k = -r; k <= r; k++) { const t = top[i + k]; if (t === undefined || t === Infinity) continue; const c = t - Math.sqrt(Math.max(0, R * R - k * k)); if (c < m) m = c; } env[i] = m; }
-      // stop: the most level spot across the "t" and the "a", nearest where they meet
-      const t0 = ls[0].getBoundingClientRect(), a0 = ls[1].getBoundingClientRect(), lo = t0l = t0.left - fr.left, hi = a0.right - fr.left, mid = t0.right - fr.left + wb * .2;
-      let best = Infinity; parkX = mid;
-      for (let px = lo; px <= hi; px += 1) { const gr = ground(px - wb / 2), gf = ground(px + wb / 2); if (gr === Infinity || gf === Infinity) continue; const v = Math.max(gr, gf) + Math.abs(gr - gf) * 2 + Math.abs(px - mid) * .04; if (v < best) { best = v; parkX = px; } }
+      // parking: rear wheel on the right arm of the "t" crossbar, just clear of the stem; front wheel on the top of the "a"
+      const t0 = ls[0].getBoundingClientRect(), tl = Math.max(0, Math.floor(t0.left - fr.left)), tr = Math.min(cw - 1, Math.ceil(t0.right - fr.left));
+      let stemTop = Infinity; for (let i = tl; i <= tr; i++) stemTop = Math.min(stemTop, top[i]);
+      let stemR = tl; for (let i = tl; i <= tr; i++) if (top[i] <= stemTop + 2) stemR = i;
+      parkX = stemR + R * 1.05 + wb / 2;
       // the button sits at the bottom corner of the "y" tail
-      const yl = ls[ls.length - 1].getBoundingClientRect(); yR = yl.right - fr.left; const y0 = Math.max(0, Math.floor(yl.left - fr.left)), y1 = Math.min(cw - 1, Math.ceil(yl.right - fr.left));
+      const yl = ls[ls.length - 1].getBoundingClientRect(), y0 = Math.max(0, Math.floor(yl.left - fr.left)), y1 = Math.min(cw - 1, Math.ceil(yl.right - fr.left));
       let lowY = 0, lowX = y1;
       for (let j = ch - 1; j > base && !lowY; j--) for (let i = y1; i >= y0; i--) if (d[(j * cw + i) * 4 + 3] > 110) { lowY = j; lowX = i; break; }
       const bh = 28;
-      back.style.left = Math.min(fw - 150, lowX + 14) + 'px';
-      back.style.top = Math.min(fh - bh - 8, (lowY || base) - bh + 2) + 'px';
+      btn.style.left = Math.min(fw - 110, lowX + 14) + 'px';
+      btn.style.top = Math.min(fh - bh - 8, (lowY || base) - bh + 2) + 'px';
     };
     const draw = () => {
       const lean = st === 'ride' ? vx / VMAX * .03 : 0;
-      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + (lean + p) * face));
+      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + lean + p));
       const mx = x - W * (RX + FX) / 2, my = (wR.y + wF.y) / 2 - H * WY + s;
       bike.style.transformOrigin = (W * (RX + FX) / 2) + 'px ' + (H * WY) + 'px';
-      bike.style.transform = `translate3d(${mx.toFixed(2)}px,${my.toFixed(2)}px,0) rotate(${a.toFixed(4)}rad) scaleX(${face})`;
+      bike.style.transform = `translate3d(${mx.toFixed(2)}px,${my.toFixed(2)}px,0) rotate(${a.toFixed(4)}rad)`;
       bike.style.opacity = op;
     };
+    const ready = on => { btn.disabled = !on; bike.classList.toggle('park', on); };
     const place = () => { x = parkX; vx = 0; s = sv = p = pv = 0; wR.y = ground(x - wb / 2); wF.y = ground(x + wb / 2); wR.vy = wF.vy = 0; wR.air = wF.air = false; };
     const hideWee = () => { wt = -1; wee.style.opacity = 0; };
-    // the "tap to go" note sits just right of the parked bike, its arrow pointing back at him
-    const placeNudge = () => { const my = (wR.y + wF.y) / 2 - H * WY; nudge.style.transform = `translate3d(${(x + W * .44).toFixed(1)}px,${(my + H * .02).toFixed(1)}px,0) rotate(-3deg)`; };
-    const hideNudge = () => nudge.classList.remove('show');
-    const go = word => { st = 'ride'; face = 1; vx = 0; wt = 0; hideNudge(); bike.classList.remove('park'); wee.querySelector('b').textContent = word; ww = wee.offsetWidth; };
-    // reduced motion, or a resize while parked: just sit on the letters
     const sit = () => { st = 'parked'; place(); op = 1; bike.classList.remove('fast'); bike.classList.add('on'); draw(); };
-    const idle = () => { st = 'idle'; op = 0; hideWee(); hideNudge(); bike.classList.remove('on', 'fast', 'park'); bike.style.opacity = 0; };
-    const wheel = (w, gx, dt) => {
-      const g = ground(gx); w.vy += G * dt; w.y += w.vy * dt;
+    const idle = () => { st = 'idle'; op = 0; hideWee(); ready(false); btn.classList.remove('show'); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; };
+    const wheel = (w, g, dt) => {
+      w.vy += G * dt; w.y += w.vy * dt;
       if (w.y >= g) { if (w.vy > fs * .25 && w.air) sv += w.vy * .16; w.y = g; w.vy = 0; w.air = false; } else if (g - w.y > 1) w.air = true;
     };
-    const ease = (v, k, dt) => v * Math.exp(-k * dt);
+    const go = word => { st = 'ride'; vx = 0; wt = 0; ready(false); wee.querySelector('b').textContent = word; ww = wee.offsetWidth; };
     const step = now => {
       if (!last) last = now;
       const dt = Math.min(1 / 30, Math.max(0, (now - last) / 1000)); last = now;
+      let flying = false;
       if (st === 'in') {
+        // a jump timed to touch down exactly on the parking spot; terrain is ignored until it gets there
         op = Math.min(1, op + dt * 6);
-        const d = (parkX - x) * face, sp = Math.abs(vx);
-        if (!wR.air || !wF.air || brake) { if (brake || sp * sp / (2 * Math.max(1, d)) >= fs * 2.2) brake = Math.min(fs * 9, sp * sp / (2 * Math.max(fs * .02, d))); }
-        if (brake) vx = face * Math.max(0, sp - brake * dt);
-        x += vx * dt; if (face * (x - parkX) > 0) x = parkX;
-        if (Math.abs(vx) < fs * .3) bike.classList.remove('fast');
-        if (brake && (vx === 0 || x === parkX)) { x = parkX; vx = 0; brake = 0; st = 'wait'; wait = 0; bike.classList.remove('fast'); }
+        x = Math.min(parkX, x + vx * dt); flying = x < parkX;
+        if (!flying && !wR.air && !wF.air) { pv += Math.min(1.4, vx / fs * .6); vx = 0; st = 'wait'; wait = 0; bike.classList.remove('fast'); }
       } else if (st === 'wait') {
         wait += dt;
-        if (wait > (auto ? 1.4 : .35) && Math.abs(p) < .004) { if (auto) go('weeeee!'); else { st = 'parked'; s = sv = p = pv = 0; draw(); bike.classList.add('park'); placeNudge(); nudge.classList.add('show'); raf = 0; return; } }
+        if (wait > (auto ? 1.4 : .5) && Math.abs(p) < .004 && Math.abs(s) < .3) {
+          if (auto) go('weeeee!'); else { st = 'parked'; s = sv = p = pv = 0; draw(); ready(true); btn.classList.add('show'); raf = 0; return; }
+        }
       } else if (st === 'ride') {
         vx = Math.min(VMAX, vx + ACC * dt); x += vx * dt; if (vx > fs * .3) bike.classList.add('fast');
+      } else if (st === 'gone') {
+        beat += dt; if (beat > .7) { raf = 0; rideIn(false); return; }
+        raf = requestAnimationFrame(step); return;
       }
-      wheel(wR, x - wb / 2, dt); wheel(wF, x + wb / 2, dt);
+      wheel(wR, flying ? Infinity : ground(x - wb / 2), dt); wheel(wF, flying ? Infinity : ground(x + wb / 2), dt);
       // suspension and pitch: critically damped springs, so nothing overshoots
       const K = 300; sv += (-K * s - 2 * Math.sqrt(K) * sv) * dt; s += sv * dt; s = Math.min(s, H * .08);
-      const pT = st === 'in' && brake ? Math.min(.08, brake / fs * .012) : st === 'ride' && vx < VMAX ? -.025 : 0, KP = 90;
+      const pT = st === 'ride' && vx < VMAX ? -.025 : 0, KP = 90;
       pv += (KP * (pT - p) - 2 * Math.sqrt(KP) * pv) * dt; p += pv * dt;
       draw();
-      // "weeeee!" trails behind the rider as he takes off, then fades
+      // the shout trails behind the rider as he takes off, then fades
       if (wt >= 0) {
         wt += dt;
         const bx = x - W * (RX + FX) / 2 + W * .16 - ww, by = (wR.y + wF.y) / 2 - H * WY + H * .08;
@@ -812,24 +809,21 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
         wee.style.transform = `translate3d(${wx.toFixed(1)}px,${(wy - (1 - Math.min(1, wt / .25)) * 6).toFixed(1)}px,0) rotate(-4deg)`;
         if (o <= 0 && wt > 1) hideWee();
       }
-      if (st === 'ride' && wR.y > fh + H && wF.y > fh + H) { st = 'gone'; hideWee(); bike.classList.remove('on', 'fast'); back.classList.add('show'); raf = 0; return; }
+      if (st === 'ride' && wR.y > fh + H && wF.y > fh + H) { st = 'gone'; beat = 0; hideWee(); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; }
       raf = requestAnimationFrame(step);
     };
     const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
-    // ride in from the left edge, a short jump that lands on the "t" and brakes to the stop
-    // ride in from an edge (1 = from the left, -1 = from the right): a short jump onto the letters, then braking to the stop
-    const rideIn = (from = 1, a = true) => {
-      played = true; auto = a; back.classList.remove('show'); hideWee(); hideNudge(); face = from;
-      const h = fs * .8, T = Math.sqrt(2 * h / G);
-      const land = from > 0 ? Math.min(parkX - fs * .12, t0l + wb / 2 + R) : yR - wb / 2 - R * 1.5;
-      const gy = Math.min(ground(land - wb / 2), ground(land + wb / 2));
-      x = from > 0 ? -W * .7 : fw + W * .7; vx = (land - x) / T; brake = 0; s = sv = p = pv = 0; op = 0;
+    // jump in from the left edge
+    function rideIn(a) {
+      played = true; auto = a; hideWee(); ready(false);
+      const h = fs * .8, T = Math.sqrt(2 * h / G), gy = Math.min(ground(parkX - wb / 2), ground(parkX + wb / 2));
+      x = -W * .7; vx = (parkX - x) / T; s = sv = p = pv = 0; op = 0;
       wR.y = wF.y = gy - h; wR.vy = wF.vy = 0; wR.air = wF.air = true;
-      st = 'in'; bike.classList.remove('park'); bike.classList.add('on', 'fast'); draw(); run();
-    };
-    const takeOff = () => { if (reduce || st !== 'parked') return; go('vroom!'); run(); };
-    back.addEventListener('click', () => rideIn(1, false));
-    bike.addEventListener('click', takeOff);
+      st = 'in'; bike.classList.add('on', 'fast'); draw(); run();
+    }
+    const vroom = () => { if (reduce || st !== 'parked') return; go('vroom!'); run(); };
+    btn.addEventListener('click', vroom);
+    bike.addEventListener('click', vroom);
     let seen = false;
     const start = () => {
       measure();
@@ -837,12 +831,12 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
       idle();
       new IntersectionObserver(es => es.forEach(e => {
         seen = e.isIntersecting;
-        if (seen && st === 'idle' && !played) setTimeout(() => { if (seen && st === 'idle') rideIn(1, true); }, 350);
-        if (!seen && (st === 'gone' || st === 'idle' || st === 'parked')) { played = false; back.classList.remove('show'); idle(); }
+        if (seen && st === 'idle' && !played) setTimeout(() => { if (seen && st === 'idle') rideIn(true); }, 350);
+        if (!seen && (st === 'parked' || st === 'idle')) { played = false; idle(); }
       }), { threshold: .45 }).observe(wm);
     };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
-    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); if (st === 'parked' || st === 'wait') { const w = st; place(); if (w === 'parked') { if (!reduce) bike.classList.add('park'); if (nudge.classList.contains('show')) placeNudge(); } draw(); } }, 150); });
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); if (st === 'parked' || st === 'wait') { place(); draw(); } }, 150); });
   })();
 const rings = () => document.querySelectorAll('.cn svg').forEach(sv => { const p = sv.querySelector('path'); p.dataset.d = p.dataset.d || p.getAttribute('d'); const c = sv.parentNode, w = c.offsetWidth + 26, h = c.offsetHeight + 15; if (!w || !h) return; sv.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`); sv.removeAttribute('preserveAspectRatio'); let k = 0; p.setAttribute('d', p.dataset.d.replace(/-?\d*\.?\d+/g, n => (+n * (k++ % 2 ? h / 40 : w / 100)).toFixed(1))); });
 rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); document.querySelectorAll('.cn').forEach(c => ro.observe(c)); } else addEventListener('resize', rings);
@@ -921,7 +915,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     };
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=59';
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=60';
       im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
