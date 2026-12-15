@@ -520,7 +520,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     nh.classList.add('fly'); logo.classList.add('docking');
     const rest = [...nh.querySelectorAll('.w:not(.accent)')];
     const rgb = c => (c.match(/[\d.]+/g) || [0,0,0]).slice(0,3).map(Number);
-    let m = null, ys = scrollY, last = '';
+    let m = null, pp = -1, last = '';
     const measure = () => {
       acc.style.transform = ''; last = '';
       const a = acc.getBoundingClientRect(), b = lw.getBoundingClientRect();
@@ -531,8 +531,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     const flight = () => {
       requestAnimationFrame(flight);
       if (!m) return;
-      const y = scrollY; ys += (y - ys) * .16; if (Math.abs(y - ys) < .25) ys = y;
-      const p = Math.min(1, Math.max(0, ys / m.S)), pm = Math.min(1, p / .86), e = pm * pm * (3 - 2 * pm);
+      const y = scrollY, pt = Math.min(1, Math.max(0, y / m.S));
+      if (pp < 0) pp = pt;
+      const dp = (pt - pp) * .14, cap = 1 / 40;   // eased, and never faster than ~0.7s end to end
+      pp += Math.max(-cap, Math.min(cap, dp)); if (Math.abs(pt - pp) < .0008) pp = pt;
+      const p = pp, pm = Math.min(1, p / .86), e = pm * pm * (3 - 2 * pm);
       const tx = (m.bx - m.ax) * e, cy = m.ay + (m.by - m.ay) * e, ty = cy - (m.ay - y);
       const sc = 1 + (m.s - 1) * e, k = Math.min(1, Math.max(0, (p - .86) / .14)), q = Math.min(1, Math.max(0, (p - .5) / .36));
       const col = m.c0.map((v, i) => Math.round(v + (m.c1[i] - v) * q)).join(',');
@@ -546,7 +549,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     };
     measure(); (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
     addEventListener('resize', measure); addEventListener('load', measure);
-    window.__fly = () => ({ m, ys, p: m && Math.min(1, Math.max(0, ys / m.S)) });
+    window.__fly = () => ({ m, p: pp });
     requestAnimationFrame(flight);
   }
 
