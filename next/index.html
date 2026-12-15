@@ -58,7 +58,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 @media (hover:hover) and (pointer:fine){.pill:not(.ghost):hover{box-shadow:0 14px 26px -10px rgba(20,20,30,.28),0 0 0 1px var(--line-2),inset 0 1px 0 #fff}.pill.dark:hover{box-shadow:0 14px 28px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}}
 
 /* reveals */
-.split .w{display:inline-block;white-space:nowrap}
+.split .w,.split .grp{display:inline-block;white-space:nowrap}
 .split .l{display:inline-block;opacity:0;transform:translateY(.3em);filter:blur(6px);
   transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out),filter 700ms var(--ease-out);transition-delay:calc(var(--i)*15ms)}
 .split.in .l{opacity:1;transform:none;filter:none}
@@ -223,7 +223,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 @media (max-width:900px){
   .nav{display:none}
   .stage .shot{width:100vw;aspect-ratio:auto;height:min(128vw,74svh)}
-  .stage .shot .poster{object-position:52% 58%}
+  .stage .shot .poster{object-position:46% 58%}
   .chip.city{display:none}
   .step{grid-template-columns:1fr;padding-left:44px;gap:20px}
   .folders .gap{height:10vh}
@@ -499,11 +499,11 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     el.textContent.trim().split(/(\s+)/).forEach(part => {
       if (!part) return;
       if (/^\s+$/.test(part)) { frag.append(document.createTextNode(' ')); return; }
-      const mk = (txt, cls) => { const w = document.createElement('span'); w.className = 'w' + (cls ? ' ' + cls : ''); w.setAttribute('aria-hidden','true');
+      const mk = (txt, cls, to = frag) => { const w = document.createElement('span'); w.className = 'w' + (cls ? ' ' + cls : ''); w.setAttribute('aria-hidden','true');
         [...txt].forEach(ch => { const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', i++); w.append(l); });
-        frag.append(w); };
+        to.append(w); };
       const m = el.dataset.accent && part.match(/^(\w+)(\W*)$/);
-      if (m && m[1] === el.dataset.accent) { mk(m[1], 'accent'); if (m[2]) mk(m[2], 'tail'); }
+      if (m && m[1] === el.dataset.accent) { const g = document.createElement('span'); g.className = 'grp'; mk(m[1], 'accent', g); if (m[2]) mk(m[2], 'tail', g); frag.append(g); }
       else mk(part);
     });
     el.textContent = ''; el.append(frag); el.classList.add('split');
@@ -589,7 +589,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       want = i; let k = i; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--;
       const im = imgs[k]; if (!im || !im.complete || !im.naturalWidth || k === cur) return;
       cur = k; const cw = cv.width, ch = cv.height, s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight);
-      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = .55, fy = .58;
+      const w = im.naturalWidth * s, h = im.naturalHeight * s, fx = innerWidth <= 900 ? .46 : .55, fy = .58;
       ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), Math.min(0, Math.max(ch - h, ch * fy - h * fy)), w, h);
       shot.classList.add('live');
     };
