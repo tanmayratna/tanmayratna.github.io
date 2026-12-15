@@ -271,7 +271,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=17" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
       <span class="chip now" style="--d:700ms" data-depth="10"><span class="dot"></span>Now at Infosys Finacle</span>
       <span class="chip time" style="--d:820ms" data-depth="14">Delhi · <span id="clock">--:--</span></span>
       <span class="chip city" style="--d:940ms" data-depth="8">UI/UX designer</span>
@@ -533,7 +533,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
 
   // hero: a short chai story drawn frame by frame on a canvas, tied to scroll
   (() => {
-    const N = 91, pad = n => String(n).padStart(3, '0');
+    const N = 73, pad = n => String(n).padStart(3, '0');
     const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d'), hint = document.getElementById('hint');
     const imgs = new Array(N); let cur = -1, want = 0;
     const size = () => { const r = shot.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); cur = -1; draw(want); };
@@ -545,7 +545,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
       ctx.drawImage(im, Math.min(0, Math.max(cw - w, cw * fx - w * fx)), (ch - h) / 2, w, h);
       shot.classList.add('live');
     };
-    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp'; imgs[i] = im; });
+    const load = i => new Promise(res => { const im = new Image(); im.decoding = 'async'; im.onload = im.onerror = () => { if (i === want || i === 0) draw(want); res(); }; im.src = 'hero/' + pad(i + 1) + '.webp?v=17'; imgs[i] = im; });
     if (reduce || !window.gsap || !window.ScrollTrigger) {
       // no scroll story: show the wave
       hint.remove(); load(N - 1).then(() => { want = N - 1; size(); }); addEventListener('resize', size); return;
@@ -555,20 +555,31 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     // load the rest in order, a few at a time
     (async () => { const q = [...Array(N).keys()].slice(1); const run = async () => { while (q.length) await load(q.shift()); }; await Promise.all([run(), run(), run(), run()]); draw(want); })();
     // Scroll sets a target frame; the drawn frame glides toward it, never faster than about the video's own pace.
-    const FPS = 15, GLIDE = .12; let target = 0, pos = 0, last = 0, raf = 0;
+    // If a fast flick leaves the pin before the wave, the page holds at the pin's end and finishes quickly.
+    const FPS = 12, HOLD_FPS = 12, GLIDE = .12; let target = 0, pos = 0, last = 0, raf = 0, held = 0, ready = false;
+    const keys = new Set([' ', 'ArrowDown', 'PageDown', 'End', 'Spacebar']);
+    const stop = e => { if (e.type !== 'keydown' || keys.has(e.key)) e.preventDefault(); };
+    const opts = { passive: false };
+    const hold = () => { if (held) return; held = performance.now(); ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, opts)); };
+    const release = () => { if (!held) return; held = 0; ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, stop, opts)); };
+    let st;
     const tick = t => {
       const dt = Math.min((t - last) / 1000, .05); last = t;
-      const gap = target - pos, cap = FPS * dt;
+      if (held && scrollY > st.end + 1) scrollTo(0, st.end);
+      const gap = target - pos, cap = (held ? HOLD_FPS : FPS) * dt;
       let step = gap * (1 - Math.exp(-dt / GLIDE));
       if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
       pos += step; if (Math.abs(target - pos) < .02) pos = target;
       draw(Math.round(pos));
-      raf = pos === target ? 0 : requestAnimationFrame(tick);
+      if (held && (pos >= N - 1 || t - held > 7000)) release();
+      raf = pos === target && !held ? 0 : requestAnimationFrame(tick);
     };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    const st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3.5), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: s => { target = s.progress * (N - 1); hint.classList.toggle('gone', s.progress > .02); kick(); } });
-    window.__hero = { st, get pos() { return pos; }, get target() { return target; } };
+    st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { target = s.progress * (N - 1); if (!ready) pos = target; hint.classList.toggle('gone', s.progress > .02); kick(); },
+      onLeave: () => { if (ready && pos < N - 1.5) { hold(); kick(); } } });
+    setTimeout(() => { ready = true; }, 700);
+    window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; } };
     addEventListener('resize', size);
   })();
 
