@@ -554,11 +554,21 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch}
     load(0).then(size);
     // load the rest in order, a few at a time
     (async () => { const q = [...Array(N).keys()].slice(1); const run = async () => { while (q.length) await load(q.shift()); }; await Promise.all([run(), run(), run(), run()]); draw(want); })();
-    const state = { f: 0 };
-    gsap.to(state, { f: N - 1, ease: 'none', snap: 'f',
-      scrollTrigger: { trigger: '#stage', start: 'center center', end: '+=' + Math.round(innerHeight * 1.6), pin: true, scrub: .5, anticipatePin: 1, invalidateOnRefresh: true,
-        onUpdate: st => hint.classList.toggle('gone', st.progress > .02) },
-      onUpdate: () => draw(Math.round(state.f)) });
+    // Scroll sets a target frame; the drawn frame glides toward it, never faster than about the video's own pace.
+    const FPS = 15, GLIDE = .12; let target = 0, pos = 0, last = 0, raf = 0;
+    const tick = t => {
+      const dt = Math.min((t - last) / 1000, .05); last = t;
+      const gap = target - pos, cap = FPS * dt;
+      let step = gap * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
+      pos += step; if (Math.abs(target - pos) < .02) pos = target;
+      draw(Math.round(pos));
+      raf = pos === target ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3.5), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { target = s.progress * (N - 1); hint.classList.toggle('gone', s.progress > .02); kick(); } });
+    window.__hero = { st, get pos() { return pos; }, get target() { return target; } };
     addEventListener('resize', size);
   })();
 
