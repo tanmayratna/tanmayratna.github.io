@@ -960,8 +960,8 @@ html.pc-open{overflow:hidden}
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
-  // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3, its ride part gently slowed so it lasts until the bike is off screen): the bytes come down early, it is decoded after the first click or tap, played softly
-  const bikeBytes = fetch('sound/bike.mp3?v=107').then(r => r.arrayBuffer()).catch(() => null);
+  // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3): the bytes come down early, it is decoded after the first click or tap, played softly
+  const bikeBytes = fetch('sound/bike.mp3?v=108').then(r => r.arrayBuffer()).catch(() => null);
   let bikeBuf = null, bikeLoading = false, bikeWant = 0, bikeNow = null;
   const playBike = (off = 0) => { const b = ctx.createBufferSource(), g = ctx.createGain(); b.buffer = bikeBuf; g.gain.value = .6; b.connect(g); g.connect(out); b.start(ctx.currentTime + .005, Math.min(off, 1)); bikeNow = { b, g }; b.onended = () => { if (bikeNow && bikeNow.b === b) bikeNow = null; }; };
   const loadBike = () => {
@@ -1127,7 +1127,7 @@ html.pc-open{overflow:hidden}
     // geometry of the picture (fractions of its width / height)
     const RX = .179, FX = .845, WY = .829, WR = .1477, AR = 428 / 480;
     let env = null, tops = null, fs = 0, W = 0, H = 0, R = 0, wb = 0, G = 0, GI = 0, ACC = 0, VMAX = 0, parkX = 0, fh = 0, fw = 0, topLim = 0;
-    let revT = 0; const LAUNCH = 1.25; // seconds the bike idles in place: matches the engine start in sound/bike.mp3 before its rev and whoosh
+    let revT = 0; const LAUNCH = .34; // a short kick-start: two quick bounces, then it sets off, so it leaves the frame as the sound fades
     let st = 'idle', x = 0, vx = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false, auto = true, beat = 0;
     let wx = 0, wy = 0, wt = -1, ww = 0;
     // the landing, tracked as a rigid body pinned at the rear axle
@@ -1166,8 +1166,8 @@ html.pc-open{overflow:hidden}
     };
     const draw = () => {
       const lean = st === 'ride' ? vx / VMAX * .03 : 0;
-      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + lean + p + (st === 'rev' ? Math.sin(revT * 70) * .004 : 0)));
-      const jig = st === 'rev' ? (Math.sin(revT * 95) * .009 + Math.sin(revT * 61) * .004) * H * Math.min(1, revT / .15) : 0;
+      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + lean + p + (st === 'rev' ? Math.sin(revT / LAUNCH * Math.PI * 4) * .007 : 0)));
+      const jig = st === 'rev' ? -Math.sin(revT / LAUNCH * Math.PI * 4) * .022 * H * (1 - .45 * revT / LAUNCH) : 0;
       const mx = x - W * (RX + FX) / 2, my = (wR.y + wF.y) / 2 - H * WY + s + jig;
       bike.style.transformOrigin = (W * (RX + FX) / 2) + 'px ' + (H * WY) + 'px';
       bike.style.transform = `translate3d(${mx.toFixed(2)}px,${my.toFixed(2)}px,0) rotate(${a.toFixed(4)}rad)`;
@@ -1240,7 +1240,7 @@ html.pc-open{overflow:hidden}
           if (auto) go('weeeee!'); else { st = 'parked'; draw(); ready(true); raf = 0; return; }
         }
       } else if (st === 'rev') {
-        // engine starting: stay put with a small idle shake, then go as the rev builds
+        // kick-start: two quick bounces on the spot, then go
         revT += dt; if (revT >= LAUNCH) { st = 'ride'; vx = fs * .6; wt = 0; }
       } else if (st === 'ride') {
         vx = Math.min(VMAX, vx + ACC * dt); x += vx * dt; if (vx > fs * .3) bike.classList.add('fast');
