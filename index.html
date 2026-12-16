@@ -1797,7 +1797,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   const place = () => {
     if (innerWidth <= 900) { list.style.removeProperty('--stick'); return; }
     const h = folders[0].offsetHeight;
-    list.style.setProperty('--stick', Math.round(Math.max(88, (innerHeight - h) * .4)) + 'px');
+    list.style.setProperty('--stick', Math.round(Math.max(88, (innerHeight - h) * .45)) + 'px');
   };
   addEventListener('resize', () => { place(); check(); });
   place(); check();
