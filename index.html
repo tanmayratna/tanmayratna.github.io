@@ -1023,8 +1023,8 @@ html.pc-open{overflow:hidden}
   };
   // card swap: a soft paper swoosh when a tab brings a project card forward
   const swapClip = clip('sound/swap.mp3?v=1', 's', .7), swap = swapClip.play;
-  // a name appearing over the job pictures: a quiet marker scribble (the file is loud, so it plays well down)
-  const scribClip = clip('sound/scribble.mp3?v=1', 'n', .2), scribble = scribClip.play;
+  // a name appearing over the job pictures: a very quiet, softened marker scribble (high end cut in the file, and it plays well down)
+  const scribClip = clip('sound/scribble.mp3?v=2', 'n', .08), scribble = scribClip.play;
   const unlock = () => { if (on) wake(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
