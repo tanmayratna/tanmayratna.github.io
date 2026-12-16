@@ -298,17 +298,17 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 /* spacers live inside the list so every folder stays stuck until the very end */
 .folders .gap{height:14vh}
 .folders .hold{height:40vh}
-.folder{position:sticky;top:clamp(108px,15vh,150px);padding-top:40px}
+.folder{position:sticky;top:var(--stick,clamp(108px,15vh,150px));padding-top:40px}
 .folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;margin:0;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:default;-webkit-appearance:none;appearance:none;
   font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
   transition:translate .3s var(--ease-out),color .3s ease}
 /* once two or more have stacked up, their tabs flip between them: the one in front reads dark, the rest grey */
-.folder.in .tab{cursor:pointer}.folders.moving .folder .tab{cursor:default}
+.folder.in .tab{cursor:pointer}
 /* every folder's box covers the tab row of the ones under it, so only the tabs and the card itself take the mouse; otherwise a click on a lower folder's tab lands on the folder above */
 .folder{pointer-events:none}.folder .tab,.folder .body{pointer-events:auto}
 .folder.in:not(.front) .tab{color:var(--grey)}
 .folder .tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.folders:not(.moving) .folder.in:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.folder.in:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
 .folder .tab::before{content:attr(data-n);font:500 12px/1 var(--body);color:var(--blue-text);font-variant-numeric:tabular-nums}
 .folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#fff}
 .folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
@@ -1777,7 +1777,8 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     }
     paint();
   };
-  const live = i => stacked && !moving && i <= nat;
+  // the tabs work at any point of the scroll, also while the next folder is rising up from beneath
+  const live = i => stacked && i <= nat;
   tabs.forEach((t, i) => {
     // a mouse press doesn't move focus here, so the browser never scrolls the stuck folder "into view" and pulls the stack apart
     t.addEventListener('mousedown', e => { if (live(i)) e.preventDefault(); });
@@ -1792,8 +1793,14 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   });
   let tk = false;
   addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(() => { tk = false; check(); }); } }, { passive: true });
-  addEventListener('resize', check);
-  check();
+  // on laptops the stack sits a little above the middle of the screen, so the next folder can still be seen rising from beneath
+  const place = () => {
+    if (innerWidth <= 900) { list.style.removeProperty('--stick'); return; }
+    const h = folders[0].offsetHeight;
+    list.style.setProperty('--stick', Math.round(Math.max(88, (innerHeight - h) * .4)) + 'px');
+  };
+  addEventListener('resize', () => { place(); check(); });
+  place(); check();
 })();
 
 // Video call and office scenes: on phones, tapping a person shows only their name for a moment
