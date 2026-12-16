@@ -945,10 +945,10 @@ html.pc-open{overflow:hidden}
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
-  // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3): the bytes come down early, it is decoded after the first click or tap, played softly
-  const bikeBytes = fetch('sound/bike.mp3?v=106').then(r => r.arrayBuffer()).catch(() => null);
-  let bikeBuf = null, bikeLoading = false, bikeWant = 0;
-  const playBike = (off = 0) => { const b = ctx.createBufferSource(), g = ctx.createGain(); b.buffer = bikeBuf; g.gain.value = .6; b.connect(g); g.connect(out); b.start(ctx.currentTime + .005, Math.min(off, 1)); };
+  // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3, its ride part gently slowed so it lasts until the bike is off screen): the bytes come down early, it is decoded after the first click or tap, played softly
+  const bikeBytes = fetch('sound/bike.mp3?v=107').then(r => r.arrayBuffer()).catch(() => null);
+  let bikeBuf = null, bikeLoading = false, bikeWant = 0, bikeNow = null;
+  const playBike = (off = 0) => { const b = ctx.createBufferSource(), g = ctx.createGain(); b.buffer = bikeBuf; g.gain.value = .6; b.connect(g); g.connect(out); b.start(ctx.currentTime + .005, Math.min(off, 1)); bikeNow = { b, g }; b.onended = () => { if (bikeNow && bikeNow.b === b) bikeNow = null; }; };
   const loadBike = () => {
     if (bikeBuf || bikeLoading || !ctx) return; bikeLoading = true;
     bikeBytes.then(b => b ? new Promise((res, rej) => ctx.decodeAudioData(b.slice(0), res, rej)) : Promise.reject())
@@ -959,6 +959,11 @@ html.pc-open{overflow:hidden}
     if (!ready('b')) return;
     if (!bikeBuf) { bikeWant = performance.now(); loadBike(); return; }
     playBike();
+  };
+  // the bike has left the frame: let its sound die away softly rather than cut, whatever the screen size
+  const bikeGone = () => {
+    if (!bikeNow || !ctx) return; const { b, g } = bikeNow, t = ctx.currentTime; bikeNow = null;
+    g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .45); try { b.stop(t + .5); } catch (e) {}
   };
   // the bike coming in from the left: a very soft airy whoosh that travels from the left speaker towards the middle
   const enter = (dur = 1) => {
@@ -980,7 +985,7 @@ html.pc-open{overflow:hidden}
     if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
   });
   show();
-  window.sfx = { boop, roll: bikeRide, enter };
+  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1239,7 +1244,7 @@ html.pc-open{overflow:hidden}
         wee.style.transform = `translate3d(${wx.toFixed(1)}px,${(wy - (1 - Math.min(1, wt / .25)) * 6).toFixed(1)}px,0) rotate(-4deg)`;
         if (o <= 0 && wt > 1) hideWee();
       }
-      if (st === 'ride' && wR.y > fh + H && wF.y > fh + H) { st = 'gone'; beat = 0; hideWee(); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; }
+      if (st === 'ride' && wR.y > fh + H && wF.y > fh + H) { st = 'gone'; beat = 0; hideWee(); if (window.sfx && sfx.gone) sfx.gone(); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; }
       raf = requestAnimationFrame(step);
     };
     const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
