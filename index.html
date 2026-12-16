@@ -1023,8 +1023,8 @@ html.pc-open{overflow:hidden}
   };
   // card swap: a soft paper swoosh when a tab brings a project card forward
   const swapClip = clip('sound/swap.mp3?v=1', 's', .7), swap = swapClip.play;
-  // a name appearing over the job pictures: Tanmay's second marker scribble, at 40% of the file's own volume (.44 here, under the .9 master)
-  const scribClip = clip('sound/scribble.mp3?v=3', 'n', .44), scribble = scribClip.play;
+  // a name appearing over the job pictures: Tanmay's second marker scribble, at 20% of the file's own volume (.22 here, under the .9 master); Tanmay fixed it at 20%
+  const scribClip = clip('sound/scribble.mp3?v=3', 'n', .22), scribble = scribClip.play;
   const unlock = () => { if (on) wake(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
