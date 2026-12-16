@@ -292,18 +292,23 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .step .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1200ms var(--ease-out)}
 .step.on .img img{transform:scale(1)}
 
-/* ---------- work: folders that stack ---------- */
+/* ---------- work: four folders in one stack; a tab brings its folder to the front ---------- */
 .work{padding:var(--sec) 0 0}
-.folders{list-style:none;margin-top:var(--head-gap)}
-/* spacers live inside the list so every folder stays stuck until the very end */
-.folders .gap{height:14vh}
-.folders .hold{height:40vh}
-.folder{position:sticky;top:96px;padding-top:40px}
-.folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;display:flex;align-items:center;gap:7px;white-space:nowrap;
-  font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0}
+.folders{list-style:none;margin-top:var(--head-gap);padding-top:26px;display:grid}
+/* every folder sits in the same spot; --k is how far back it is (0 = in front), set from the script */
+.folder{grid-area:1/1;position:relative;padding-top:40px;display:flex;flex-direction:column;pointer-events:none;transform-origin:50% 0;
+  transform:translateY(calc(var(--k,0) * -8px)) scale(calc(1 - var(--k,0) * .014));transition:transform .44s cubic-bezier(.25,.75,.25,1),filter .44s ease}
+.folder:not(.on){filter:brightness(calc(1 - var(--k,0) * .03))}
+.folder.on .body{pointer-events:auto}
+.folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;margin:0;display:flex;align-items:center;gap:7px;white-space:nowrap;pointer-events:auto;cursor:pointer;-webkit-appearance:none;appearance:none;
+  font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
+  transition:translate .3s var(--ease-out),color .3s ease}
+.folder:not(.on) .tab{color:var(--grey)}
+.folder .tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.folder:not(.on) .tab:hover{translate:0 -3px;color:var(--ink)}}
 .folder .tab::before{content:attr(data-n);font:500 12px/1 var(--body);color:var(--blue-text);font-variant-numeric:tabular-nums}
 .folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#fff}
-.folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+.folder .body{flex:1;position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   box-shadow:0 -12px 30px -22px rgba(20,20,40,.25),0 30px 60px -40px rgba(20,20,40,.35)}
 .folder .meta{padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-width:0}
 .folder h3{font-size:clamp(26px,2.6vw,36px);line-height:1.02;letter-spacing:-.04em}
@@ -582,12 +587,10 @@ html.pc-open{overflow:hidden}
   .stage .shot .poster{object-position:46% 58%}
   .chip.city{display:none}
   .step{grid-template-columns:1fr;padding-left:44px;gap:20px}
-  .folders .gap{height:10vh}
-  .folders .hold{height:28vh}
-  .folder{top:72px;padding-top:35px}
+  .folders{padding-top:20px}
+  .folder{padding-top:35px}
   .folder .tab{height:36px;font-size:13px;padding:0 14px;left:calc(var(--x) + 18px)}
   .folder .tab::before{font-size:13px;font-weight:600}
-  .folder .tab .tn{display:none}
   .folder .body{grid-template-columns:1fr}
   .folder .pic{order:-1;aspect-ratio:16/9;border-left:0;border-bottom:1px solid var(--line)}
   .folder .meta{padding:18px 20px 20px;min-height:212px}
@@ -598,15 +601,12 @@ html.pc-open{overflow:hidden}
   .folder .act .pill{width:100%;justify-content:center}
   .folder .act.two{flex-direction:column;flex-wrap:nowrap;gap:8px}
   .folder .act.two .pill{height:46px;font-size:15.5px;padding:0 22px}
-  /* phones and tablets: the project cards sit one after another, no number tabs, no stacking */
-  .folder{position:relative;top:auto;padding-top:0}
-  .folder .tab{display:none}
-  .folders .gap{height:20px}
-  .folders .hold{height:0}
   .desk-hint{top:-30px}
   .end .top-row{grid-template-columns:1fr}
   .end .links{justify-self:start;margin-right:0}
 }
+/* small phones: the tabs keep just their numbers so all four fit */
+@media (max-width:640px){.folder .tab .tn{display:none}}
 @media (prefers-reduced-motion:reduce){
   .stage .shot canvas,.stage .shot .poster{transform:none}
   *,*::before,*::after{transition-duration:1ms!important;transition-delay:0ms!important;animation:none!important;scroll-behavior:auto!important}
@@ -683,8 +683,8 @@ html.pc-open{overflow:hidden}
       <p class="sub reveal" style="--d:200ms">An app I built myself, then real estate, family safety and fitness.</p>
     </div>
     <ol class="folders">
-        <li class="folder first" style="--x:0%">
-          <span class="tab" data-n="01"><span class="tn">Sculpt</span></span>
+        <li class="folder on" style="--x:0%">
+          <button class="tab" type="button" data-n="01"><span class="tn">Sculpt</span></button>
           <div class="body">
             <div class="meta">
               <h3>Sculpt<span class="tagside">my own app</span></h3>
@@ -695,9 +695,8 @@ html.pc-open{overflow:hidden}
             <div class="pic"><img src="work/sculpt.webp?v=106" alt="Two Sculpt screens: a dinner plate with dal, eggs and rotis, and three dishes you can cook from what you have"></div>
           </div>
         </li>
-        <li class="gap" aria-hidden="true"></li>
         <li class="folder" style="--x:24%">
-          <span class="tab" data-n="02"><span class="tn">Snapdoor</span></span>
+          <button class="tab" type="button" data-n="02"><span class="tn">Snapdoor</span></button>
           <div class="body">
             <div class="meta">
               <h3>Snapdoor</h3>
@@ -708,9 +707,8 @@ html.pc-open{overflow:hidden}
             <div class="pic"><img src="work/snapdoor.webp" alt="Snapdoor seller flow in a browser window"></div>
           </div>
         </li>
-        <li class="gap" aria-hidden="true"></li>
         <li class="folder" style="--x:48%">
-          <span class="tab" data-n="03"><span class="tn">Tripcircle</span></span>
+          <button class="tab" type="button" data-n="03"><span class="tn">Tripcircle</span></button>
           <div class="body">
             <div class="meta">
               <h3>Tripcircle</h3>
@@ -721,9 +719,8 @@ html.pc-open{overflow:hidden}
             <div class="pic"><img src="work/tripcircle.webp" alt="Two Tripcircle screens: family members on a map, and how SOS works"></div>
           </div>
         </li>
-        <li class="gap" aria-hidden="true"></li>
         <li class="folder" style="--x:72%">
-          <span class="tab" data-n="04"><span class="tn">Gust</span></span>
+          <button class="tab" type="button" data-n="04"><span class="tn">Gust</span></button>
           <div class="body">
             <div class="meta">
               <h3>Gust Fitness</h3>
@@ -734,7 +731,6 @@ html.pc-open{overflow:hidden}
             <div class="pic"><img src="work/gust.webp" alt="Gust Fitness tracker screens"></div>
           </div>
         </li>
-        <li class="hold" aria-hidden="true"></li>
     </ol>
   </div>
 </section>
@@ -1651,13 +1647,8 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     cup.style.transform = `translate3d(${pt.x.toFixed(1)}px,${head.toFixed(1)}px,0)`;
     setFill(reduce ? 1 : Math.min(1, Math.max(0, (head - p0) / (p1 - p0))));
     steps.forEach((st, i) => st.classList.toggle('on', reduce || head >= pins[i] - 2));
-    // folders: each one sticks and stays; the ones underneath dim a little, tab and all
-    folders.forEach((f, i) => {
-      if (fTops[i] < vh*.85) f.classList.add('seen');
-      if (i === folders.length - 1 || reduce) { f.style.filter = ''; return; }
-      const t = Math.min(1, Math.max(0, 1 - (fTops[i+1] - fTops[i]) / (vh*.6)));
-      f.style.filter = t > 0 ? `brightness(${(1 - t*.035).toFixed(3)})` : '';
-    });
+    // folders: the pictures settle once the stack comes into view
+    folders.forEach((f, i) => { if (fTops[i] < vh*.85) f.classList.add('seen'); });
     // nav
     let on = '';
     secs.forEach(([id, r]) => { if (r.top < vh*.5 && r.bottom > vh*.5) on = id; });
@@ -1666,6 +1657,63 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
   addEventListener('resize', () => { if (innerWidth !== vwS) { vwS = innerWidth; vhS = innerHeight; drawRail(); } onScroll(); });
   onScroll();
+})();
+
+// Selected work: four folders in one stack. A tab, the arrow keys or a swipe on phones brings a folder to the front:
+// it lifts up out of the stack, comes forward over the others and settles; its words come in, then the phones a beat later
+(() => {
+  const list = document.querySelector('.folders'); if (!list) return;
+  const folders = [...list.querySelectorAll('.folder')], tabs = folders.map(f => f.querySelector('.tab'));
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const DUR = 440, back = k => `translateY(${-8 * k}px) scale(${1 - .014 * k})`;
+  let order = folders.map((_, i) => i), cur = 0, zt = 0;
+  const apply = () => order.forEach((i, k) => {
+    const f = folders[i], b = f.querySelector('.body'), on = k === 0;
+    f.style.setProperty('--k', k); f.style.zIndex = 20 - 2 * k; f.classList.toggle('on', on);
+    tabs[i].setAttribute('aria-current', on ? 'true' : 'false'); tabs[i].tabIndex = on ? 0 : -1;
+    b.inert = !on; on ? b.removeAttribute('aria-hidden') : b.setAttribute('aria-hidden', 'true');
+  });
+  const show = (i, focus) => {
+    if (focus) tabs[i].focus({ preventScroll: true });
+    if (i === cur) return;
+    const f = folders[i], from = order.indexOf(i);
+    order = [i, ...order.filter(x => x !== i)]; cur = i;
+    clearTimeout(zt); folders.forEach(x => x.getAnimations().forEach(a => a.cancel()));
+    apply();
+    if (still.matches) return;
+    // it stays under the front folder while it lifts, then comes over the top and settles into place
+    f.style.zIndex = 17;
+    f.animate([
+      { transform: back(from), easing: 'cubic-bezier(.3,.5,.4,1)' },
+      { transform: `translateY(${-8 * from - 20}px) scale(${1 - .014 * from})`, offset: .42, easing: 'cubic-bezier(.2,.75,.25,1)' },
+      { transform: 'none' }
+    ], DUR);
+    zt = setTimeout(() => {
+      f.style.zIndex = 21;
+      const m = f.querySelector('.meta'), img = f.querySelector('.pic img');
+      if (m) m.animate([{ opacity: .3, translate: '0 8px' }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      if (img) img.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 440, delay: 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+    }, DUR * .42);
+  };
+  apply();
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(i));
+    t.addEventListener('keydown', e => {
+      const n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (j === undefined) return;
+      e.preventDefault(); show(j, true);
+    });
+  });
+  // phones: a sideways swipe on the card moves to the next or the previous project
+  let sx = 0, sy = 0, sw = false;
+  list.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; sw = e.touches.length === 1; }, { passive: true });
+  list.addEventListener('touchend', e => {
+    if (!sw) return; sw = false;
+    const t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+    const j = cur + (dx < 0 ? 1 : -1);
+    if (j >= 0 && j < folders.length) show(j);
+  }, { passive: true });
 })();
 
 // Video call and office scenes: on phones, tapping a person shows only their name for a moment
