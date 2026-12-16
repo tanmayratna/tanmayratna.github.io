@@ -1697,6 +1697,8 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   };
   apply();
   tabs.forEach((t, i) => {
+    // phones show only the number, so each tab still carries the project's name for screen readers
+    const h = folders[i].querySelector('h3'); if (h) t.setAttribute('aria-label', h.firstChild.textContent.trim());
     t.addEventListener('click', () => show(i));
     t.addEventListener('keydown', e => {
       const n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
