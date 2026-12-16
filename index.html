@@ -288,8 +288,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--grey)}
 .rows li span:last-child{color:var(--ink-2);font-weight:500;text-align:right}
 .folder .act{margin-top:auto;padding-top:22px}
-/* two buttons share one width, stacked when the card is too narrow for both on one line */
-.folder .act.two{display:flex;flex-wrap:wrap;gap:10px}
+/* Sculpt card: two buttons stacked at one shared width (the text column is too narrow for both on one line) */
+.folder .act.two{display:grid;grid-template-columns:max-content;gap:10px}
 .folder .act.two .pill{justify-content:center}
 .folder .pic{position:relative;aspect-ratio:3/2;background:#e8e8e8;border-left:1px solid var(--line);overflow:hidden}
 .folder .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 900ms var(--ease-out)}
@@ -570,7 +570,7 @@ html.pc-open{overflow:hidden}
   .folder .rows{display:none}
   .folder .act{padding-top:16px}
   .folder .act .pill{width:100%;justify-content:center}
-  .folder .act.two{flex-direction:column;gap:8px}
+  .folder .act.two{grid-template-columns:1fr;gap:8px}
   /* phones and tablets: the project cards sit one after another, no number tabs, no stacking */
   .folder{position:relative;top:auto;padding-top:0}
   .folder .tab{display:none}
