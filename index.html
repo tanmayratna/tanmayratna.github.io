@@ -279,7 +279,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0}
 .folder .tab::before{content:attr(data-n);font:500 12px/1 var(--body);color:var(--blue-text);font-variant-numeric:tabular-nums}
 .folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#fff}
-.folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);
+.folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   box-shadow:0 -12px 30px -22px rgba(20,20,40,.25),0 30px 60px -40px rgba(20,20,40,.35)}
 .folder .meta{padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-width:0}
 .folder h3{font-size:clamp(26px,2.6vw,36px);line-height:1.02;letter-spacing:-.04em}
@@ -288,9 +288,10 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .rows li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--grey)}
 .rows li span:last-child{color:var(--ink-2);font-weight:500;text-align:right}
 .folder .act{margin-top:auto;padding-top:22px}
-/* Sculpt card: two buttons stacked at one shared width (the text column is too narrow for both on one line) */
-.folder .act.two{display:grid;grid-template-columns:max-content;gap:10px}
-.folder .act.two .pill{justify-content:center}
+/* Sculpt card: two buttons side by side on laptops; they scale a touch with the column so both fit on one line */
+.folder .act.two{display:flex;flex-wrap:wrap;gap:8px;container-type:inline-size}
+.folder .act.two .pill{justify-content:center;white-space:nowrap;height:44px;font-size:14px;font-size:clamp(13px,3.7cqi,14.5px);padding:0 16px;padding:0 clamp(13px,4.4cqi,18px);gap:7px}
+.folder .act.two .pill svg{width:15px;height:15px}
 .folder .pic{position:relative;aspect-ratio:3/2;background:#e8e8e8;border-left:1px solid var(--line);overflow:hidden}
 .folder .pic img{width:100%;height:100%;object-fit:cover;transform:scale(1.03);transition:transform 900ms var(--ease-out)}
 .folder.seen .pic img{transform:none}
@@ -570,7 +571,8 @@ html.pc-open{overflow:hidden}
   .folder .rows{display:none}
   .folder .act{padding-top:16px}
   .folder .act .pill{width:100%;justify-content:center}
-  .folder .act.two{grid-template-columns:1fr;gap:8px}
+  .folder .act.two{flex-direction:column;flex-wrap:nowrap;gap:8px}
+  .folder .act.two .pill{height:46px;font-size:15.5px;padding:0 22px}
   /* phones and tablets: the project cards sit one after another, no number tabs, no stacking */
   .folder{position:relative;top:auto;padding-top:0}
   .folder .tab{display:none}
