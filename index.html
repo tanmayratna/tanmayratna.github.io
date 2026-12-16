@@ -304,6 +304,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
   transition:translate .3s var(--ease-out),color .3s ease}
 /* once all four have stacked up, the tabs flip between them: the one in front reads dark, the rest grey */
 .folders.stacked .tab{cursor:pointer}
+/* every folder's box covers the tab row of the ones under it, so only the tabs and the card itself take the mouse; otherwise a click on a lower folder's tab lands on the folder above */
+.folder{pointer-events:none}.folder .tab,.folder .body{pointer-events:auto}
 .folders.stacked .folder:not(.front) .tab{color:var(--grey)}
 .folder .tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.folders.stacked .folder:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
