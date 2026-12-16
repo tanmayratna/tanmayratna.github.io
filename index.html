@@ -908,7 +908,7 @@ html.pc-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-// soft sounds, all made right here with the Web Audio API (no sound files): a tiny bubble boop when something pops up on hover, a soft vroom for the bike.
+// soft sounds, all made right here with the Web Audio API (no sound files): a tiny bubble boop when something pops up on hover; the bike plays a short recorded sound.
 // nothing plays until the first click or tap; the switch in the header turns them off and the choice is remembered.
 (() => {
   const btn = document.getElementById('sndbtn');
@@ -929,6 +929,7 @@ html.pc-open{overflow:hidden}
       const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ctx.state === 'suspended') ctx.resume();
+    loadBike();
     return ctx;
   };
   const ready = k => {
@@ -944,23 +945,19 @@ html.pc-open{overflow:hidden}
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
-  // bike: a small, soft "vroom": a low buzzy note that revs up and settles, with a little putt-putt flutter, kept quiet and rounded
-  const rev = (t, dur, f0, f1, pk) => {
-    const o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), am = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-    o.type = 'sawtooth';
-    o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur * .45); o.frequency.exponentialRampToValueAtTime(f0 * 1.15, t + dur);
-    lp.type = 'lowpass'; lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(900, t + dur * .45); lp.frequency.linearRampToValueAtTime(420, t + dur); lp.Q.value = 2;
-    lfo.type = 'sine'; lfo.frequency.setValueAtTime(18, t); lfo.frequency.linearRampToValueAtTime(34, t + dur * .45); lg.gain.value = .35; am.gain.value = .65;
-    lfo.connect(lg); lg.connect(am.gain);
-    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(pk, t + .05); g.gain.setValueAtTime(pk, t + dur * .55); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    o.connect(lp); lp.connect(am); am.connect(g); g.connect(out);
-    o.start(t); lfo.start(t); o.stop(t + dur + .02); lfo.stop(t + dur + .02);
+  // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3), loaded after the first click or tap, played softly
+  let bikeBuf = null, bikeLoading = false;
+  const loadBike = () => {
+    if (bikeBuf || bikeLoading || !ctx) return; bikeLoading = true;
+    fetch('sound/bike.mp3?v=106').then(r => r.arrayBuffer())
+      .then(b => new Promise((res, rej) => ctx.decodeAudioData(b, res, rej)))
+      .then(b => { bikeBuf = b; }).catch(() => { bikeLoading = false; });
   };
-  const vroom = (twice = true) => {
+  const bikeRide = () => {
     if (!ready('b')) return;
-    const t = ctx.currentTime + .01;
-    if (twice) rev(t, .42, 70, 140, .045);
-    else rev(t, .55, 80, 175, .045);
+    if (!bikeBuf) { loadBike(); return; }
+    const t = ctx.currentTime + .005, b = ctx.createBufferSource(), g = ctx.createGain();
+    b.buffer = bikeBuf; g.gain.value = .6; b.connect(g); g.connect(out); b.start(t);
   };
   const unlock = () => { if (on) wake(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
@@ -969,7 +966,7 @@ html.pc-open{overflow:hidden}
     if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
   });
   show();
-  window.sfx = { boop, whoosh: () => vroom(true), roll: () => vroom(false) };
+  window.sfx = { boop, roll: bikeRide };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1239,7 +1236,6 @@ html.pc-open{overflow:hidden}
       T = tr + tf; fvx = (lx - rx0) / T; fvy = -GI * tr;
       rx = rx0; ry = y0; ra = a0; tin = 0; sink = sinkV = dive = diveV = rw = rv = 0; op = 1;
       st = 'fly'; bike.classList.remove('fast'); bike.classList.add('on'); pose(rx, ry, ra); run();
-      if (window.sfx) sfx.whoosh();
     }
     const vroom = () => { if (reduce || st !== 'parked') return; go('vroom!'); run(); };
     bike.addEventListener('click', vroom);
