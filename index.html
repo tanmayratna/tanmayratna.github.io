@@ -920,12 +920,12 @@ html.pc-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
 // soft sounds, all made right here with the Web Audio API (no sound files): a tiny bubble boop when something pops up on hover, a soft whoosh as the bike comes in; the ride plays a short recorded sound.
-// nothing plays until the first click or tap; the switch in the header turns them off and the choice is remembered.
+// sound starts off; on a first visit a small note points at the switch in the header, one click turns sound on, and the choice is remembered.
 (() => {
   const btn = document.getElementById('sndbtn'), hint = document.getElementById('sndhint');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let saved = null; try { saved = localStorage.getItem('snd'); } catch (e) {}
-  let on = saved ? saved === 'on' : !quiet;
+  let on = saved === 'on'; // off until the visitor turns it on with the switch; their choice is remembered
   let ctx = null, out = null, noise = null, lastAt = {};
   const AC = window.AudioContext || window.webkitAudioContext;
   const show = () => { if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.title = on ? 'Sound on' : 'Sound off'; } };
@@ -996,14 +996,14 @@ html.pc-open{overflow:hidden}
   const unlock = () => { if (on) wake(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
-    on = !on; show(); if (!on) hintOff(); try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
+    on = !on; show(); hintOff(); try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
     if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
   });
   show();
-  if (hint) {
-    if (on && AC) setTimeout(() => { if (on && !(ctx && ctx.state === 'running')) hint.classList.add('show'); }, 1600);
-    // tapping the note itself unlocks sound and answers with one soft boop
-    hint.addEventListener('click', () => { if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go, () => {}); } });
+  if (hint && btn) {
+    // first visit only: the note points at the switch; a click on the switch (or the note) turns sound on and answers with one soft boop
+    if (!saved && !quiet && AC) setTimeout(() => { if (!on) hint.classList.add('show'); }, 1600);
+    hint.addEventListener('click', () => { if (!on) btn.click(); });
   }
   window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter };
 })();
