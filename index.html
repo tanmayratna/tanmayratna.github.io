@@ -45,9 +45,11 @@ p,li{text-wrap:pretty}
 .top{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:center;padding:16px clamp(16px,3vw,32px);pointer-events:none}
 /* flat at the top of the page; once you scroll, the name, links and resume gather into one floating glass dock */
 .bar{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;padding:0;border-radius:999px;pointer-events:none;
-  transition:width .55s var(--ease-out),padding .55s var(--ease-out)}
+  -webkit-backdrop-filter:blur(0) saturate(1);backdrop-filter:blur(0) saturate(1);
+  transition:width .55s var(--ease-out),padding .55s var(--ease-out),backdrop-filter .4s var(--ease-out),-webkit-backdrop-filter .4s var(--ease-out)}
+.top.docked .bar{-webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.05);backdrop-filter:blur(20px) saturate(1.9) brightness(1.05)}
 .bar::before,.bar::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;pointer-events:none;transition:opacity .4s var(--ease-out)}
-.bar::before{-webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.05);backdrop-filter:blur(20px) saturate(1.9) brightness(1.05);background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));
+.bar::before{background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.38));
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(20,24,40,.07),0 14px 34px -16px rgba(20,24,40,.38),0 2px 6px -3px rgba(20,24,40,.12)}
 .bar::after{background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.75),rgba(255,255,255,0) 52%),linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.32) 50%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
 .bar>*{pointer-events:auto}
