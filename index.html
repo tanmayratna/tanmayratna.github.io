@@ -1728,6 +1728,8 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     if (!now && front !== last) show(last); else paint();
   };
   tabs.forEach((t, i) => {
+    // a mouse press doesn't move focus here, so the browser never scrolls the stuck folder "into view" and pulls the stack apart
+    t.addEventListener('mousedown', e => { if (stacked) e.preventDefault(); });
     t.addEventListener('click', () => { if (stacked) show(i); });
     t.addEventListener('keydown', e => {
       if (!stacked) return;
