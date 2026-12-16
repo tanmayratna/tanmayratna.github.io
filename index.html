@@ -1703,42 +1703,52 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
 
 // Selected work: the folders stack up as you scroll, exactly as before. Once two or more have stacked, their tabs flip between them:
 // the folder lifts a little out of the stack, comes over the top and settles; its words come in, then the phones a beat later.
-// When the next folder starts sliding in, or you scroll back up, the stack goes back to its scroll order.
+// A folder that scrolls in always lands on top, and the one you picked stays just under it. Scroll back up and the stack goes back to its scroll order.
 (() => {
   const list = document.querySelector('.folders'); if (!list) return;
   const folders = [...list.querySelectorAll('.folder')], tabs = folders.map(f => f.querySelector('.tab'));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DUR = 440;
-  let nat = 0, front = 0, stacked = false, moving = false, zt = 0;
+  let nat = 0, stacked = false, moving = false, order = [0], zt = 0;
+  const upto = k => Array.from({ length: k + 1 }, (_, i) => i);
+  const top = () => order[order.length - 1];
+  const plain = () => order.every((v, i) => v === i);
   tabs.forEach((t, i) => { const h = folders[i].querySelector('h3'); if (h) t.setAttribute('aria-label', h.firstChild.textContent.trim()); });
-  const paint = () => folders.forEach((f, i) => {
-    const inS = stacked && i <= nat, on = i === front, b = f.querySelector('.body');
-    f.classList.toggle('front', on); f.classList.toggle('in', inS);
-    tabs[i].setAttribute('aria-current', inS && on ? 'true' : 'false');
-    tabs[i].tabIndex = inS && on ? 0 : -1;
-    b.inert = inS && !on; inS && !on ? b.setAttribute('aria-hidden', 'true') : b.removeAttribute('aria-hidden');
-    if (front === nat) { f.style.zIndex = ''; if (inS) f.style.filter = on ? '' : 'brightness(.965)'; return; }
-    f.style.zIndex = on ? 21 : 10 + i;
-    if (i <= nat) f.style.filter = on ? '' : 'brightness(.965)';
-  });
-  const show = (i, focus) => {
+  // the stuck folders layer in the order they were picked; folders still to come sit above all of them, so they always land on top
+  const zOf = i => i <= nat ? 10 + order.indexOf(i) * 2 : 30 + i;
+  const paint = () => {
+    const pk = !plain(), front = top();
+    list.classList.toggle('picked', pk);
+    folders.forEach((f, i) => {
+      const inS = stacked && i <= nat, on = i === front, b = f.querySelector('.body');
+      f.classList.toggle('front', on); f.classList.toggle('in', inS);
+      tabs[i].setAttribute('aria-current', inS && on ? 'true' : 'false');
+      tabs[i].tabIndex = inS && on ? 0 : -1;
+      b.inert = inS && !on; inS && !on ? b.setAttribute('aria-hidden', 'true') : b.removeAttribute('aria-hidden');
+      if (!pk) { f.style.zIndex = ''; return; } // plain scroll order: the page order already stacks them, and the scroll code dims them
+      f.style.zIndex = zOf(i);
+      if (i <= nat) f.style.filter = on ? '' : 'brightness(.965)';
+    });
+  };
+  // bring folder i to the top; with reset, the rest settle back into scroll order once it has landed
+  const show = (i, focus, reset) => {
     if (focus) tabs[i].focus({ preventScroll: true });
-    if (i === front) return;
-    const f = folders[i];
+    if (i === top() && !reset) return;
     clearTimeout(zt); folders.forEach(x => x.getAnimations().forEach(a => a.cancel()));
-    const was = folders[front]; front = i;
-    list.classList.toggle('picked', i !== nat);
-    paint();
-    if (still.matches) return;
-    // it stays under the old front folder while it lifts, then comes over the top and settles into place
-    f.style.zIndex = 20; was.style.zIndex = 21;
+    const done = () => { order = reset ? upto(nat) : order.filter(x => x !== i).concat(i); paint(); };
+    if (still.matches || i === top()) { done(); return; }
+    const f = folders[i], was = folders[top()];
+    // it stays just under the folder on top while it lifts, then comes over the top and settles into place
+    folders.forEach((x, j) => { x.style.zIndex = zOf(j); });
+    f.style.zIndex = zOf(top()) - 1;
     f.animate([
       { transform: 'none', easing: 'cubic-bezier(.3,.5,.4,1)' },
       { transform: 'translateY(-14px)', offset: .42, easing: 'cubic-bezier(.2,.75,.25,1)' },
       { transform: 'none' }
     ], DUR);
     zt = setTimeout(() => {
-      paint();
+      done();
+      if (list.classList.contains('picked')) f.style.zIndex = zOf(i); else f.style.zIndex = '';
       const m = f.querySelector('.meta'), img = f.querySelector('.pic img');
       if (m) m.animate([{ opacity: .5, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
       if (img) img.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 440, delay: 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
@@ -1751,22 +1761,26 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     let k = 0;
     if (sticky) folders.forEach((f, i) => { if (Math.abs(tops[i] - a) < 2) k = i; });
     const next = folders[k + 1], coming = !!next && sticky && tops[k + 1] < a + folders[0].offsetHeight - 1;
-    const now = sticky && k >= 1, changed = k !== nat;
-    if (!changed && now === stacked && coming === moving) return;
-    const picked = front !== nat;
+    const now = sticky && k >= 1, old = nat;
+    if (k === old && now === stacked && coming === moving) return;
     nat = k; stacked = now; moving = coming;
     list.classList.toggle('stacked', now); list.classList.toggle('moving', coming);
-    // left alone, the top folder is simply the last one that stuck
-    if (!picked) { front = nat; paint(); return; }
-    // a tab had picked one, and the next folder is sliding in or one has slid out: back to scroll order first, so it lands on top as before
-    if (changed || coming || !now) { if (front > nat) { front = nat; list.classList.remove('picked'); paint(); } else show(nat); return; }
+    if (k > old) { for (let j = old + 1; j <= k; j++) order.push(j); paint(); return; } // new folders land on top; a pick stays just under them
+    if (k < old) {
+      // scrolled back up: back to scroll order, with the last stuck folder on top
+      const rest = order.filter(x => x <= k);
+      order = rest;
+      if (plain() || !now) { order = upto(k); paint(); return; }
+      if (top() === k) { order = upto(k); paint(); return; }
+      show(k, false, true); return;
+    }
     paint();
   };
   const live = i => stacked && !moving && i <= nat;
   tabs.forEach((t, i) => {
     // a mouse press doesn't move focus here, so the browser never scrolls the stuck folder "into view" and pulls the stack apart
     t.addEventListener('mousedown', e => { if (live(i)) e.preventDefault(); });
-    const go = (j, focus) => { if (j !== front && window.sfx) sfx.swap(); show(j, focus); };
+    const go = (j, focus) => { if (j !== top() && window.sfx) sfx.swap(); show(j, focus); };
     t.addEventListener('click', () => { if (live(i)) go(i); });
     t.addEventListener('keydown', e => {
       if (!live(i)) return;
