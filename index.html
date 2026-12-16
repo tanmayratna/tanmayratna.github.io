@@ -1128,7 +1128,7 @@ html.pc-open{overflow:hidden}
     // geometry of the picture (fractions of its width / height)
     const RX = .179, FX = .845, WY = .829, WR = .1477, AR = 428 / 480;
     let env = null, tops = null, fs = 0, W = 0, H = 0, R = 0, wb = 0, G = 0, GI = 0, ACC = 0, VMAX = 0, parkX = 0, fh = 0, fw = 0, topLim = 0;
-    let revT = 0; const LAUNCH = .34; // a short kick-start: two quick bounces, then it sets off, so it leaves the frame as the sound fades
+    let revT = 0; const LAUNCH = .52, HOPS = 4; // a short kick-start: four quick bounces in time with the engine catching, then it sets off
     let st = 'idle', x = 0, vx = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false, auto = true, beat = 0;
     let wx = 0, wy = 0, wt = -1, ww = 0;
     // the landing, tracked as a rigid body pinned at the rear axle
@@ -1167,8 +1167,8 @@ html.pc-open{overflow:hidden}
     };
     const draw = () => {
       const lean = st === 'ride' ? vx / VMAX * .03 : 0;
-      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + lean + p + (st === 'rev' ? Math.sin(revT / LAUNCH * Math.PI * 4) * .007 : 0)));
-      const jig = st === 'rev' ? -Math.sin(revT / LAUNCH * Math.PI * 4) * .022 * H * (1 - .45 * revT / LAUNCH) : 0;
+      const a = Math.max(-.75, Math.min(.75, Math.atan2(wF.y - wR.y, wb) + lean + p + (st === 'rev' ? Math.sin(revT / LAUNCH * Math.PI * 2 * HOPS) * .007 : 0)));
+      const jig = st === 'rev' ? -Math.sin(revT / LAUNCH * Math.PI * 2 * HOPS) * .022 * H * (1 - .45 * revT / LAUNCH) : 0;
       const mx = x - W * (RX + FX) / 2, my = (wR.y + wF.y) / 2 - H * WY + s + jig;
       bike.style.transformOrigin = (W * (RX + FX) / 2) + 'px ' + (H * WY) + 'px';
       bike.style.transform = `translate3d(${mx.toFixed(2)}px,${my.toFixed(2)}px,0) rotate(${a.toFixed(4)}rad)`;
@@ -1429,6 +1429,10 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     const FPS = 12, HOLD_FPS = 12, GLIDE = .12;
     // the opening 2.5s always plays at the video's pace; after it the limit eases up to 3.5x over the next second of story
     const pace = p => { const k = Math.min(1, Math.max(0, (p - 30) / 10)); return 1 + 2.5 * k * k * (3 - 2 * k); };
+    // speed-aware: a visitor who scrolls hard gets the whole story played out quicker, but never in less than 2 seconds.
+    // rush is how hard they're scrolling (0 calm, 1 hard); it holds until the story has caught up, and boost eases toward it so the pace never jerks
+    const FAST_FPS = (N - 1) / 1.8, CALM = 1.5, HARD = 3; // 1.8s at full pace plus the ease-in and settle comes to about 2s
+    let rush = 0, boost = 0;
     let target = 0, pos = 0, last = 0, raf = 0, held = 0, ready = false, clampHold = false;
     const keys = new Set([' ', 'ArrowDown', 'PageDown', 'End', 'Spacebar']);
     const stop = e => { if (e.type !== 'keydown' || keys.has(e.key)) e.preventDefault(); };
@@ -1444,23 +1448,27 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       const dt = Math.min((t - last) / 1000, .05); last = t;
       if (held && clampHold && fine && scrollY > st.end + 1) toEnd();
       // the story always comes to rest on a whole frame, so a paused scroll never shows two frames blended
-      const goal = Math.round(target), gap = goal - pos, cap = (held ? HOLD_FPS : FPS) * pace(pos) * dt;
+      const goal = Math.round(target), gap = goal - pos;
+      if (!held && Math.abs(gap) < 1) rush *= Math.exp(-dt / .4);
+      boost += (rush - boost) * (1 - Math.exp(-dt / .18));
+      const calm = (held ? HOLD_FPS : FPS) * pace(pos), cap = (calm + (FAST_FPS - calm) * boost) * dt;
       let step = gap * (1 - Math.exp(-dt / GLIDE));
       if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
       pos += step; if (Math.abs(goal - pos) < .02) pos = goal;
       draw(pos); zoom(pos / (N - 1));
       if (held && (pos >= Math.min(goal, N - 1) - .5 || t - held > 7000)) release();
-      raf = pos === goal && !held ? 0 : requestAnimationFrame(tick);
+      raf = pos === goal && !held && boost < .01 ? 0 : requestAnimationFrame(tick);
     };
     const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
     st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
       onUpdate: s => { target = s.progress * (N - 1); if (!ready) pos = target; hint.classList.toggle('gone', s.progress > .02);
+        if (ready && !window.__navJump) { const v = Math.abs(s.getVelocity()) / innerHeight, k = Math.min(1, Math.max(0, (v - CALM) / (HARD - CALM))); rush = Math.max(rush, k * k * (3 - 2 * k)); }
         // a hard flick near the end: pause the page inside the pin, so nothing has to jump back
         if (ready && !window.__navJump && s.direction > 0 && s.progress > .8 && s.progress < 1 && target - pos > 10) hold(false);
         kick(); },
       onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
     setTimeout(() => { ready = true; }, 700);
-    window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; } };
+    window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
     addEventListener('resize', size);
   })();
 
