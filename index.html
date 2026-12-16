@@ -908,7 +908,7 @@ html.pc-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-// soft sounds, all made right here with the Web Audio API (no sound files): a pencil scratch for scribbles you hover, a bike whoosh.
+// soft sounds, all made right here with the Web Audio API (no sound files): a tiny bubble boop when something pops up on hover, a bike whoosh.
 // nothing plays until the first click or tap; the switch in the header turns them off and the choice is remembered.
 (() => {
   const btn = document.getElementById('sndbtn');
@@ -933,25 +933,16 @@ html.pc-open{overflow:hidden}
   };
   const ready = k => {
     if (!on || !ctx || ctx.state !== 'running' || document.hidden) return false;
-    const n = performance.now(); if (lastAt[k] && n - lastAt[k] < 140) return false; lastAt[k] = n; return true;
+    const n = performance.now(); if (lastAt[k] && n - lastAt[k] < (k === 'o' ? 70 : 140)) return false; lastAt[k] = n; return true;
   };
   const src = () => { const b = ctx.createBufferSource(); b.buffer = noise; b.loop = true; return b; };
-  // pencil: soft paper scratch, a few small strokes like the scribble's waves
-  const pencil = () => {
-    if (!ready('p')) return;
-    const t = ctx.currentTime + .01, n = src(), bp = ctx.createBiquadFilter(), hp = ctx.createBiquadFilter(), g = ctx.createGain();
-    bp.type = 'bandpass'; bp.frequency.value = 3600; bp.Q.value = .9; hp.type = 'highpass'; hp.frequency.value = 1800;
-    g.gain.setValueAtTime(0, t);
-    const strokes = 4, len = .065;
-    for (let i = 0; i < strokes; i++) {
-      const a = t + i * len, pk = .022 * (1 - i * .12);
-      g.gain.linearRampToValueAtTime(pk, a + len * .35);
-      g.gain.linearRampToValueAtTime(pk * .25, a + len);
-      bp.frequency.setValueAtTime(3200 + (i % 2) * 900, a);
-    }
-    g.gain.linearRampToValueAtTime(0, t + strokes * len + .04);
-    n.connect(bp); bp.connect(hp); hp.connect(g); g.connect(out);
-    n.start(t, Math.random() * .5); n.stop(t + strokes * len + .08);
+  // boop: a tiny soft bubble pop, a short sine that slides up and fades fast
+  const boop = (f = 520) => {
+    if (!ready('o')) return;
+    const t = ctx.currentTime + .005, o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + .05);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
+    o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
   // bike: a soft airy whoosh that rises and falls
   const whoosh = (dur = .55, pk = .03) => {
@@ -967,10 +958,10 @@ html.pc-open{overflow:hidden}
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
     on = !on; show(); try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
-    if (on && wake()) { const go = () => { lastAt.p = 0; pencil(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
+    if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
   });
   show();
-  window.sfx = { pencil, whoosh: () => whoosh(), roll: () => whoosh(.8, .022) };
+  window.sfx = { boop, whoosh: () => whoosh(), roll: () => whoosh(.8, .022) };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1040,6 +1031,7 @@ html.pc-open{overflow:hidden}
       k.o.style.setProperty('--r', R(-9, 9).toFixed(1) + 'deg'); k.o.style.setProperty('--r0', R(-40, 40).toFixed(1) + 'deg');
       k.o.style.setProperty('--rx', R(38, 74).toFixed(0) + 'deg'); k.o.style.setProperty('--rise', R(.16, .42).toFixed(3) + 'em');
       k.c.style.setProperty('--w', Math.max(k.w0, tile * .96).toFixed(2) + 'px'); k.c.classList.add('on'); push();
+      if (!intro && window.sfx) sfx.boop(470 + cells.indexOf(k) * 45);
     };
     const off = k => { if (!k.on) return; k.on = false; k.out = 0; k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.remove('on'); push(); };
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(measure);
@@ -1615,17 +1607,11 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   onScroll();
 })();
 
-// nav: when the mouse hovers a link and its little scribble draws in, a soft pencil sound
-(() => {
-  if (!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  document.querySelectorAll('.nav a').forEach(a => a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !a.classList.contains('on') && window.sfx) sfx.pencil(); }));
-})();
-
 // Video call and office scenes: on phones, tapping a person shows only their name for a moment
 (() => {
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   let t;
-  const ding = () => { if (window.sfx) sfx.pencil(); };
+  const ding = () => { if (window.sfx) sfx.boop(); };
   document.querySelectorAll('.cast .who').forEach(b => {
     b.addEventListener('pointerenter', e => { if (fine && e.pointerType === 'mouse') ding(); });
     b.addEventListener('click', () => {
