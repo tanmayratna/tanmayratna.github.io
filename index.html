@@ -298,7 +298,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 /* spacers live inside the list so every folder stays stuck until the very end */
 .folders .gap{height:14vh}
 .folders .hold{height:40vh}
-.folder{position:sticky;top:96px;padding-top:40px}
+.folder{position:sticky;top:clamp(108px,15vh,150px);padding-top:40px}
 .folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;margin:0;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:default;-webkit-appearance:none;appearance:none;
   font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
   transition:translate .3s var(--ease-out),color .3s ease}
