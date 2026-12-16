@@ -52,14 +52,14 @@ p,li{text-wrap:pretty}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.55),0 0 0 1px rgba(20,24,40,.07),0 14px 34px -16px rgba(20,24,40,.38),0 2px 6px -3px rgba(20,24,40,.12)}
 .bar::after{background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.75),rgba(255,255,255,0) 52%),linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.32) 50%,rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
 .bar>*{pointer-events:auto}
-.top.dock .bar{width:var(--dw,100%);padding:6px 6px 6px 8px}
-.top.dock .bar::before,.top.dock .bar::after{opacity:1}
+.top.docked .bar{width:var(--dw,100%);padding:6px 6px 6px 8px}
+.top.docked .bar::before,.top.docked .bar::after{opacity:1}
 .top .pill{transition:height .6s cubic-bezier(.22,1,.36,1),padding .6s cubic-bezier(.22,1,.36,1),box-shadow .4s ease,transform 160ms var(--ease-out)}
-.top.dock .pill{height:40px;padding:0 16px;font-size:14.5px;box-shadow:0 0 0 1px rgba(20,24,40,.08),0 6px 14px -10px rgba(20,24,40,.35),inset 0 1px 0 #fff}
+.top.docked .pill{height:40px;padding:0 16px;font-size:14.5px;box-shadow:0 0 0 1px rgba(20,24,40,.08),0 6px 14px -10px rgba(20,24,40,.35),inset 0 1px 0 #fff}
 .top .logo img{transition:width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1)}
-.top.dock .logo img{width:32px;height:32px}
+.top.docked .logo img{width:32px;height:32px}
 .top .logo-word{transition:font-size .6s cubic-bezier(.22,1,.36,1)}
-.top.dock .logo-word{font-size:19px}
+.top.docked .logo-word{font-size:19px}
 .bar.measure{position:absolute;visibility:hidden;width:max-content!important;transition:none!important}
 .bar.measure *{transition:none!important}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-size:21px;letter-spacing:-.03em}
@@ -67,7 +67,7 @@ p,li{text-wrap:pretty}
 .nav{display:flex;gap:2px}
 .nav a{text-decoration:none;font:500 14px/1 var(--body);color:var(--grey);padding:10px 14px;border-radius:999px;transition:color 200ms var(--ease-out),background 200ms var(--ease-out)}
 .nav a.on{color:var(--ink)}
-.top.dock .nav a.on{background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 3px 8px -5px rgba(20,24,40,.3)}
+.top.docked .nav a.on{background:rgba(255,255,255,.7);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 3px 8px -5px rgba(20,24,40,.3)}
 @media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink)}}
 
 /* buttons */
@@ -149,7 +149,7 @@ p,li{text-wrap:pretty}
   transform:translateY(var(--rise)) perspective(500px) rotateX(var(--rx)) rotate(var(--r0)) scale(.14);
   transition:transform .3s cubic-bezier(.45,0,.75,.35),opacity .13s linear .14s}
 .pc.on .po{opacity:1;transform:translateY(0) perspective(500px) rotateX(0deg) rotate(var(--r)) scale(1);transition:transform .46s cubic-bezier(.16,1.42,.4,1),opacity .13s linear}
-.logo-word{display:inline-block;letter-spacing:-.05em}
+.logo-word{display:inline-block;letter-spacing:-.05em;white-space:nowrap}
 .logo-word{color:#000}
 .logo-word .lw-name{display:inline-block}
 .hero .lede{color:var(--grey);font-size:clamp(17px,1.45vw,19.5px);max-width:40ch;margin-top:16px}
@@ -511,12 +511,12 @@ html.pc-open{overflow:hidden}
 @media (max-width:900px){
   .nav{max-width:0;overflow:hidden;opacity:0;transition:max-width .7s cubic-bezier(.22,1,.36,1),opacity .4s ease}
   .nav a{padding:9px 9px;font-size:13.5px}
-  .top.dock .nav{max-width:240px;opacity:1}
+  .top.docked .nav{max-width:240px;opacity:1}
   .bar{gap:8px}
   .top .lw-wrap{display:inline-block;max-width:120px;overflow:hidden;transition:max-width .7s cubic-bezier(.22,1,.36,1),opacity .4s ease}
-  .top.dock .lw-wrap{max-width:0;opacity:0}
-  .top.dock .logo{gap:0}
-  .top.dock .pill{height:38px;padding:0 14px;font-size:14px}
+  .top.docked .lw-wrap{max-width:0;opacity:0}
+  .top.docked .logo{gap:0}
+  .top.docked .pill{height:38px;padding:0 14px;font-size:14px}
   .stage .shot{width:100vw;aspect-ratio:auto;height:min(128vw,74svh)}
   .stage .shot .poster{object-position:46% 58%}
   .chip.city{display:none}
@@ -1314,10 +1314,10 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   // header: flat at the top, a glass dock once you scroll
   (() => {
     const top = document.querySelector('.top'), bar = top && top.querySelector('.bar'); if (!bar) return;
-    const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = 'top dock'; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const w = c.getBoundingClientRect().width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); };
+    const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = "top docked"; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const w = c.getBoundingClientRect().width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); };
     measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
     let docked = false;
-    const check = () => { const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle('dock', docked); } };
+    const check = () => { const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle("docked", docked); } };
     addEventListener('scroll', check, {passive:true}); check();
   })();
 
