@@ -74,8 +74,8 @@ p,li{text-wrap:pretty}
 .nav a.on{color:var(--ink)}
 /* hand-drawn scribble under the link: draws in left to right when the section is on, undraws when it leaves */
 .nav .sc{position:absolute;left:10%;width:80%;bottom:1px;height:7px;overflow:visible;pointer-events:none}
-.nav .sc path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:1;transition:stroke-dashoffset .3s var(--ease-io),opacity .3s ease}
-.nav a.on .sc path{stroke-dashoffset:0;transition:stroke-dashoffset .55s var(--ease-out) 80ms,opacity .3s ease}
+.nav .sc path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.01;opacity:0;transition:stroke-dashoffset .3s var(--ease-io),opacity .3s ease}
+.nav a.on .sc path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .55s var(--ease-out) 80ms,opacity .15s ease 80ms}
 @media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink)}.nav a:not(.on):hover .sc path{stroke-dashoffset:0;opacity:.35;transition:stroke-dashoffset .45s var(--ease-out),opacity .2s ease}}
 
 /* buttons */
