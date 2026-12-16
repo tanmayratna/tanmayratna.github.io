@@ -925,7 +925,8 @@ html.pc-open{overflow:hidden}
   const btn = document.getElementById('sndbtn'), hint = document.getElementById('sndhint');
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let saved = null; try { saved = localStorage.getItem('snd'); } catch (e) {}
-  let on = saved === 'on'; // off until the visitor turns it on with the switch; their choice is remembered
+  const fresh = !saved || /[?&]soundhint\b/.test(location.search); // ?soundhint previews what a first-time visitor sees
+  let on = !fresh && saved === 'on'; // off until the visitor turns it on with the switch; their choice is remembered
   let ctx = null, out = null, noise = null, lastAt = {};
   const AC = window.AudioContext || window.webkitAudioContext;
   const show = () => { if (btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.title = on ? 'Sound on' : 'Sound off'; } };
@@ -1002,7 +1003,7 @@ html.pc-open{overflow:hidden}
   show();
   if (hint && btn) {
     // first visit only: the note points at the switch; a click on the switch (or the note) turns sound on and answers with one soft boop
-    if (!saved && !quiet && AC) setTimeout(() => { if (!on) hint.classList.add('show'); }, 1600);
+    if (fresh && !quiet && AC) setTimeout(() => { if (!on) hint.classList.add('show'); }, 1600);
     hint.addEventListener('click', () => { if (!on) btn.click(); });
   }
   window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter };
