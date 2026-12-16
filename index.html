@@ -556,7 +556,7 @@ html.pc-open{overflow:hidden}
 .end .ride.fast .st{opacity:0;transition:opacity 0s linear .12s}
 .end .ride.park{pointer-events:auto;cursor:pointer}
 .end .hint{position:absolute;left:0;top:0;z-index:4;display:flex;align-items:center;gap:3px;white-space:nowrap;font:600 var(--wf,16px)/1 'Caveat','Segoe Print',cursive;color:var(--blue-text);cursor:pointer;opacity:0;visibility:hidden;translate:0 3px;transition:opacity .3s ease,translate .3s ease,visibility 0s linear .3s}
-.end .hint.show{opacity:1;visibility:visible;translate:0 0;transition:opacity .5s ease .15s,translate .6s var(--ease-out) .15s,visibility 0s}
+.end .hint.show{opacity:1;visibility:visible;translate:0 0;transition:opacity .45s ease,translate .55s var(--ease-out),visibility 0s}
 .end .hint b{font-weight:inherit}
 .end .hint svg{width:1.25em;height:.85em;overflow:visible;margin-top:.25em}
 .end .hint path{fill:none;stroke:var(--blue-text);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -1129,7 +1129,7 @@ html.pc-open{overflow:hidden}
     const RX = .179, FX = .845, WY = .829, WR = .1477, AR = 428 / 480;
     let env = null, tops = null, fs = 0, W = 0, H = 0, R = 0, wb = 0, G = 0, GI = 0, ACC = 0, VMAX = 0, parkX = 0, fh = 0, fw = 0, topLim = 0;
     let revT = 0; const LAUNCH = .52, HOPS = 4; // a short kick-start: four quick bounces in time with the engine catching, then it sets off
-    let st = 'idle', x = 0, vx = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false, auto = true, beat = 0;
+    let st = 'idle', x = 0, vx = 0, s = 0, sv = 0, p = 0, pv = 0, op = 0, wait = 0, raf = 0, last = 0, played = false, auto = true, beat = 0, queued = false;
     let wx = 0, wy = 0, wt = -1, ww = 0;
     // the landing, tracked as a rigid body pinned at the rear axle
     let aP = 0, rxT = 0, ryT = 0, rx = 0, ry = 0, ra = 0, rx0 = 0, y0 = 0, a0 = 0, aL = 0, lx = 0, T = 0, tin = 0, fvx = 0, fvy = 0, rw = 0, rv = 0, rb = 0, sink = 0, sinkV = 0, dive = 0, diveV = 0;
@@ -1194,7 +1194,7 @@ html.pc-open{overflow:hidden}
     const place = () => { x = parkX; vx = 0; s = sv = p = pv = 0; wR.y = ground(x - wb / 2); wF.y = ground(x + wb / 2); wR.vy = wF.vy = 0; wR.air = wF.air = false; };
     const hideWee = () => { wt = -1; wee.style.opacity = 0; };
     const sit = () => { st = 'parked'; place(); op = 1; bike.classList.remove('fast'); bike.classList.add('on'); draw(); };
-    const idle = () => { st = 'idle'; op = 0; hideWee(); ready(false); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; };
+    const idle = () => { queued = false; st = 'idle'; op = 0; hideWee(); ready(false); bike.classList.remove('on', 'fast'); bike.style.opacity = 0; };
     const wheel = (w, g, dt) => {
       w.vy += G * dt; w.y += w.vy * dt;
       if (w.y >= g) { if (w.vy > fs * .25 && w.air) sv += w.vy * .16; w.y = g; w.vy = 0; w.air = false; } else if (g - w.y > 1) w.air = true;
@@ -1216,6 +1216,8 @@ html.pc-open{overflow:hidden}
             rv = fvx; rb = fvx * fvx / (2 * Math.max(1, rxT - lx));
             rw = fvx * .22 / wb;
             bike.classList.remove('fast');
+            // coming back to park: the "click to go" note shows as soon as the tyre touches down, not after it settles
+            if (!auto) { placeHint(); hint.classList.add('show'); }
           }
         }
         if (st === 'pivot' || st === 'settle') {
@@ -1237,16 +1239,16 @@ html.pc-open{overflow:hidden}
       if (st === 'fly' || st === 'pivot' || st === 'settle') { land(dt); raf = requestAnimationFrame(step); return; }
       if (st === 'wait') {
         wait += dt;
-        if (wait > (auto ? .03 : .45)) {
-          if (auto) go('weeeee!'); else { st = 'parked'; draw(); ready(true); raf = 0; return; }
+        if (wait > (auto ? .03 : .2)) {
+          if (auto) go('weeeee!'); else if (queued) { queued = false; ready(false); go('vroom!'); } else { st = 'parked'; draw(); ready(true); raf = 0; return; }
         }
       } else if (st === 'rev') {
-        // kick-start: two quick bounces on the spot, then go
+        // kick-start: four quick bounces on the spot, then go
         revT += dt; if (revT >= LAUNCH) { st = 'ride'; vx = fs * .6; wt = 0; }
       } else if (st === 'ride') {
         vx = Math.min(VMAX, vx + ACC * dt); x += vx * dt; if (vx > fs * .3) bike.classList.add('fast');
       } else if (st === 'gone') {
-        beat += dt; if (beat > .7) { raf = 0; rideIn(false); return; }
+        beat += dt; if (beat > .35) { raf = 0; rideIn(false); return; }
         raf = requestAnimationFrame(step); return;
       }
       wheel(wR, ground(x - wb / 2), dt); wheel(wF, ground(x + wb / 2), dt);
@@ -1271,7 +1273,7 @@ html.pc-open{overflow:hidden}
     const run = () => { if (!raf) { last = 0; raf = requestAnimationFrame(step); } };
     // hop in from the left edge: rise out of the edge, top out below the text above, come down on the "t"
     function rideIn(a) {
-      played = true; auto = a; hideWee(); ready(false);
+      played = true; auto = a; queued = false; hideWee(); ready(false);
       if (!isFinite(ryT)) { sit(); return; }
       lx = rxT - R * .3; a0 = aP - .05; aL = aP - .14;
       rx0 = -W * (1 - RX) - 4;
@@ -1283,7 +1285,8 @@ html.pc-open{overflow:hidden}
       st = 'fly'; bike.classList.remove('fast'); bike.classList.add('on'); pose(rx, ry, ra); run();
       if (window.sfx) sfx.enter(T);
     }
-    const vroom = () => { if (reduce || st !== 'parked') return; go('vroom!'); run(); };
+    // a click while it's still settling is kept, and it sets off the moment it's parked
+    const vroom = () => { if (reduce) return; if (st === 'parked') { go('vroom!'); run(); } else if (!auto && (st === 'pivot' || st === 'settle' || st === 'wait')) queued = true; };
     bike.addEventListener('click', vroom);
     hint.addEventListener('click', vroom);
     let seen = false;
@@ -1295,7 +1298,7 @@ html.pc-open{overflow:hidden}
       idle();
       new IntersectionObserver(es => es.forEach(e => {
         seen = e.isIntersecting;
-        if (seen && st === 'idle' && !played) setTimeout(() => { if (seen && st === 'idle') rideIn(true); }, 350);
+        if (seen && st === 'idle' && !played) setTimeout(() => { if (seen && st === 'idle') rideIn(true); }, 150);
         if (!seen && (st === 'parked' || st === 'idle')) { played = false; idle(); }
       }), { threshold: .45 }).observe(wm);
     };
