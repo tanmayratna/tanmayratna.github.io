@@ -1730,10 +1730,13 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     const next = folders[k + 1], coming = !!next && sticky && tops[k + 1] < a + folders[0].offsetHeight - 1;
     const now = sticky && k >= 1, changed = k !== nat;
     if (!changed && now === stacked && coming === moving) return;
+    const picked = front !== nat;
     nat = k; stacked = now; moving = coming;
     list.classList.toggle('stacked', now); list.classList.toggle('moving', coming);
-    // the next folder is sliding in, or one has slid out: back to scroll order first, so it lands on top as before
-    if (front !== nat && (changed || coming || !now)) { list.classList.remove('picked'); show(nat); return; }
+    // left alone, the top folder is simply the last one that stuck
+    if (!picked) { front = nat; paint(); return; }
+    // a tab had picked one, and the next folder is sliding in or one has slid out: back to scroll order first, so it lands on top as before
+    if (changed || coming || !now) { if (front > nat) { front = nat; list.classList.remove('picked'); paint(); } else show(nat); return; }
     paint();
   };
   const live = i => stacked && !moving && i <= nat;
