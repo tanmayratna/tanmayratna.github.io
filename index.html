@@ -86,7 +86,7 @@ h2{font-size:clamp(30px,3.6vw,46px);line-height:1.06;max-width:16ch;font-family:
 /* his crayon hearts: solid orange, a few sizes and tilts, pop in with a small overshoot */
 .hn .hs{position:absolute;left:calc(50% - var(--e) * 3.2);top:calc(var(--e) * 1.32);width:calc(var(--e) * .8);height:calc(var(--e) * .75)}
 /* when the name's pictures pop, the word grows and the hearts glide aside with it, same easing as the letters */
-.hn .hs i{position:absolute;background:url(pop/heart.webp?v=66) center/contain no-repeat;opacity:0;scale:.35;translate:calc(var(--push,0px) * -1) 0;transition:opacity .3s ease var(--d,0ms),scale .6s cubic-bezier(.34,1.5,.64,1) var(--d,0ms),translate .38s cubic-bezier(.22,.8,.28,1),rotate .38s cubic-bezier(.22,.8,.28,1)}
+.hn .hs i{position:absolute;background:url(pop/heart.webp?v=67) center/contain no-repeat;opacity:0;scale:.35;translate:calc(var(--push,0px) * -1) 0;transition:opacity .3s ease var(--d,0ms),scale .6s cubic-bezier(.34,1.5,.64,1) var(--d,0ms),translate .38s cubic-bezier(.22,.8,.28,1),rotate .38s cubic-bezier(.22,.8,.28,1)}
 .hn .hs i:nth-child(1){left:0;top:calc(var(--e) * .26);width:calc(var(--e) * .44);height:calc(var(--e) * .44);rotate:calc(-6deg - var(--k,0) * 5deg)}
 .hn .hs i:nth-child(2){left:calc(var(--e) * .46);top:0;width:calc(var(--e) * .28);height:calc(var(--e) * .28);rotate:calc(16deg + var(--k,0) * 7deg)}
 .hn .hs i:nth-child(3){left:calc(var(--e) * .52);top:calc(var(--e) * .46);width:calc(var(--e) * .19);height:calc(var(--e) * .19);rotate:calc(-20deg - var(--k,0) * 9deg)}
@@ -144,8 +144,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .stage .brush.top{top:calc(var(--bh) * -.42)}
 .stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=66)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=66)}
+.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=67)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=67)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -176,10 +176,10 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 /* each job is a whole biscuit on the line; when the glass reaches it, it breaks in two */
 .step .pin{position:absolute;z-index:2;left:-4px;top:0;width:32px;height:32px}
 .step .pin::before,.step .pin i{content:"";position:absolute;inset:0;background:center/contain no-repeat;transition:opacity 420ms cubic-bezier(.22,1,.36,1),transform 520ms cubic-bezier(.22,1,.36,1)}
-.step .pin::before{background-image:url(pop/biscuit.webp?v=66)}
+.step .pin::before{background-image:url(pop/biscuit.webp?v=67)}
 .step .pin i{left:-4.5px;right:auto;width:41px;opacity:0}
-.step .pin i.l{background-image:url(pop/biscuit-l.webp?v=66);transform:translate(1.5px,0) rotate(2deg)}
-.step .pin i.r{background-image:url(pop/biscuit-r.webp?v=66);transform:translate(-1.5px,0) rotate(-2deg)}
+.step .pin i.l{background-image:url(pop/biscuit-l.webp?v=67);transform:translate(1.5px,0) rotate(2deg)}
+.step .pin i.r{background-image:url(pop/biscuit-r.webp?v=67);transform:translate(-1.5px,0) rotate(-2deg)}
 .step.on .pin::before{opacity:0;transform:scale(1.04)}
 .step.on .pin i{opacity:1}
 .step.on .pin i.l{transform:translate(-1px,.5px) rotate(-3deg)}
@@ -218,7 +218,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .step .txt,.step figure,.step .minis{opacity:.2;transform:translateY(22px);transition:opacity 700ms var(--ease-out),transform 700ms var(--ease-out)}
 .step.on .txt,.step.on figure,.step.on .minis{opacity:1;transform:none}
 .step.on figure,.step.on .minis{transition-delay:80ms}
-.step .img{overflow:hidden;aspect-ratio:3/2;background:var(--soft);-webkit-mask:url(brush/card-mask.webp?v=66) center/100% 100% no-repeat;mask:url(brush/card-mask.webp?v=66) center/100% 100% no-repeat}
+.step .img{overflow:hidden;aspect-ratio:3/2;background:var(--soft);-webkit-mask:url(brush/card-mask.webp?v=67) center/100% 100% no-repeat;mask:url(brush/card-mask.webp?v=67) center/100% 100% no-repeat}
 .step .txt .minis{opacity:1;transform:none;margin-top:20px}
 .step .img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 1200ms var(--ease-out)}
 .step.on .img img{transform:scale(1)}
@@ -256,7 +256,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .about-intro{font-size:clamp(17px,1.4vw,19px);color:var(--ink-2);max-width:46ch;margin-top:clamp(18px,2vw,26px)}
 .desk{position:relative;margin-top:clamp(30px,4vw,52px)}
 .desk-stage{position:relative;aspect-ratio:1672/941}
-.desk-top{position:absolute;inset:0;background:#b9773f;-webkit-mask:url(brush/card-mask-wide.webp?v=66) center/100% 100% no-repeat;mask:url(brush/card-mask-wide.webp?v=66) center/100% 100% no-repeat}
+.desk-top{position:absolute;inset:0;background:#b9773f;-webkit-mask:url(brush/card-mask-wide.webp?v=67) center/100% 100% no-repeat;mask:url(brush/card-mask-wide.webp?v=67) center/100% 100% no-repeat}
 .desk-top img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.03);transition:transform 1.4s var(--ease-out)}
 .desk.in .desk-top img{transform:none}
 .desk .obj{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:var(--h);translate:-50% -50%;padding:0;border:0;background:none;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent;border-radius:40%}
@@ -292,9 +292,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
 .end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=66) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=67) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=66)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=67)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{font-size:clamp(30px,3.6vw,46px);line-height:1.05;max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -391,13 +391,13 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
         <span class="nt nl" style="--d:0ms"><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:700ms;--t:#ffcd9c" transform="translate(2 2)" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:0ms" d="M10 14C22 12 36 12 48 13C49 24 49 36 48 46L40 54C30 54 20 55 11 54C10 41 10 27 10 14Z"/><path pathLength="1" style="--d:250ms" d="M48 46C44 46 41 48 40 54"/><path pathLength="1" style="--d:350ms" d="M16 26C19 21 21 31 24 26C27 21 29 31 32 26C33 24 35 24 36 26"/><path pathLength="1" style="--d:450ms" d="M16 36C22 35 27 35 31 36"/><path pathLength="1" style="--d:500ms" d="M57 5C59 3 62 6 61 8L44 33L37 37L39 30L57 5Z"/><path pathLength="1" style="--d:650ms" d="M54 9L59 12"/></svg><span>product designer</span></span>
         <svg class="al" viewBox="0 0 100 100"><path pathLength="1" style="--d:150ms" d="M3 15C17 7 34 6 42 17C50 28 45 42 34 40C23 38 27 23 40 24C56 25 70 44 79 65C83 75 86 83 89 91"/><path pathLength="1" style="--d:900ms" d="M77 85C81 87 85 90 89 92C90 88 91 83 92 79"/></svg>
         <svg class="ar" viewBox="0 0 60 30"><path pathLength="1" style="--d:450ms" d="M3 4C9 2 12 12 19 11C26 10 27 19 35 19C42 19 46 24 56 26"/></svg>
-        <span class="nt nr" style="--d:550ms"><span class="tx">currently designing<br>banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=66" alt="Infosys Finacle" width="132" height="22"></span><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:1250ms;--t:#b7cfff" transform="translate(2 2)" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:600ms" d="M21 6C29 5 37 5 44 6C47 6 48 8 48 11C49 25 49 40 48 54C48 57 46 58 43 58C35 59 28 59 21 58C18 58 16 57 16 54C15 40 15 25 16 11C16 8 18 6 21 6Z"/><path pathLength="1" style="--d:850ms" d="M28 11C31 11 33 11 36 11"/><path pathLength="1" style="--d:900ms" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:1000ms" d="M22 27C29 27 36 27 43 27"/><path pathLength="1" style="--d:1080ms" d="M26 31.5C27.5 31.5 29 31.5 30 31.5"/><path pathLength="1" style="--d:1120ms" d="M29 52C31 52 33 52 35 52"/></svg></span>
+        <span class="nt nr" style="--d:550ms"><span class="tx">currently designing<br>banking apps at <img class="fin" src="logos/finacle-wordmark.webp?v=67" alt="Infosys Finacle" width="132" height="22"></span><svg class="dd" viewBox="0 0 64 64"><path class="tf" style="--d:1250ms;--t:#b7cfff" transform="translate(2 2)" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:600ms" d="M21 6C29 5 37 5 44 6C47 6 48 8 48 11C49 25 49 40 48 54C48 57 46 58 43 58C35 59 28 59 21 58C18 58 16 57 16 54C15 40 15 25 16 11C16 8 18 6 21 6Z"/><path pathLength="1" style="--d:850ms" d="M28 11C31 11 33 11 36 11"/><path pathLength="1" style="--d:900ms" d="M22 22C29 21 36 21 43 22C43 27 43 32 43 36C36 37 29 37 22 36C21 31 21 27 22 22Z"/><path pathLength="1" style="--d:1000ms" d="M22 27C29 27 36 27 43 27"/><path pathLength="1" style="--d:1080ms" d="M26 31.5C27.5 31.5 29 31.5 30 31.5"/><path pathLength="1" style="--d:1120ms" d="M29 52C31 52 33 52 35 52"/></svg></span>
         <span class="hs"><i style="--d:300ms"></i><i style="--d:420ms"></i><i style="--d:520ms"></i></span>
         <svg class="ss" viewBox="0 0 64 64"><path class="tf" style="--d:800ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path class="tf" style="--d:880ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path class="tf" style="--d:960ms;--t:#d6c6ff" transform="translate(1.5 1.5)" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/><path pathLength="1" style="--d:300ms" d="M16 29C17.8 38.2 17.8 38.2 27 40C17.8 41.8 17.8 41.8 16 51C14.2 41.8 14.2 41.8 5 40C14.2 38.2 14.2 38.2 16 29Z"/><path pathLength="1" style="--d:380ms" d="M40 7C42.4 19.6 42.4 19.6 55 22C42.4 24.4 42.4 24.4 40 37C37.6 24.4 37.6 24.4 25 22C37.6 19.6 37.6 19.6 40 7Z"/><path pathLength="1" style="--d:460ms" d="M46 44C47.3 50.7 47.3 50.7 54 52C47.3 53.3 47.3 53.3 46 60C44.7 53.3 44.7 53.3 38 52C44.7 50.7 44.7 50.7 46 44Z"/></svg>
       </div>
     </div>
     <figure class="stage" id="stage">
-      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=66" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
+      <div class="shot" id="shot" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><div class="clip"><img class="poster" src="hero/001.webp?v=67" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div><span class="brush side l" aria-hidden="true"></span><span class="brush side r" aria-hidden="true"></span><span class="brush top" aria-hidden="true"></span><span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span></div>
     </figure>
   </div>
 </section>
@@ -476,7 +476,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 
     <div class="journey" id="journey">
       <svg class="rail ink" id="rail" aria-hidden="true"><defs><clipPath id="railclip"><rect id="railcut" x="-20" y="-10" width="64" height="0"/></clipPath></defs><path class="rb" id="railbase"/><path class="rf" id="railfill"/><path class="ib" id="inkbase"/><path class="if" id="inkfill" clip-path="url(#railclip)"/></svg>
-      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=66" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=66" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=66" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=66" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=66" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=66" alt="" width="115" height="156" decoding="async"></div>
+      <div class="cup" id="cup" aria-hidden="true"><img src="cup/f0.webp?v=67" alt="" width="115" height="156" decoding="async"><img src="cup/f1.webp?v=67" alt="" width="115" height="156" decoding="async"><img src="cup/f2.webp?v=67" alt="" width="115" height="156" decoding="async"><img src="cup/f3.webp?v=67" alt="" width="115" height="156" decoding="async"><img src="cup/f4.webp?v=67" alt="" width="115" height="156" decoding="async"><img src="cup/f5.webp?v=67" alt="" width="115" height="156" decoding="async"></div>
 
       <div class="step">
         <span class="pin" aria-hidden="true"><i class="l"></i><i class="r"></i></span>
@@ -484,7 +484,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
           <div class="co-row"><span class="co letter" aria-hidden="true">S</span><span class="co-name">SineTee<small>Design intern</small></span></div>
           <div class="when-row"><span class="when">Internship</span></div><p class="tl">Where it all started.</p>
           <p>My first design job, and where all of this started.</p></div>
-        <figure><div class="img"><img src="scenes/job-sinetee.webp?v=66" alt="The clay figure on a video call. One person asks: Wanna design our first app? The other says: We have a budget of chai only." width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <figure><div class="img"><img src="scenes/job-sinetee.webp?v=67" alt="The clay figure on a video call. One person asks: Wanna design our first app? The other says: We have a budget of chai only." width="1200" height="800" loading="lazy" decoding="async"></div></figure>
       </div>
 
       <div class="step">
@@ -493,7 +493,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
           <div class="co-row"><span class="co"><img src="logos/ideausher.webp" alt="Idea Usher logo"></span><span class="co-name">Idea Usher<small>UI/UX designer · Mohali, remote</small></span></div>
           <div class="when-row"><span class="when">Jul 2021 to Aug 2024</span><span class="cn"><b>3 years</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C32 2 72 1 89 8C99 13 99 29 84 35C63 41 29 40 12 33C1 28 2 14 15 8C21 5 29 3 37 3"/></svg></span></div><p class="tl">Five countries, one flow at a time.</p>
           <p>Apps for clients in five countries: car sharing in Russia, scooters in France and Costa Rica, court booking in Chile, safety alerts in Nigeria and meditation in the USA.</p></div>
-        <figure><div class="img"><img src="scenes/job-ideausher.webp?v=66" alt="The clay figure at his desk on a video call with three teammates, wireframes on a second screen" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <figure><div class="img"><img src="scenes/job-ideausher.webp?v=67" alt="The clay figure at his desk on a video call with three teammates, wireframes on a second screen" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
       </div>
 
       <div class="step">
@@ -502,7 +502,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
           <div class="co-row"><span class="co icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/><path d="M3 12.5h18"/></svg></span><span class="co-name">Freelance<small>Evenings and weekends</small></span></div>
           <div class="when-row"><span class="when">2022 to 2023</span></div><p class="tl">Side projects with real numbers.</p>
           <p>A real estate redesign for Snapdoor that lifted conversions 24% and cut bounce by 35%, and a car-sharing app for RideHare with its own design system.</p></div>
-        <figure><div class="img"><img src="scenes/job-freelance.webp?v=66" alt="The clay figure on a bean bag at night with a laptop and a glass of chai, the moon outside the window" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <figure><div class="img"><img src="scenes/job-freelance.webp?v=67" alt="The clay figure on a bean bag at night with a laptop and a glass of chai, the moon outside the window" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
       </div>
 
       <div class="step">
@@ -515,7 +515,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
             <div class="mini"><small>Edtech · Qatar</small><h4>Level Exam</h4><p>An exam app in English and Arabic, with dashboards for teachers and for students.</p></div>
             <div class="mini"><small>Security · VPN</small><h4>Safehouse VPN</h4><p>A new paywall and a free one-day plan that brought more people back every day.</p></div>
           </div></div>
-        <figure><div class="img"><img src="scenes/job-quokka.webp?v=66" alt="The clay figure with five teammates in a bright office" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <figure><div class="img"><img src="scenes/job-quokka.webp?v=67" alt="The clay figure with five teammates in a bright office" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
       </div>
 
       <div class="step">
@@ -524,7 +524,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
           <div class="co-row"><span class="co"><img src="logos/finacle.webp" alt="Infosys Finacle logo"></span><span class="co-name">Infosys Finacle<small>Technology analyst, UX</small></span></div>
           <div class="when-row"><span class="when">Jun 2025 to now</span><span class="cn" data-since="2025-06"><b>1.5 years and counting</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C32 2 72 1 89 8C99 13 99 29 84 35C63 41 29 40 12 33C1 28 2 14 15 8C21 5 29 3 37 3"/></svg></span></div><p class="tl">Designing for banks, every day.</p>
           <p>Working for banks: screens for corporate and retail banking, built on one shared design system.</p></div>
-        <figure><div class="img"><img src="scenes/job-infosys.webp?v=66" alt="The clay figure at a bright office desk with a banking dashboard on the monitor and a glass of chai" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
+        <figure><div class="img"><img src="scenes/job-infosys.webp?v=67" alt="The clay figure at a bright office desk with a banking dashboard on the monitor and a glass of chai" width="1200" height="800" loading="lazy" decoding="async"></div></figure>
       </div>
     </div>
   </div>
@@ -538,7 +538,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     <p class="about-intro reveal">I'm a UI/UX designer from Delhi with an engineering degree and four years of apps behind me. Here's the part that doesn't fit in a case study.</p>
     <div class="desk" id="desk">
       <div class="desk-stage">
-      <div class="desk-top"><img src="about/desk.webp?v=66" srcset="about/desk-sm.webp?v=66 960w, about/desk.webp?v=66 1672w" sizes="(max-width: 760px) 100vw, 1100px" width="1672" height="941" alt="My desk from above: a backpack, a laptop, a glass of chai, headphones, a sketchbook with a pencil, and a motorbike helmet" loading="lazy" decoding="async"></div>
+      <div class="desk-top"><img src="about/desk.webp?v=67" srcset="about/desk-sm.webp?v=67 960w, about/desk.webp?v=67 1672w" sizes="(max-width: 760px) 100vw, 1100px" width="1672" height="941" alt="My desk from above: a backpack, a laptop, a glass of chai, headphones, a sketchbook with a pencil, and a motorbike helmet" loading="lazy" decoding="async"></div>
       <button type="button" class="obj" data-k="backpack" aria-expanded="false" aria-controls="dc-backpack" style="--x:16.9%;--y:60.3%;--w:31%;--h:66%;--i:0"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 12C38 2 76 3 90 18C101 31 99 70 86 85C70 100 30 99 14 86C1 74 0 34 12 18C17 11 26 7 36 5"/></svg><span class="vh">Backpack</span></button>
       <button type="button" class="obj" data-k="laptop" aria-expanded="false" aria-controls="dc-laptop" style="--x:44.2%;--y:27.8%;--w:29%;--h:50%;--i:1"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 12C38 2 76 3 90 18C101 31 99 70 86 85C70 100 30 99 14 86C1 74 0 34 12 18C17 11 26 7 36 5"/></svg><span class="vh">Laptop</span></button>
       <button type="button" class="obj" data-k="chai" aria-expanded="false" aria-controls="dc-chai" style="--x:63.1%;--y:36.1%;--w:10.5%;--h:21%;--i:2"><svg class="ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M18 12C38 2 76 3 90 18C101 31 99 70 86 85C70 100 30 99 14 86C1 74 0 34 12 18C17 11 26 7 36 5"/></svg><span class="vh">Glass of chai</span></button>
@@ -578,7 +578,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     </nav>
   </div>
   <div class="word-mark" aria-hidden="true">tanmay</div>
-  <div class="ride" aria-hidden="true"><img class="st" src="pop/bike-still.webp?v=66" alt="" width="480" height="428"><img class="sp" src="pop/bike-spin.webp?v=66" alt="" width="480" height="428"></div>
+  <div class="ride" aria-hidden="true"><img class="st" src="pop/bike-still.webp?v=67" alt="" width="480" height="428"><img class="sp" src="pop/bike-spin.webp?v=67" alt="" width="480" height="428"></div>
   <span class="wee" aria-hidden="true"><svg viewBox="0 0 14 10"><path d="M1 3.2 Q6 2.4 12 3"/><path d="M3 7.2 Q7 6.6 12 7"/></svg><b style="font-weight:inherit">weeeee!</b></span>
   <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="M22 4.5 C15.5 2.2 8.5 4.2 3.4 11.6"/><path d="M3.4 11.6 L3.6 6.4 M3.4 11.6 L8.4 10.4"/></svg><b class="ck">click to go</b><b class="tp">tap to go</b></span>
   <div class="base"><span>Tanmay Ratna · Delhi, India</span><a href="#top">Back to the start ↑</a></div>
@@ -631,9 +631,9 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
     const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
-      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=66)';
+      o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=67)';
       c.append(g, o); l.textContent = ''; l.append(c);
-      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=66';
+      new Image().src = 'pop/' + pics[i % pics.length] + '.webp?v=67';
       return { c, o, w0: 0, on: false, out: 0 };
     });
     const h1 = nameW.closest('h1'), hs = document.querySelector('.hn .hs');
@@ -809,7 +809,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
       if (st === 'fly' || st === 'pivot' || st === 'settle') { land(dt); raf = requestAnimationFrame(step); return; }
       if (st === 'wait') {
         wait += dt;
-        if (wait > (auto ? 1.4 : .45)) {
+        if (wait > (auto ? .03 : .45)) {
           if (auto) go('weeeee!'); else { st = 'parked'; draw(); ready(true); raf = 0; return; }
         }
       } else if (st === 'ride') {
@@ -947,7 +947,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     };
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=66';
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=67';
       im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
