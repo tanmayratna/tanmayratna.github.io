@@ -115,6 +115,8 @@ p,li{text-wrap:pretty}
 .bar .ends{display:flex;align-items:center;gap:8px}
 /* narrow phones: tighten the dock a little so the sound switch fits */
 @media (max-width:400px){.nav a{padding:9px 7px}.bar .ends{gap:6px}}
+/* 360px phones: the dark mode switch adds a button, so the docked buttons get a touch smaller */
+@media (max-width:380px){.nav a{padding:9px 6px}.top.docked .pill{height:36px}}
 @media (max-width:350px){.nav a{padding:9px 5px}.bar{gap:5px}}
 /* a small handwritten note under the speaker until sound is unlocked: browsers keep pages silent until the first click, tap or key press */
 .sndw{position:relative;display:flex}
