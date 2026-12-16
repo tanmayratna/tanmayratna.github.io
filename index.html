@@ -302,13 +302,13 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;margin:0;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:default;-webkit-appearance:none;appearance:none;
   font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
   transition:translate .3s var(--ease-out),color .3s ease}
-/* once all four have stacked up, the tabs flip between them: the one in front reads dark, the rest grey */
-.folders.stacked .tab{cursor:pointer}
+/* once two or more have stacked up, their tabs flip between them: the one in front reads dark, the rest grey */
+.folder.in .tab{cursor:pointer}.folders.moving .folder .tab{cursor:default}
 /* every folder's box covers the tab row of the ones under it, so only the tabs and the card itself take the mouse; otherwise a click on a lower folder's tab lands on the folder above */
 .folder{pointer-events:none}.folder .tab,.folder .body{pointer-events:auto}
-.folders.stacked .folder:not(.front) .tab{color:var(--grey)}
+.folder.in:not(.front) .tab{color:var(--grey)}
 .folder .tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.folders.stacked .folder:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.folders:not(.moving) .folder.in:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
 .folder .tab::before{content:attr(data-n);font:500 12px/1 var(--body);color:var(--blue-text);font-variant-numeric:tabular-nums}
 .folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#fff}
 .folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
@@ -1678,25 +1678,25 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   onScroll();
 })();
 
-// Selected work: the folders stack up as you scroll, exactly as before. Once all four have stacked, the tabs flip between them:
+// Selected work: the folders stack up as you scroll, exactly as before. Once two or more have stacked, their tabs flip between them:
 // the folder lifts a little out of the stack, comes over the top and settles; its words come in, then the phones a beat later.
-// Scroll back up and the stack goes back to its scroll order.
+// When the next folder starts sliding in, or you scroll back up, the stack goes back to its scroll order.
 (() => {
   const list = document.querySelector('.folders'); if (!list) return;
-  const folders = [...list.querySelectorAll('.folder')], tabs = folders.map(f => f.querySelector('.tab')), last = folders.length - 1;
+  const folders = [...list.querySelectorAll('.folder')], tabs = folders.map(f => f.querySelector('.tab'));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const DUR = 440;
-  let front = last, stacked = false, zt = 0;
+  let nat = 0, front = 0, stacked = false, moving = false, zt = 0;
   tabs.forEach((t, i) => { const h = folders[i].querySelector('h3'); if (h) t.setAttribute('aria-label', h.firstChild.textContent.trim()); });
   const paint = () => folders.forEach((f, i) => {
-    const on = i === front, b = f.querySelector('.body');
-    f.classList.toggle('front', on);
-    tabs[i].setAttribute('aria-current', stacked && on ? 'true' : 'false');
-    tabs[i].tabIndex = stacked && on ? 0 : -1;
-    b.inert = stacked && !on; stacked && !on ? b.setAttribute('aria-hidden', 'true') : b.removeAttribute('aria-hidden');
-    if (front === last) { f.style.zIndex = ''; if (stacked) f.style.filter = on ? '' : 'brightness(.965)'; return; }
+    const inS = stacked && i <= nat, on = i === front, b = f.querySelector('.body');
+    f.classList.toggle('front', on); f.classList.toggle('in', inS);
+    tabs[i].setAttribute('aria-current', inS && on ? 'true' : 'false');
+    tabs[i].tabIndex = inS && on ? 0 : -1;
+    b.inert = inS && !on; inS && !on ? b.setAttribute('aria-hidden', 'true') : b.removeAttribute('aria-hidden');
+    if (front === nat) { f.style.zIndex = ''; if (inS) f.style.filter = on ? '' : 'brightness(.965)'; return; }
     f.style.zIndex = on ? 21 : 10 + i;
-    f.style.filter = on ? '' : 'brightness(.965)';
+    if (i <= nat) f.style.filter = on ? '' : 'brightness(.965)';
   });
   const show = (i, focus) => {
     if (focus) tabs[i].focus({ preventScroll: true });
@@ -1704,7 +1704,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     const f = folders[i];
     clearTimeout(zt); folders.forEach(x => x.getAnimations().forEach(a => a.cancel()));
     const was = folders[front]; front = i;
-    list.classList.toggle('picked', i !== last);
+    list.classList.toggle('picked', i !== nat);
     paint();
     if (still.matches) return;
     // it stays under the old front folder while it lifts, then comes over the top and settles into place
@@ -1715,27 +1715,35 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       { transform: 'none' }
     ], DUR);
     zt = setTimeout(() => {
-      paint(); f.style.zIndex = 22;
+      paint();
       const m = f.querySelector('.meta'), img = f.querySelector('.pic img');
       if (m) m.animate([{ opacity: .5, translate: '0 6px' }, { opacity: 1, translate: '0 0' }], { duration: 380, easing: 'cubic-bezier(.2,.7,.2,1)' });
       if (img) img.animate([{ opacity: 0, translate: '0 14px' }, { opacity: 1, translate: '0 0' }], { duration: 440, delay: 90, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
     }, DUR * .42);
   };
-  // the tabs only flip folders on the last fold, when every folder is stuck in the same spot
+  // which folders are stuck in the same spot as the first one; the tabs flip between those
   const check = () => {
-    const a = folders[0].getBoundingClientRect().top, z = folders[last].getBoundingClientRect().top;
-    const now = getComputedStyle(folders[0]).position === 'sticky' && Math.abs(z - a) < 2;
-    if (now === stacked) return;
-    stacked = now; list.classList.toggle('stacked', now);
-    if (!now && front !== last) show(last); else paint();
+    const sticky = getComputedStyle(folders[0]).position === 'sticky';
+    const tops = folders.map(f => f.getBoundingClientRect().top), a = tops[0];
+    let k = 0;
+    if (sticky) folders.forEach((f, i) => { if (Math.abs(tops[i] - a) < 2) k = i; });
+    const next = folders[k + 1], coming = !!next && sticky && tops[k + 1] < a + folders[0].offsetHeight - 1;
+    const now = sticky && k >= 1, changed = k !== nat;
+    if (!changed && now === stacked && coming === moving) return;
+    nat = k; stacked = now; moving = coming;
+    list.classList.toggle('stacked', now); list.classList.toggle('moving', coming);
+    // the next folder is sliding in, or one has slid out: back to scroll order first, so it lands on top as before
+    if (front !== nat && (changed || coming || !now)) { list.classList.remove('picked'); show(nat); return; }
+    paint();
   };
+  const live = i => stacked && !moving && i <= nat;
   tabs.forEach((t, i) => {
     // a mouse press doesn't move focus here, so the browser never scrolls the stuck folder "into view" and pulls the stack apart
-    t.addEventListener('mousedown', e => { if (stacked) e.preventDefault(); });
-    t.addEventListener('click', () => { if (stacked) show(i); });
+    t.addEventListener('mousedown', e => { if (live(i)) e.preventDefault(); });
+    t.addEventListener('click', () => { if (live(i)) show(i); });
     t.addEventListener('keydown', e => {
-      if (!stacked) return;
-      const n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
+      if (!live(i)) return;
+      const n = nat + 1, j = { ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1 }[e.key];
       if (j === undefined) return;
       e.preventDefault(); show(j, true);
     });
