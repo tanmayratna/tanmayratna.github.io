@@ -927,7 +927,7 @@ html.pc-open{overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
-// soft sounds, mostly made right here with the Web Audio API: a tiny bubble boop when something pops up on hover, a soft whoosh as the bike comes in; the ride and the card swap play short recorded sounds.
+// soft sounds, mostly made right here with the Web Audio API: a tiny bubble boop when something pops up on hover, a soft whoosh as the bike comes in; the ride, the card swap and the names on the job pictures play short recorded sounds.
 // sound starts off; on a first visit a small note points at the switch in the header, one click turns sound on, and the choice is remembered.
 (() => {
   const btn = document.getElementById('sndbtn'), hint = document.getElementById('sndhint');
@@ -953,7 +953,7 @@ html.pc-open{overflow:hidden}
     }
     ctx.onstatechange = sync; sync();
     if (ctx.state === 'suspended') ctx.resume().then(sync, () => {});
-    loadBike(); loadSwap();
+    loadBike(); swapClip.load(); scribClip.load();
     return ctx;
   };
   const ready = k => {
@@ -1002,22 +1002,29 @@ html.pc-open{overflow:hidden}
     if (ctx.createStereoPanner) { const pn = ctx.createStereoPanner(); pn.pan.setValueAtTime(-.9, t); pn.pan.linearRampToValueAtTime(.2, t + dur); g.connect(pn); pn.connect(out); } else g.connect(out);
     n.start(t, Math.random() * .5); n.stop(t + dur + .05);
   };
-  // card swap: Tanmay's own soft paper swoosh (sound/swap.mp3), played when a tab brings a project card forward; a quick second click cuts the first one short instead of stacking on it
-  const swapBytes = fetch('sound/swap.mp3?v=1').then(r => r.arrayBuffer()).catch(() => null);
-  let swapBuf = null, swapLoading = false, swapNow = null;
-  const loadSwap = () => {
-    if (swapBuf || swapLoading || !ctx) return; swapLoading = true;
-    swapBytes.then(b => b ? new Promise((res, rej) => ctx.decodeAudioData(b.slice(0), res, rej)) : Promise.reject())
-      .then(b => { swapBuf = b; }).catch(() => { swapLoading = false; });
+  // Tanmay's own short recorded sounds: the bytes come down early and are decoded after the first click or tap; a quick repeat cuts the one still playing short instead of stacking on it
+  const clip = (url, key, vol) => {
+    const bytes = fetch(url).then(r => r.arrayBuffer()).catch(() => null);
+    let buf = null, loading = false, now = null;
+    const load = () => {
+      if (buf || loading || !ctx) return; loading = true;
+      bytes.then(b => b ? new Promise((res, rej) => ctx.decodeAudioData(b.slice(0), res, rej)) : Promise.reject())
+        .then(b => { buf = b; }).catch(() => { loading = false; });
+    };
+    const play = () => {
+      if (!buf) { load(); return; }
+      if (!ready(key)) return;
+      const t = ctx.currentTime;
+      if (now) { const { b, g } = now; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .04); try { b.stop(t + .05); } catch (e) {} }
+      const b = ctx.createBufferSource(), g = ctx.createGain(); b.buffer = buf; g.gain.value = vol; b.connect(g); g.connect(out); b.start(t + .005);
+      now = { b, g }; b.onended = () => { if (now && now.b === b) now = null; };
+    };
+    return { load, play };
   };
-  const swap = () => {
-    if (!swapBuf) { loadSwap(); return; }
-    if (!ready('s')) return;
-    const t = ctx.currentTime;
-    if (swapNow) { const { b, g } = swapNow; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .04); try { b.stop(t + .05); } catch (e) {} }
-    const b = ctx.createBufferSource(), g = ctx.createGain(); b.buffer = swapBuf; g.gain.value = .7; b.connect(g); g.connect(out); b.start(t + .005);
-    swapNow = { b, g }; b.onended = () => { if (swapNow && swapNow.b === b) swapNow = null; };
-  };
+  // card swap: a soft paper swoosh when a tab brings a project card forward
+  const swapClip = clip('sound/swap.mp3?v=1', 's', .7), swap = swapClip.play;
+  // a name appearing over the job pictures: a quiet marker scribble (the file is loud, so it plays well down)
+  const scribClip = clip('sound/scribble.mp3?v=1', 'n', .2), scribble = scribClip.play;
   const unlock = () => { if (on) wake(); };
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
@@ -1030,7 +1037,7 @@ html.pc-open{overflow:hidden}
     if (fresh && !quiet && AC) setTimeout(() => { if (!on) hint.classList.add('show'); }, 1600);
     hint.addEventListener('click', () => { if (!on) btn.click(); });
   }
-  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap };
+  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap, scribble };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1778,7 +1785,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
 (() => {
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
   let t;
-  const ding = () => { if (window.sfx) sfx.boop(); };
+  const ding = () => { if (window.sfx) (sfx.scribble || sfx.boop)(); };
   document.querySelectorAll('.cast .who').forEach(b => {
     b.addEventListener('pointerenter', e => { if (fine && e.pointerType === 'mouse') ding(); });
     b.addEventListener('click', () => {
