@@ -5,6 +5,10 @@
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => { if (!location.hash) scrollTo(0, 0); }); }</script>
 <meta charset="utf-8">
+<script>/* light or dark: the visitor's own pick from the toggle if they made one, otherwise their device setting */
+(() => { let t; try { t = localStorage.getItem('theme'); } catch (e) {} if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; document.documentElement.dataset.theme = t; })();</script>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tanmay Ratna · UI/UX designer, Delhi</title>
 <meta name="description" content="Tanmay Ratna, UI/UX designer in Delhi. I design apps, and sometimes I build them too.">
@@ -18,7 +22,7 @@ if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => { if (!loca
 <style>
 :root{
   --ink:#16161a; --ink-2:#3a3a40; --grey:#6b6b72; --grey-2:#a0a0a8; --line:#e9e9ee; --line-2:#dcdce3;
-  --paper:#ffffff; --soft:#f6f6f8;
+  --paper:#ffffff; --soft:#f6f6f8; --card:#ffffff;
   --blue:#167EEB; --blue-text:#116CCC; --blue-soft:#e8f2fd;
   --ease-out:cubic-bezier(0.23,1,0.32,1);
   --ease-io:cubic-bezier(0.77,0,0.175,1);
@@ -208,12 +212,12 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .stage .shot .clip{position:absolute;inset:0;overflow:hidden;background:#efe2d2}
 .stage .shot canvas,.stage .shot .poster{transform-origin:52% 50%;transform:none;will-change:transform;backface-visibility:hidden}
 .stage .shot canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stage .brush{position:absolute;left:0;width:100%;height:var(--bh);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.stage .brush{position:absolute;left:0;width:100%;height:var(--bh);background:var(--paper);-webkit-mask:url(brush/top.webp?v=18) center/100% 100% no-repeat;mask:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .stage .brush.top{top:calc(var(--bh) * -.42)}
-.stage .brush.bot{bottom:calc(var(--bh) * -.38);background-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
+.stage .brush.bot{bottom:calc(var(--bh) * -.38);-webkit-mask-image:url(brush/bot.webp?v=18);mask-image:url(brush/bot.webp?v=18);transform:scaleY(-1)}
 .stage .brush.side{display:block;top:calc(var(--bh) * -.4);height:calc(100% + var(--bh) * .8);width:var(--bh)}
-.stage .brush.l{left:calc(var(--bh) * -.18);background-image:url(brush/left.webp?v=106)}
-.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);background-image:url(brush/right.webp?v=106)}
+.stage .brush.l{left:calc(var(--bh) * -.18);-webkit-mask-image:url(brush/left.webp?v=106);mask-image:url(brush/left.webp?v=106)}
+.stage .brush.r{left:auto;right:calc(var(--bh) * -.18);-webkit-mask-image:url(brush/right.webp?v=106);mask-image:url(brush/right.webp?v=106)}
 .stage .shot .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%}
 .stage .shot.live .poster{visibility:hidden}
 .stage .hint{position:absolute;z-index:3;left:50%;bottom:clamp(14px,2vw,24px);translate:-50% 0;font:500 12.5px/1 var(--body);color:var(--ink-2);background:rgba(255,255,255,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;transition:opacity 400ms var(--ease-out);pointer-events:none}
@@ -300,7 +304,7 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .folders .hold{height:40vh}
 .folder{position:sticky;top:var(--stick,clamp(108px,15vh,150px));padding-top:40px}
 .folder .tab{position:absolute;z-index:2;top:0;left:calc(var(--x) + 22px);height:41px;padding:0 18px;margin:0;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:default;-webkit-appearance:none;appearance:none;
-  font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:#fff;border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
+  font:600 14px/1 var(--display);letter-spacing:-.01em;color:var(--ink);background:var(--card);border:1px solid var(--line-2);border-bottom:0;border-radius:14px 14px 0 0;
   transition:translate .3s var(--ease-out),color .3s ease}
 /* once two or more have stacked up, their tabs flip between them: the one in front reads dark, the rest grey */
 .folder.in .tab{cursor:pointer}
@@ -310,8 +314,8 @@ html.story-hold,html.story-hold body{overflow:hidden;touch-action:none;overscrol
 .folder .tab:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 @media (hover:hover) and (pointer:fine){.folder.in:not(.front) .tab:hover{translate:0 -3px;color:var(--ink)}}
 .folder .tab::before{content:attr(data-n);font:500 12px/1 var(--body);color:var(--blue-text);font-variant-numeric:tabular-nums}
-.folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:#fff}
-.folder .body{position:relative;background:#fff;border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+.folder .tab::after{content:"";position:absolute;left:-1px;right:-1px;bottom:-1px;height:2px;background:var(--card)}
+.folder .body{position:relative;background:var(--card);border:1px solid var(--line-2);border-radius:22px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
   box-shadow:0 -12px 30px -22px rgba(20,20,40,.25),0 30px 60px -40px rgba(20,20,40,.35)}
 .folder .meta{padding:clamp(22px,2.6vw,36px);display:flex;flex-direction:column;min-width:0}
 .folder h3{font-size:clamp(26px,2.6vw,36px);line-height:1.02;letter-spacing:-.04em}
@@ -513,10 +517,10 @@ html.pc-open{overflow:hidden}
 /* ---------- footer (kept as you liked it) ---------- */
 .end{margin:clamp(14px,2vw,22px);border-radius:0 0 clamp(22px,3vw,36px) clamp(22px,3vw,36px);overflow:hidden;position:relative;padding:clamp(36px,5vw,72px) clamp(24px,5vw,72px) 26px;
   background:linear-gradient(180deg,#e9effa 0%,#cfdcf2 100%)}
-.end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
-.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:url(brush/right.webp?v=106) center/100% 100% no-repeat;pointer-events:none;z-index:2}
+.end .brush-top{position:absolute;left:0;right:0;top:calc(var(--bh) * -.42);height:var(--bh);--bh:clamp(40px,5.6vw,92px);background:var(--paper);-webkit-mask:url(brush/top.webp?v=18) center/100% 100% no-repeat;mask:url(brush/top.webp?v=18) center/100% 100% no-repeat;pointer-events:none;z-index:3}
+.end .brush-side{position:absolute;top:0;bottom:0;width:var(--bh);--bh:clamp(40px,5.6vw,92px);background:var(--paper);-webkit-mask:url(brush/right.webp?v=106) center/100% 100% no-repeat;mask:url(brush/right.webp?v=106) center/100% 100% no-repeat;pointer-events:none;z-index:2}
 .end .brush-side.r{right:calc(var(--bh) * -.36)}
-.end .brush-side.l{left:calc(var(--bh) * -.36);background-image:url(brush/left.webp?v=106)}
+.end .brush-side.l{left:calc(var(--bh) * -.36);-webkit-mask-image:url(brush/left.webp?v=106);mask-image:url(brush/left.webp?v=106)}
 .end .top-row{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end;position:relative;z-index:2}
 .end h2{max-width:14ch}
 .end p{color:#4c5468;margin-top:14px;max-width:38ch}
@@ -644,6 +648,44 @@ html.pc-open{overflow:hidden}
 .cast .who:focus-visible .nm b{opacity:1;clip-path:inset(-30% -10% -30% -10%)}
 .cast .who:focus-visible .nm path{opacity:1;stroke-dashoffset:0}
 @media (prefers-reduced-motion:reduce){.cast .nm b,.cast .nm path{transition:none!important}}
+
+/* ---------- dark mode: follows the device, or the visitor's pick from the toggle ---------- */
+html[data-theme=dark]{color-scheme:dark;--ink:#ececf0;--ink-2:#c4c4cc;--grey:#9b9ba5;--grey-2:#6f6f79;--line:#2a2a31;--line-2:#393941;--paper:#16161a;--soft:#1f1f24;--card:#1d1d22;--blue-text:#5ea9ff;--blue-soft:#172539}
+html[data-theme=dark] .top::after{background:rgba(255,255,255,.07)}
+html[data-theme=dark] .bar::before{background:linear-gradient(180deg,rgba(38,38,44,.78),rgba(26,26,31,.66));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),inset 0 -1px 1px rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7),0 2px 6px -3px rgba(0,0,0,.4)}
+html[data-theme=dark] .bar.lens::before{background:linear-gradient(180deg,rgba(38,38,44,.6),rgba(26,26,31,.48))}
+html[data-theme=dark] .bar::after{background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.07),rgba(255,255,255,0) 52%),linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.04) 50%,rgba(255,255,255,0) 62%)}
+html[data-theme=dark] .pill{background:linear-gradient(180deg,#2a2a30 0%,#212126 100%);box-shadow:0 10px 22px -10px rgba(0,0,0,.6),0 0 0 1px var(--line-2),inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-theme=dark] .top.docked .pill{box-shadow:0 0 0 1px var(--line-2),0 6px 14px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07)}
+html[data-theme=dark] .pill.dark{background:linear-gradient(180deg,#f7f7f9,#dcdce2);color:#16161a;box-shadow:0 10px 24px -10px rgba(0,0,0,.6),inset 0 1px 0 #fff}
+html[data-theme=dark] .pill.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line-2)}
+@media (hover:hover) and (pointer:fine){html[data-theme=dark] .pill:not(.ghost):hover{box-shadow:0 14px 26px -10px rgba(0,0,0,.7),0 0 0 1px var(--line-2),inset 0 1px 0 rgba(255,255,255,.09)}html[data-theme=dark] .pill.dark:hover{box-shadow:0 14px 28px -10px rgba(0,0,0,.7),inset 0 1px 0 #fff}}
+html[data-theme=dark] .sndhint{background:rgba(32,32,38,.96);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 8px 18px -10px rgba(0,0,0,.7)}
+html[data-theme=dark] .hero h1,html[data-theme=dark] .hero h1 .grp .w,html[data-theme=dark] .logo-word{color:#f2f2f5}
+html[data-theme=dark] .hn{color:var(--ink-2)}
+html[data-theme=dark] .stage .hint{background:rgba(22,22,26,.82)}
+html[data-theme=dark] .chip{background:rgba(26,26,31,.86);box-shadow:0 12px 24px -14px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+html[data-theme=dark] .rail .rb{stroke:var(--line-2)}html[data-theme=dark] .rail .ib{fill:var(--line-2)}
+html[data-theme=dark] .co{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 18px -12px rgba(0,0,0,.6)}
+html[data-theme=dark] .co.letter{box-shadow:0 0 0 1px var(--line-2)}
+html[data-theme=dark] .folder .body{box-shadow:0 -12px 30px -22px rgba(0,0,0,.6),0 30px 60px -40px rgba(0,0,0,.8)}
+html[data-theme=dark] .chai button{background:var(--card);box-shadow:0 0 0 1px var(--line-2),0 6px 14px -10px rgba(0,0,0,.6)}
+html[data-theme=dark] .dock{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 24px -14px rgba(0,0,0,.6)}
+html[data-theme=dark] .end{background:linear-gradient(180deg,#1a2540 0%,#121b30 100%)}
+html[data-theme=dark] .end p{color:#a6b0c8}
+html[data-theme=dark] .end .links a{color:#d7def2}
+html[data-theme=dark] .word-mark{color:#25335a;text-shadow:0 1px 0 rgba(255,255,255,.05),0 -1px 0 rgba(0,0,0,.25)}
+html[data-theme=dark] .end .base{color:#8f9ab6}
+html[data-theme=dark] .tm{color:#c9d2ee}
+html[data-theme=dark] .pl{color:#b3bdd9}
+html[data-theme=dark] .clk:focus-visible .pl,html[data-theme=dark] .clk.on .pl{color:#fff}
+@media (hover:hover) and (pointer:fine){html[data-theme=dark] .clk:hover .pl{color:#fff}}
+/* the toggle: a moon in light mode, a sun in dark mode */
+.pill.thm .sn{display:none}
+html[data-theme=dark] .pill.thm .mn{display:none}html[data-theme=dark] .pill.thm .sn{display:inline}
+.pill.thm svg{transition:rotate .5s var(--ease-out)}
+.pill.thm:active svg{rotate:-25deg}
 </style>
 </head>
 
@@ -657,7 +699,7 @@ html.pc-open{overflow:hidden}
     <a href="#story" data-nav="story">Journey<svg class="sc" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5.2C9 2.6 15 6.8 23 4.6C31 2.4 37 6.4 45 4.2C50 2.9 54 3.3 58 4.6"/></svg></a>
     <a href="#about" data-nav="about">About<svg class="sc" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5.2C9 2.6 15 6.8 23 4.6C31 2.4 37 6.4 45 4.2C50 2.9 54 3.3 58 4.6"/></svg></a>
   </nav>
-  <span class="ends"><span class="sndw"><button class="pill snd" type="button" id="sndbtn" aria-label="Sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button><span class="sndhint" id="sndhint" aria-hidden="true"><svg viewBox="0 0 14 13"><path d="M5.5 12.2C4.6 8.6 5.2 5 7.6 1.6"/><path d="M7.6 1.6 4.3 3.4M7.6 1.6l1.6 3.5"/></svg><b class="ck">click for sound</b><b class="tp">tap for sound</b></span></span>
+  <span class="ends"><button class="pill snd thm" type="button" id="thmbtn" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="mn" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="sn"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg></button><span class="sndw"><button class="pill snd" type="button" id="sndbtn" aria-label="Sound" aria-pressed="false" title="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4.5-4v13L7 14.5H4z"/><path class="w" d="M15 9.2a4 4 0 0 1 0 5.6"/><path class="w" d="M17.8 6.6a7.6 7.6 0 0 1 0 10.8"/><path class="x" d="m15.5 9.5 5 5m0-5-5 5"/></svg></button><span class="sndhint" id="sndhint" aria-hidden="true"><svg viewBox="0 0 14 13"><path d="M5.5 12.2C4.6 8.6 5.2 5 7.6 1.6"/><path d="M7.6 1.6 4.3 3.4M7.6 1.6l1.6 3.5"/></svg><b class="ck">click for sound</b><b class="tp">tap for sound</b></span></span>
   <a class="pill" href="https://drive.google.com/file/d/1mMBzBlkcL3auvQ1D2xAEqn8Gri2M6Au9/view?usp=sharing" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg><span class="rl">Resume</span></a></span>
 </div></header>
@@ -1817,6 +1859,31 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       clearTimeout(t);
       if (!was) { b.classList.add('on'); ding(); t = setTimeout(() => b.classList.remove('on'), 2600); }
     });
+  });
+})();
+
+// Dark mode: the head script already picked light or dark before the page drew. This keeps the logo, the browser bar
+// and the toggle in step, follows the device while the visitor hasn't picked, and remembers their pick between visits.
+(() => {
+  const root = document.documentElement, btn = document.getElementById('thmbtn');
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const dev = matchMedia('(prefers-color-scheme: dark)');
+  const logos = [['img.sig', 'logo/signature'], ['img.lt', 'logo/t-heart']];
+  const paint = t => {
+    root.dataset.theme = t;
+    if (meta) meta.content = t === 'dark' ? '#16161a' : '#ffffff';
+    logos.forEach(([q, f]) => document.querySelectorAll(q).forEach(im => { im.src = f + (t === 'dark' ? '-dark' : '') + '.svg?v=106'; }));
+    if (btn) { btn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false'); }
+  };
+  const saved = () => { try { const v = localStorage.getItem('theme'); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } };
+  paint(root.dataset.theme === 'dark' ? 'dark' : 'light');
+  dev.addEventListener('change', e => { if (!saved()) paint(e.matches ? 'dark' : 'light'); });
+  if (btn) btn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+    // a soft cross-fade between the two looks where the browser can do it
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(() => paint(t));
+    else paint(t);
   });
 })();
 </script>
