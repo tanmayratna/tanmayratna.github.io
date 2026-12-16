@@ -1489,7 +1489,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       t += `@keyframes jf${i}{0%{opacity:0}${pc(ta)}{opacity:0}${pc(tb)}{opacity:1}100%{opacity:1}}`; im.style.animationName = 'jf' + i; im.style.opacity = ''; });
     kf.textContent = t;
   }
-  if (sd) { document.head.appendChild(kf); journey.classList.add('sd'); }
+  if (sd) { document.head.appendChild(kf); journey.classList.add('sd'); if (/[?&]sddbg/.test(location.search)) document.title = 'SD ' + document.title; }
   drawRail();
   // redraw only when the list really changes size (a picture loading, a new width), never because a phone's address bar slid
   if (window.ResizeObserver) new ResizeObserver(() => { drawRail(); onScroll(); }).observe(journey);
