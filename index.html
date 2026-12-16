@@ -676,6 +676,7 @@ html[data-theme=dark] .chip{background:rgba(26,26,31,.86);box-shadow:0 12px 24px
 html[data-theme=dark] .rail .rb{stroke:var(--line-2)}html[data-theme=dark] .rail .ib{fill:var(--line-2)}
 html[data-theme=dark] .co{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 18px -12px rgba(0,0,0,.6)}
 html[data-theme=dark] .co.letter{box-shadow:0 0 0 1px var(--line-2)}
+html[data-theme=dark] .folder .pic{background:#1d1d22}
 html[data-theme=dark] .folder .body{box-shadow:0 -12px 30px -22px rgba(0,0,0,.6),0 30px 60px -40px rgba(0,0,0,.8)}
 html[data-theme=dark] .chai button{background:var(--card);box-shadow:0 0 0 1px var(--line-2),0 6px 14px -10px rgba(0,0,0,.6)}
 html[data-theme=dark] .dock{background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),0 10px 24px -14px rgba(0,0,0,.6)}
@@ -767,7 +768,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
               <ul class="rows"><li><span>Industry</span><span>Health and food</span></li><li><span>Platform</span><span>Mobile app, built by me</span></li></ul>
               <div class="act two"><a class="pill dark" href="https://tanmayratna.github.io/sculpt-site/case-study/" target="_blank" rel="noopener">Read the case study</a><a class="pill" href="https://tanmayratna.github.io/sculpt-site/" target="_blank" rel="noopener"><img class="droid" src="work/android.png" width="274" height="189" alt="">Download Android app</a></div>
             </div>
-            <div class="pic"><img src="work/sculpt.webp?v=106" alt="Two Sculpt screens: a dinner plate with dal, eggs and rotis, and three dishes you can cook from what you have"></div>
+            <div class="pic"><img src="work/sculpt.webp?v=106" data-dark="work/sculpt-dark.webp?v=107" alt="Two Sculpt screens: a dinner plate with dal, eggs and rotis, and three dishes you can cook from what you have"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
@@ -780,7 +781,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
               <ul class="rows"><li><span>Industry</span><span>Real estate</span></li><li><span>Platform</span><span>Web app (PWA)</span></li></ul>
               <div class="act"><a class="pill dark" href="https://tanmay.framer.website/snapdoor" target="_blank" rel="noopener">Read the case study</a></div>
             </div>
-            <div class="pic"><img src="work/snapdoor.webp" alt="Snapdoor seller flow in a browser window"></div>
+            <div class="pic"><img src="work/snapdoor.webp" data-dark="work/snapdoor-dark.webp?v=107" alt="Snapdoor seller flow in a browser window"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
@@ -793,7 +794,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
               <ul class="rows"><li><span>Industry</span><span>Lifestyle</span></li><li><span>Platform</span><span>Mobile app</span></li></ul>
               <div class="act"><a class="pill dark" href="https://tanmay.framer.website/tripcircle" target="_blank" rel="noopener">Read the case study</a></div>
             </div>
-            <div class="pic"><img src="work/tripcircle.webp" alt="Two Tripcircle screens: family members on a map, and how SOS works"></div>
+            <div class="pic"><img src="work/tripcircle.webp" data-dark="work/tripcircle-dark.webp?v=107" alt="Two Tripcircle screens: family members on a map, and how SOS works"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
@@ -806,7 +807,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
               <ul class="rows"><li><span>Industry</span><span>Health and wellness</span></li><li><span>Platform</span><span>Mobile app</span></li></ul>
               <div class="act"><a class="pill dark" href="https://www.behance.net/gallery/166299089/Gust-Fitness-Tracker-App" target="_blank" rel="noopener">See it on Behance</a></div>
             </div>
-            <div class="pic"><img src="work/gust.webp" alt="Gust Fitness tracker screens"></div>
+            <div class="pic"><img src="work/gust.webp" data-dark="work/gust-dark.webp?v=107" alt="Gust Fitness tracker screens"></div>
           </div>
         </li>
         <li class="hold" aria-hidden="true"></li>
@@ -1897,6 +1898,12 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     if (meta) meta.content = t === 'dark' ? '#16161a' : '#ffffff';
     logos.forEach(([q, f]) => document.querySelectorAll(q).forEach(im => { im.src = f + (t === 'dark' ? '-dark' : '') + '.svg?v=106'; }));
     if (btn) btn.setAttribute('aria-checked', t === 'dark' ? 'true' : 'false');
+    // project pictures have their own dark copies, set on the card's dark grey
+    document.querySelectorAll('img[data-dark]').forEach(im => {
+      if (!im.dataset.light) im.dataset.light = im.getAttribute('src');
+      const want = t === 'dark' ? im.dataset.dark : im.dataset.light;
+      if (im.getAttribute('src') !== want) im.src = want;
+    });
   };
   paint(root.dataset.theme === 'dark' ? 'dark' : 'light');
   if (btn) btn.addEventListener('click', () => {
