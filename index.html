@@ -1094,6 +1094,22 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
+  // dark switch: a soft round bloop, a bubble that rises in pitch going to light and falls going to dark, under half a second (code-made)
+  const bloop = (up = true) => {
+    if (!on || !wake()) return;
+    const go = () => {
+      if (!ready('p')) return;
+      const t = ctx.currentTime + .005, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+      const a = up ? 300 : 640, b = up ? 680 : 290;
+      o.type = 'sine'; o.frequency.setValueAtTime(a, t); o.frequency.exponentialRampToValueAtTime(b, t + .16);
+      o2.type = 'sine'; o2.frequency.setValueAtTime(a * 2, t); o2.frequency.exponentialRampToValueAtTime(b * 2, t + .16);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.06, t + .012); g.gain.exponentialRampToValueAtTime(.0001, t + .32);
+      g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.008, t + .01); g2.gain.exponentialRampToValueAtTime(.0001, t + .14);
+      o.connect(g); g.connect(out); o2.connect(g2); g2.connect(out);
+      o.start(t); o.stop(t + .34); o2.start(t); o2.stop(t + .16);
+    };
+    ctx.state === 'running' ? go() : ctx.resume().then(go, () => {});
+  };
   // bike: Tanmay's own recorded engine start and whoosh (sound/bike.mp3): the bytes come down early, it is decoded after the first click or tap, played softly
   const bikeBytes = fetch('sound/bike.mp3?v=108').then(r => r.arrayBuffer()).catch(() => null);
   let bikeBuf = null, bikeLoading = false, bikeWant = 0, bikeNow = null;
@@ -1173,7 +1189,7 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
     if (fresh && !quiet && AC) setTimeout(() => { if (on) { hint.classList.add('show'); try { localStorage.setItem('sndhint', '1'); } catch (e) {} sync(); } }, 1600);
     hint.addEventListener('click', () => { if (on) btn.click(); });
   }
-  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap, scribble, rise };
+  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap, scribble, rise, bloop };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1990,6 +2006,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
   if (btn) btn.addEventListener('click', () => {
     const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', t); } catch (e) {}
+    if (window.sfx && sfx.bloop) sfx.bloop(t === 'light'); // a soft bloop with the splash, only when sound is on
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // paint splash: an ink splat bursts out of the switch and grows until the whole page is in the new look, in under a second
     if (!calm && document.startViewTransition) {
