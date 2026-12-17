@@ -14,11 +14,78 @@ if (!location.hash) { scrollTo(0, 0); addEventListener('load', () => { if (!loca
 <meta name="description" content="Tanmay Ratna, UI/UX designer in Delhi. I design apps, and sometimes I build them too.">
 <link rel="icon" href="logo/favicon.svg?v=106" type="image/svg+xml">
 <link rel="icon" href="logo/favicon-64.png?v=106" type="image/png" sizes="64x64">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=clash-display@600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nothing+You+Could+Do&family=Inter+Tight:wght@500;600;700;800&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preload" href="https://cdn.fontshare.com/wf/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-tight-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>/* fonts: Clash Display from Fontshare; Caveat, Nothing You Could Do, Inter Tight and Inter served from this site (SIL Open Font License, see fonts/README.md) */
+@font-face{font-family:'Clash Display';src:url('https://cdn.fontshare.com/wf/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff2') format('woff2'),url('https://cdn.fontshare.com/wf/FPDAZ2S6SW4QMSRIIKNNGTPM6VIXYMKO/5HNPQ453FRLIQWV2FNOBUU3FKTDZQVSG/Z3MGHFHX6DCTLQ55LJYRJ5MDCZPMFZU6.woff') format('woff');font-weight:600;font-display:swap;font-style:normal}
+/* cyrillic-ext */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/caveat-600-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/caveat-600-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* latin-ext */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/caveat-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/caveat-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-600-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-600-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* latin-ext */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Caveat'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/caveat-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter'; font-style: italic; font-weight: 400; font-display: swap; src: url(fonts/inter-400-italic-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/inter-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* cyrillic-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-cyrillic-ext.woff2) format('woff2'); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+/* cyrillic */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-cyrillic.woff2) format('woff2'); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+/* greek-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-greek-ext.woff2) format('woff2'); unicode-range: U+1F00-1FFF; }
+/* greek */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-greek.woff2) format('woff2'); unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF; }
+/* vietnamese */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-vietnamese.woff2) format('woff2'); unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB; }
+/* latin-ext */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* latin */ @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/inter-tight-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* latin */ @font-face { font-family: 'Nothing You Could Do'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/nothing-you-could-do-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <style>
 :root{
   --ink:#16161a; --ink-2:#3a3a40; --grey:#6b6b72; --grey-2:#a0a0a8; --line:#e9e9ee; --line-2:#dcdce3;
@@ -1211,9 +1278,11 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
-(() => {
+(async () => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // the start-up work runs in a few short turns, so the page can answer a click or a key in between (same work, same result)
+  const pause = () => (window.scheduler && scheduler.yield) ? scheduler.yield() : new Promise(r => setTimeout(r, 0));
 
   // smooth wheel scrolling on laptops (Lenis), driven by GSAP's clock so the pinned story and the page move together.
   // Phones keep their own native scrolling.
@@ -1323,6 +1392,388 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
     const t = mo < 12 ? Math.max(1, mo) + (mo === 1 ? ' month' : ' months') : yrs + (yrs === 1 ? ' year' : ' years');
     el.querySelector('b').textContent = t + ' and counting';
   });
+const rings = () => document.querySelectorAll('.cn svg').forEach(sv => { const p = sv.querySelector('path'); p.dataset.d = p.dataset.d || p.getAttribute('d'); const c = sv.parentNode, w = c.offsetWidth + 26, h = c.offsetHeight + 15; if (!w || !h) return; sv.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`); sv.removeAttribute('preserveAspectRatio'); let k = 0; p.setAttribute('d', p.dataset.d.replace(/-?\d*\.?\d+/g, n => (+n * (k++ % 2 ? h / 40 : w / 100)).toFixed(1))); });
+rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); document.querySelectorAll('.cn').forEach(c => ro.observe(c)); } else addEventListener('resize', rings);
+
+
+  // side notes write themselves in just after the name appears, then stay still
+  const hn = document.getElementById('hn');
+  if (hn) { if (reduce) hn.classList.add('on'); else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => hn.classList.add('on'), 2300)); } // after the name's pictures have popped and gone back
+
+  // the name and its notes sit in the middle of the space between the header and the picture, on every screen
+  (() => {
+    const intro = document.querySelector('.hero .intro'), hn = document.getElementById('hn'), top = document.querySelector('.top'), stage = document.getElementById('stage');
+    if (!intro || !hn || !top || !stage) return;
+    let hb = 0;
+    const fit = () => {
+      intro.style.setProperty('--hy', '0px');
+      if (!top.classList.contains('docked') || !hb) hb = top.getBoundingClientRect().bottom;
+      const lift = hn.classList.contains('on') ? 0 : 5; // the notes start 5px low and rise as they write in
+      let a = Infinity, b = -Infinity;
+      [intro.querySelector('h1'), ...hn.querySelectorAll('.nt, path, .hs, .ss')].forEach(el => {
+        const r = el.getBoundingClientRect(); if (!r.height) return;
+        const d = el.classList.contains('nt') ? lift : 0;
+        a = Math.min(a, r.top - d); b = Math.max(b, r.bottom - d);
+      });
+      // measure where the picture sits in the page, not where the scroll pin has moved it
+      const sp = stage.parentElement, st = (sp && sp.classList.contains('pin-spacer') ? sp : stage).getBoundingClientRect().top;
+      intro.style.setProperty('--hy', Math.round(((st - b) - (a + scrollY - hb)) / 2) + 'px');
+    };
+    fit(); if (document.fonts) document.fonts.ready.then(fit);
+    // a phone's address bar only changes the height, so only a new width re-centres the block
+    let ft, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(ft); ft = setTimeout(fit, 120); });
+  })();
+
+  // in-page links glide (kept out of CSS: smooth CSS scrolling breaks ScrollTrigger's measuring)
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1), el = id === 'top' ? document.body : document.getElementById(id);
+    if (!el) return; e.preventDefault();
+    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY;
+    // a menu jump passes straight through the chai story without pausing on it
+    window.__navJump = true; clearTimeout(window.__navT); window.__navT = setTimeout(() => { window.__navJump = false; }, 1600);
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    history.replaceState(null, '', '#' + id);
+  }));
+  // back to the start: the arrow shoots up and a quiet whoosh rises with the glide (only when sound is on)
+  document.querySelectorAll('.btt').forEach(b => b.addEventListener('click', () => { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); if (window.sfx && sfx.rise) sfx.rise(); }));
+  // the floating arrow shows once the Work section has scrolled mostly out of view, and hides again above it
+  (() => {
+    const ft = document.getElementById('ftop'), wk = document.getElementById('work');
+    if (!ft || !wk) return;
+    let q = 0;
+    const chk = () => { q = 0; const on = wk.getBoundingClientRect().bottom < innerHeight * .3; ft.classList.toggle('on', on); ft.tabIndex = on ? 0 : -1; };
+    const ask = () => { if (!q) q = requestAnimationFrame(chk); };
+    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); chk();
+  })();
+
+  // rotating word
+  const words = ['ride-sharing','real estate','home appliances','fitness'];
+  const rot = document.getElementById('rot'); let wi = 0;
+  if (rot && !reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300); }, 2400);
+
+  // live Delhi time
+  const clock = document.getElementById('clock');
+  const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toUpperCase(); };
+  if (clock) { tick(); setInterval(tick, 20000); }
+
+  // hero chips drift a little with the cursor
+  const stage = document.getElementById('stage');
+  const chips = [...stage.querySelectorAll('.chip')];
+  if (!reduce && fine) {
+    let raf = 0, mx = 0, my = 0;
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0;
+        chips.forEach(c => { const d = +c.dataset.depth || 0; c.style.setProperty('--mx', (-mx*d).toFixed(1) + 'px'); c.style.setProperty('--my', (-my*d*.6).toFixed(1) + 'px'); });
+      });
+    });
+    stage.addEventListener('pointerleave', () => chips.forEach(c => { c.style.setProperty('--mx','0px'); c.style.setProperty('--my','0px'); }));
+  }
+
+
+  await pause();
+
+  // hero: a short chai story drawn frame by frame on a canvas, tied to scroll
+  (() => {
+    const N = 63, pad = n => String(n).padStart(3, '0'), SW = 1600, SH = 900;
+    const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d', { alpha: false }), hint = document.getElementById('hint');
+    // phones get frames cropped to the part of the picture they show (about half the memory and download)
+    const phone = innerWidth <= 600, CX = phone ? 360 : 0, CW = phone ? 820 : SW, dir = phone ? 'hero-m/' : 'hero/';
+    const frames = new Array(N); let want = 0, drawn = '', cssW = 0, cssH = 0;
+    const size = () => {
+      const r = shot.getBoundingClientRect(); if (Math.abs(r.width - cssW) < 1 && Math.abs(r.height - cssH) < 1) return;
+      cssW = r.width; cssH = r.height;
+      // never make the canvas sharper than the frames themselves: fewer pixels to fill each frame
+      const d = Math.min(devicePixelRatio || 1, 2, 1 / Math.max(cssW / SW, cssH / SH));
+      cv.width = Math.round(cssW * d); cv.height = Math.round(cssH * d); drawn = ''; draw(want);
+    };
+    const near = i => { let k = i; while (k > 0 && !frames[k]) k--; return frames[k] ? k : -1; };
+    const put = (k, a) => {
+      const cw = cv.width, ch = cv.height, s = Math.max(cw / SW, ch / SH), fx = innerWidth <= 900 ? .46 : .55, fy = innerWidth <= 900 ? .58 : .5;
+      // the visible part of the full frame, worked out in full-frame pixels, then shifted into the cropped file
+      const vw = cw / s, vh = ch / s, sx = Math.min(SW - vw, Math.max(0, fx * (SW - vw))), sy = Math.min(SH - vh, Math.max(0, fy * (SH - vh)));
+      const x = Math.min(CW - vw, Math.max(0, sx - CX));
+      ctx.globalAlpha = a; ctx.drawImage(frames[k], x, sy, Math.min(vw, CW), vh, 0, 0, cw, ch);
+    };
+    // draws the story at a fractional frame: the next frame fades in over the current one, so 12fps reads as smooth motion
+    const draw = p => {
+      want = p; const a = near(Math.floor(p)); if (a < 0) return;
+      const f = a === Math.floor(p) ? Math.round((p - a) * 24) / 24 : 0, b = f > 0 && frames[a + 1] ? a + 1 : -1, key = a + ':' + (b < 0 ? 0 : f);
+      if (key === drawn || !cv.width) return; drawn = key;
+      put(a, 1); if (b >= 0) put(b, f); ctx.globalAlpha = 1;
+      shot.classList.add('live');
+    };
+    // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
+    const load = i => new Promise(res => {
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=106';
+      im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
+        .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
+    });
+    if (reduce || !window.gsap || !window.ScrollTrigger) {
+      // no scroll story: show the wave
+      hint.remove(); cv.style.transform = shot.querySelector('.poster').style.transform = 'none'; want = N - 1; load(N - 1).then(size); addEventListener('resize', size); return;
+    }
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    load(0).then(size);
+    // load the rest in order, a few at a time
+    const rest = async () => { const q = [...Array(N).keys()].slice(1); const run = async () => { while (q.length) await load(q.shift()); }; await Promise.all([run(), run(), run(), run()]); drawn = ''; draw(want); };
+    {
+      // phones and laptops: let the first view finish loading before the frames start, unless the visitor starts scrolling first
+      const ev = ['scroll', 'touchstart', 'wheel', 'pointerdown', 'keydown']; let go = false;
+      const kick = () => { if (go) return; go = true; ev.forEach(e => removeEventListener(e, kick)); rest(); };
+      ev.forEach(e => addEventListener(e, kick, { passive: true }));
+      const later = () => setTimeout(kick, 600);
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+    }
+    // Scroll sets a target frame; the drawn frame glides toward it, never faster than about the video's own pace.
+    // If a fast flick runs ahead of the story, the page pauses where it is and lets the story catch up.
+    const FPS = 12, HOLD_FPS = 12, GLIDE = .12;
+    // the opening 2.5s always plays at the video's pace; after it the limit eases up to 3.5x over the next second of story
+    const pace = p => { const k = Math.min(1, Math.max(0, (p - 30) / 10)); return 1 + 2.5 * k * k * (3 - 2 * k); };
+    // speed-aware: a visitor who scrolls hard gets the whole story played out quicker, but never in less than 2 seconds.
+    // rush is how hard they're scrolling (0 calm, 1 hard); it holds until the story has caught up, and boost eases toward it so the pace never jerks
+    const FAST_FPS = (N - 1) / 1.8, CALM = 1.5, HARD = 3; // 1.8s at full pace plus the ease-in and settle comes to about 2s
+    let rush = 0, boost = 0;
+    let target = 0, pos = 0, last = 0, raf = 0, held = 0, ready = false, clampHold = false;
+    const keys = new Set([' ', 'ArrowDown', 'PageDown', 'End', 'Spacebar']);
+    const stop = e => { if (e.type !== 'keydown' || keys.has(e.key)) e.preventDefault(); };
+    const opts = { passive: false }, root = document.documentElement;
+    const toEnd = () => { if (lenis) lenis.scrollTo(st.end, { immediate: true, force: true }); else scrollTo({ top: st.end, behavior: 'instant' }); };
+    // the lock stops the page where it is (overflow hidden also ends a phone's fling) instead of fighting the scroll back
+    const hold = clamp => { if (held) return; held = performance.now(); clampHold = clamp; root.classList.add('story-hold'); if (lenis) lenis.stop();
+      ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, opts)); if (clamp) toEnd(); };
+    const release = () => { if (!held) return; held = 0; root.classList.remove('story-hold'); if (lenis) lenis.start(); ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, stop, opts)); };
+    let st; const poster = shot.querySelector('.poster');
+    const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .06 * e).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
+    const tick = t => {
+      const dt = Math.min((t - last) / 1000, .05); last = t;
+      if (held && clampHold && fine && scrollY > st.end + 1) toEnd();
+      // the story always comes to rest on a whole frame, so a paused scroll never shows two frames blended
+      const goal = Math.round(target), gap = goal - pos;
+      if (!held && Math.abs(gap) < 1) rush *= Math.exp(-dt / .4);
+      boost += (rush - boost) * (1 - Math.exp(-dt / .18));
+      const calm = (held ? HOLD_FPS : FPS) * pace(pos), cap = (calm + (FAST_FPS - calm) * boost) * dt;
+      let step = gap * (1 - Math.exp(-dt / GLIDE));
+      if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
+      pos += step; if (Math.abs(goal - pos) < .02) pos = goal;
+      draw(pos); zoom(pos / (N - 1));
+      if (held && (pos >= Math.min(goal, N - 1) - .5 || t - held > 7000)) release();
+      raf = pos === goal && !held && boost < .01 ? 0 : requestAnimationFrame(tick);
+    };
+    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: s => { target = s.progress * (N - 1); if (!ready) pos = target; hint.classList.toggle('gone', s.progress > .02);
+        if (ready && !window.__navJump) { const v = Math.abs(s.getVelocity()) / innerHeight, k = Math.min(1, Math.max(0, (v - CALM) / (HARD - CALM))); rush = Math.max(rush, k * k * (3 - 2 * k)); }
+        // a hard flick near the end: pause the page inside the pin, so nothing has to jump back
+        if (ready && !window.__navJump && s.direction > 0 && s.progress > .8 && s.progress < 1 && target - pos > 10) hold(false);
+        kick(); },
+      onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
+    setTimeout(() => { ready = true; }, 700);
+    window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
+    addEventListener('resize', size);
+  })();
+
+  await pause();
+
+  // about: my desk, from above. Click or tap an object and its postcard opens over a dimmed page
+  (() => {
+    const desk = document.getElementById('desk'), dlg = document.getElementById('pcd'); if (!desk || !dlg) return;
+    const objs = [...desk.querySelectorAll('button.obj')], bodies = [...dlg.querySelectorAll('.pc-body')], stamp = dlg.querySelector('.pc-stamp i');
+    const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], now = new Date();
+    const dt = document.getElementById('pc-date'); if (dt) dt.textContent = `${now.getDate()} ${months[now.getMonth()]} ${String(now.getFullYear()).slice(2)}`;
+    let from = null, closeT = 0;
+    const open = o => {
+      clearTimeout(closeT); from = o; desk.classList.add('used');
+      const k = o.dataset.k;
+      bodies.forEach(b => { const on = b.dataset.k === k; b.hidden = !on; b.querySelector('.pc-h').id = on ? 'pc-title' : ''; });
+      stamp.style.setProperty('--st', `url(about/obj/${k === 'sketchbook' ? 'diary' : k}.webp?v=106)`);
+      lift(k);
+      if (!dlg.open) dlg.showModal();
+      document.documentElement.classList.add('pc-open'); if (lenis) lenis.stop();
+      dlg.scrollTop = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
+    };
+    const close = () => {
+      if (!dlg.open) return;
+      dlg.classList.remove('in');
+      clearTimeout(closeT);
+      closeT = setTimeout(() => { dlg.close(); document.documentElement.classList.remove('pc-open'); if (lenis) lenis.start(); if (!(fine && from && from.matches(':hover'))) lift(null); if (from) from.focus({ preventScroll: true }); }, reduce ? 0 : 320);
+    };
+    // hover (or tap): the object lifts off the desk and the rest dims a little
+    const lift = k => { objs.forEach(o => o.classList.toggle('on', o.dataset.k === k)); desk.classList.toggle('hot', !!k); };
+    let tapT = 0;
+    objs.forEach(o => {
+      o.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !dlg.open) lift(o.dataset.k); });
+      o.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !dlg.open) lift(null); });
+      o.addEventListener('focus', () => { if (!dlg.open && o.matches(':focus-visible')) lift(o.dataset.k); });
+      o.addEventListener('blur', () => { if (!dlg.open) lift(null); });
+      o.addEventListener('click', () => {
+        lift(o.dataset.k); clearTimeout(tapT);
+        if (!fine && !reduce) tapT = setTimeout(() => open(o), 340); else open(o);
+      });
+    });
+    dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) close(); });
+    dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    if (reduce || !('IntersectionObserver' in window)) desk.classList.add('in');
+    else {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { desk.classList.add('in'); io.disconnect(); } }, {threshold:.3}); io.observe(desk);
+      new IntersectionObserver(es => es.forEach(e => desk.classList.toggle('live', e.isIntersecting))).observe(desk);
+    }
+    // section breaks draw themselves in once
+    const brks = [...document.querySelectorAll('.brk')];
+    if (reduce || !('IntersectionObserver' in window)) brks.forEach(b => b.classList.add('in'));
+    else { const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.parentNode.classList.add('in'); bo.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'}); brks.forEach(b => bo.observe(b.firstElementChild)); }
+  })();
+
+  // footer: Delhi, India with India Gate. Hover (or tap) and the sun rises in the arch; after dark in Delhi it's the moon
+  (() => {
+    const clk = document.querySelector('.end .clk'); if (!clk) return;
+    const hr = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', hour:'2-digit', hourCycle:'h23'});
+    const sky = () => { const h = +hr.format(new Date()); clk.classList.toggle('night', h < 6 || h >= 19); };
+    sky(); setInterval(sky, 300000);
+    let offT = 0;
+    clk.addEventListener('click', () => { if (fine) return; clk.classList.add('on'); clearTimeout(offT); offT = setTimeout(() => clk.classList.remove('on'), 2600); });
+  })();
+
+  // header: flat at the top, a glass dock once you scroll
+  (() => {
+    const top = document.querySelector('.top'), bar = top && top.querySelector('.bar'); if (!bar) return;
+    // liquid glass: Chromium can bend the page through an SVG filter; Safari and Firefox keep the frosted glass
+    const lens = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches && !!(navigator.userAgentData && navigator.userAgentData.brands && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) && !reduce && CSS.supports('backdrop-filter', 'url(#lg)');
+    const lensMap = (W, H) => {
+      if (!W || !H) return;
+      const R = H / 2, bz = Math.min(24, H * .46), band = Math.min(17, H * .33);
+      const paint = (fn) => {
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); const im = g.createImageData(W, H), d = im.data;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+          const cx = Math.min(Math.max(x + .5, R), W - R), vx = x + .5 - cx, vy = y + .5 - R, dist = Math.hypot(vx, vy) || 1, inside = R - dist;
+          let k = 0, a = 0; if (inside > 0 && inside < bz) { k = 1 - inside / bz; k = k * k * (3 - 2 * k); }
+          if (inside > 0 && inside < band) { a = 1 - inside / band; a = a * a * (3 - 2 * a); }
+          fn(d, (y * W + x) * 4, vx / dist, vy / dist, k, a);
+        }
+        g.putImageData(im, 0, 0); return cv.toDataURL();
+      };
+      // edges pull the page inward (the bend); the middle stays frosted
+      const map = paint((d, i, ux, uy, k) => { d[i] = 128 - ux * k * 127; d[i + 1] = 128 - uy * k * 127; d[i + 2] = 128; d[i + 3] = 255; });
+      const edge = paint((d, i, ux, uy, k, a) => { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(Math.min(1, a * 1.4) * 255); });
+      const f = document.getElementById('lg'), fi = document.getElementById('lgmap'), fe = document.getElementById('lgedge');
+      [f, fi, fe].forEach(n => { n.setAttribute('width', W); n.setAttribute('height', H); });
+      fi.setAttribute('href', map); fe.setAttribute('href', edge); bar.classList.add('lens');
+    };
+    const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = "top docked"; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const r = c.getBoundingClientRect(), w = r.width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); if (lens) lensMap(Math.ceil(w), Math.round(r.height)); };
+    measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+    let docked = false;
+    const check = () => { const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle("docked", docked); } };
+    addEventListener('scroll', check, {passive:true}); check();
+  })();
+
+  await pause();
+
+  // chai counter
+  const cb = document.getElementById('chaibtn'), cc = document.getElementById('chaicount');
+  const cups = document.getElementById('chaicups');
+  const addCup = (anim) => { if (cups.children.length >= 40) return; const im = new Image(); im.src = 'cup/f5.webp?v=106'; im.alt = ''; im.width = 16; im.height = 22; if (anim && !reduce) im.className = 'new'; cups.appendChild(im); };
+  for (let n = +cc.textContent; n > 0; n--) addCup(false);
+  cb.addEventListener('click', () => { cc.textContent = +cc.textContent + 1; cc.classList.add('bump'); setTimeout(() => cc.classList.remove('bump'), 200); addCup(true); });
+
+  const journey = document.getElementById('journey'), railfill = document.getElementById('railfill');
+  const cup = document.getElementById('cup'), rail = document.getElementById('rail'), railbase = document.getElementById('railbase');
+  const cupImgs = [...cup.querySelectorAll('img')];
+  // a pen-drawn line: gentle, fixed wobble so it looks hand-made but never moves
+  let railLen = 0, railH = 0;
+  // the line runs from the top of the list down to the last job's dot (Infosys Finacle) and stops there
+  // ink-pen stroke: walk the centre line, vary the width like pen pressure, thin it near each biscuit
+  const inkOn = rail.classList.contains('ink'), inkbase = document.getElementById('inkbase'), inkfill = document.getElementById('inkfill'), railcut = document.getElementById('railcut');
+  const drawInk = (h) => {
+    const pins = pinAt();
+    const L = railbase.getTotalLength(), n = Math.max(2, Math.ceil(L / 3)), Lp = [], R = [];
+    let first, last;
+    for (let i = 0; i <= n; i++) {
+      const l = L * i / n, p = railbase.getPointAtLength(l), q = railbase.getPointAtLength(Math.min(L, l + 1)), o = railbase.getPointAtLength(Math.max(0, l - 1));
+      let tx = q.x - o.x, ty = q.y - o.y; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+      let w = 2.55 + .75 * Math.sin(p.y * .019 + .7) + .35 * Math.sin(p.y * .061 + 2.1);
+      const dpin = Math.min(...pins.map(y => Math.abs(p.y - y)));
+      const t = Math.min(1, dpin / 46); w *= .5 + .5 * t * t * (3 - 2 * t);
+      w = Math.max(1.5, Math.min(3.5, w)) / 2;
+      Lp.push([p.x - ty * w, p.y + tx * w]); R.push([p.x + ty * w, p.y - tx * w]);
+      if (i === 0) first = w; last = w;
+    }
+    const f = a => a[0].toFixed(2) + ' ' + a[1].toFixed(2);
+    let d = 'M' + f(Lp[0]) + Lp.slice(1).map(a => 'L' + f(a)).join('');
+    d += `A${last.toFixed(2)} ${last.toFixed(2)} 0 0 0 ${f(R[R.length - 1])}`;
+    d += R.slice(0, -1).reverse().map(a => 'L' + f(a)).join('') + `A${first.toFixed(2)} ${first.toFixed(2)} 0 0 0 ${f(Lp[0])}Z`;
+    inkbase.setAttribute('d', d); inkfill.setAttribute('d', d);
+  };
+  // biscuit centres along the line, read from the page layout (steady while scrolling, unlike on-screen positions)
+  const pinAt = () => [...journey.querySelectorAll('.step')].map(st => st.offsetTop + 16 - 6);
+  let pinsL = [];
+  const drawRail = () => {
+    pinsL = pinAt();
+    const h = Math.max(10, Math.round(pinsL.length ? pinsL[pinsL.length - 1] : journey.offsetHeight - 6)); if (h === railH) return; railH = h;
+    let d = 'M12 0', y = 0, k = 0;
+    const wob = n => Math.sin(n * 1.7) * 1.1 + Math.sin(n * 0.63 + 1) * .7;
+    while (y < h) { const y2 = Math.min(h, y + 46), x2 = 12 + wob(++k); d += `Q${(12 + wob(k + .5) * 1.3).toFixed(2)} ${((y + y2) / 2).toFixed(1)} ${x2.toFixed(2)} ${y2.toFixed(1)}`; y = y2; }
+    rail.setAttribute('viewBox', `0 0 24 ${h}`); rail.style.height = h + 'px';
+    railbase.setAttribute('d', d); railfill.setAttribute('d', d);
+    railLen = railbase.getTotalLength(); railfill.style.strokeDasharray = railLen + ' ' + railLen;
+    if (inkOn) drawInk(h);
+  };
+  drawRail();
+  // redraw only when the list really changes size (a picture loading, a new width), never because a phone's address bar slid
+  if (window.ResizeObserver) new ResizeObserver(() => { drawRail(); onScroll(); }).observe(journey);
+  // the glass shows his staged pictures (empty to full) and fades between neighbours; one picture means it stays as is
+  let lastFill = -1;
+  const setFill = f => { const n = cupImgs.length; if (n < 2) return; const x = Math.round(f * (n - 1) * 100) / 100; if (x === lastFill) return; lastFill = x;
+    // each level sits on top of the one below, so the next one fades in over a solid glass and nothing looks see-through mid-way
+    cupImgs.forEach((im, i) => { im.style.opacity = i <= x ? 1 : i - 1 < x ? (x - (i - 1)).toFixed(2) : 0; }); };
+
+  const steps = [...journey.querySelectorAll('.step')];
+  const folders = [...document.querySelectorAll('.folder')];
+  const picked = () => !!document.querySelector('.folders.picked');
+  const navs = [...document.querySelectorAll('[data-nav]')];
+
+  let ticking = false;
+  // the reading line sits at a steady height: a phone's address bar showing or hiding must not make the glass jump
+  let vhS = innerHeight, vwS = innerWidth;
+  const onScroll = () => {
+    ticking = false;
+    const vh = vhS, line = vh * .55;
+    // read every position first, then write, so the browser lays the page out once per frame instead of many times
+    const jr = journey.getBoundingClientRect();
+    const fTops = folders.map(f => f.getBoundingClientRect().top);
+    const secs = ['work','story','about','hi'].map(id => [id, document.getElementById(id).getBoundingClientRect()]);
+    // journey line
+    // dot centres measured along the line (the line starts 6px below the top of the list)
+    const pins = pinsL, p0 = pins[0], p1 = pins[pins.length - 1];
+    // the head follows the reading line and stops at the last dot, so the trip ends at Infosys Finacle
+    const want = reduce ? railH : Math.min(railH, Math.max(0, line - jr.top - 6));
+    const jpp = railH ? want / railH : 0; railfill.style.strokeDashoffset = (railLen * (1 - jpp)).toFixed(1);
+    // glass rides the head of the line; it fills from the first job's dot to the last, full when it arrives
+    const pt = railLen ? railbase.getPointAtLength(railLen * jpp) : { x: 12, y: 0 }, head = pt.y;
+    if (inkOn) railcut.setAttribute('height', (head + 10).toFixed(1));
+    cup.style.transform = `translate3d(${pt.x.toFixed(1)}px,${head.toFixed(1)}px,0)`;
+    setFill(reduce ? 1 : Math.min(1, Math.max(0, (head - p0) / (p1 - p0))));
+    steps.forEach((st, i) => st.classList.toggle('on', reduce || head >= pins[i] - 2));
+    // folders: each one sticks and stays; the ones underneath dim a little, tab and all
+    folders.forEach((f, i) => {
+      if (fTops[i] < vh*.85) f.classList.add('seen');
+      if (picked()) return; // a tab has put another folder in front; the tab script looks after the dimming then
+      if (i === folders.length - 1 || reduce) { f.style.filter = ''; return; }
+      const t = Math.min(1, Math.max(0, 1 - (fTops[i+1] - fTops[i]) / (vh*.6)));
+      f.style.filter = t > 0 ? `brightness(${(1 - t*.035).toFixed(3)})` : '';
+    });
+    // nav
+    let on = '';
+    secs.forEach(([id, r]) => { if (r.top < vh*.5 && r.bottom > vh*.5) on = id; });
+    navs.forEach(a => a.classList.toggle('on', a.dataset.nav === on));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  addEventListener('resize', () => { if (innerWidth !== vwS) { vwS = innerWidth; vhS = innerHeight; drawRail(); } onScroll(); });
+  onScroll();
+
+  await pause();
   // footer: the bike hops in from the left on a gravity arc, touches down rear wheel first on the arm of the "t", pivots its front wheel down onto the "a"
   // and settles on its suspension; it waits, rides the letters with a "weeeee!" and drops out past the "y", then comes back the same way and parks.
   // While it is parked, a small note says "click to go" (or "tap to go" on touch screens); a click or tap sends it off with a "vroom!"
@@ -1512,380 +1963,6 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(start);
     let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { measure(); if (st === 'parked' || st === 'wait') { place(); draw(); if (st === 'parked') placeHint(); } }, 150); });
   })();
-const rings = () => document.querySelectorAll('.cn svg').forEach(sv => { const p = sv.querySelector('path'); p.dataset.d = p.dataset.d || p.getAttribute('d'); const c = sv.parentNode, w = c.offsetWidth + 26, h = c.offsetHeight + 15; if (!w || !h) return; sv.setAttribute('viewBox', `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`); sv.removeAttribute('preserveAspectRatio'); let k = 0; p.setAttribute('d', p.dataset.d.replace(/-?\d*\.?\d+/g, n => (+n * (k++ % 2 ? h / 40 : w / 100)).toFixed(1))); });
-rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); document.querySelectorAll('.cn').forEach(c => ro.observe(c)); } else addEventListener('resize', rings);
-
-
-  // side notes write themselves in just after the name appears, then stay still
-  const hn = document.getElementById('hn');
-  if (hn) { if (reduce) hn.classList.add('on'); else (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => hn.classList.add('on'), 2300)); } // after the name's pictures have popped and gone back
-
-  // the name and its notes sit in the middle of the space between the header and the picture, on every screen
-  (() => {
-    const intro = document.querySelector('.hero .intro'), hn = document.getElementById('hn'), top = document.querySelector('.top'), stage = document.getElementById('stage');
-    if (!intro || !hn || !top || !stage) return;
-    let hb = 0;
-    const fit = () => {
-      intro.style.setProperty('--hy', '0px');
-      if (!top.classList.contains('docked') || !hb) hb = top.getBoundingClientRect().bottom;
-      const lift = hn.classList.contains('on') ? 0 : 5; // the notes start 5px low and rise as they write in
-      let a = Infinity, b = -Infinity;
-      [intro.querySelector('h1'), ...hn.querySelectorAll('.nt, path, .hs, .ss')].forEach(el => {
-        const r = el.getBoundingClientRect(); if (!r.height) return;
-        const d = el.classList.contains('nt') ? lift : 0;
-        a = Math.min(a, r.top - d); b = Math.max(b, r.bottom - d);
-      });
-      // measure where the picture sits in the page, not where the scroll pin has moved it
-      const sp = stage.parentElement, st = (sp && sp.classList.contains('pin-spacer') ? sp : stage).getBoundingClientRect().top;
-      intro.style.setProperty('--hy', Math.round(((st - b) - (a + scrollY - hb)) / 2) + 'px');
-    };
-    fit(); if (document.fonts) document.fonts.ready.then(fit);
-    // a phone's address bar only changes the height, so only a new width re-centres the block
-    let ft, lw = innerWidth; addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(ft); ft = setTimeout(fit, 120); });
-  })();
-
-  // in-page links glide (kept out of CSS: smooth CSS scrolling breaks ScrollTrigger's measuring)
-  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href').slice(1), el = id === 'top' ? document.body : document.getElementById(id);
-    if (!el) return; e.preventDefault();
-    const y = id === 'top' ? 0 : el.getBoundingClientRect().top + scrollY;
-    // a menu jump passes straight through the chai story without pausing on it
-    window.__navJump = true; clearTimeout(window.__navT); window.__navT = setTimeout(() => { window.__navJump = false; }, 1600);
-    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
-    history.replaceState(null, '', '#' + id);
-  }));
-  // back to the start: the arrow shoots up and a quiet whoosh rises with the glide (only when sound is on)
-  document.querySelectorAll('.btt').forEach(b => b.addEventListener('click', () => { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); if (window.sfx && sfx.rise) sfx.rise(); }));
-  // the floating arrow shows once the Work section has scrolled mostly out of view, and hides again above it
-  (() => {
-    const ft = document.getElementById('ftop'), wk = document.getElementById('work');
-    if (!ft || !wk) return;
-    let q = 0;
-    const chk = () => { q = 0; const on = wk.getBoundingClientRect().bottom < innerHeight * .3; ft.classList.toggle('on', on); ft.tabIndex = on ? 0 : -1; };
-    const ask = () => { if (!q) q = requestAnimationFrame(chk); };
-    addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); chk();
-  })();
-
-  // rotating word
-  const words = ['ride-sharing','real estate','home appliances','fitness'];
-  const rot = document.getElementById('rot'); let wi = 0;
-  if (rot && !reduce) setInterval(() => { rot.classList.add('out'); setTimeout(() => { wi = (wi + 1) % words.length; rot.textContent = words[wi]; rot.classList.remove('out'); }, 300); }, 2400);
-
-  // live Delhi time
-  const clock = document.getElementById('clock');
-  const tick = () => { clock.textContent = new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).toUpperCase(); };
-  if (clock) { tick(); setInterval(tick, 20000); }
-
-  // hero chips drift a little with the cursor
-  const stage = document.getElementById('stage');
-  const chips = [...stage.querySelectorAll('.chip')];
-  if (!reduce && fine) {
-    let raf = 0, mx = 0, my = 0;
-    stage.addEventListener('pointermove', e => {
-      const r = stage.getBoundingClientRect();
-      mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5;
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0;
-        chips.forEach(c => { const d = +c.dataset.depth || 0; c.style.setProperty('--mx', (-mx*d).toFixed(1) + 'px'); c.style.setProperty('--my', (-my*d*.6).toFixed(1) + 'px'); });
-      });
-    });
-    stage.addEventListener('pointerleave', () => chips.forEach(c => { c.style.setProperty('--mx','0px'); c.style.setProperty('--my','0px'); }));
-  }
-
-
-  // hero: a short chai story drawn frame by frame on a canvas, tied to scroll
-  (() => {
-    const N = 63, pad = n => String(n).padStart(3, '0'), SW = 1600, SH = 900;
-    const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d', { alpha: false }), hint = document.getElementById('hint');
-    // phones get frames cropped to the part of the picture they show (about half the memory and download)
-    const phone = innerWidth <= 600, CX = phone ? 360 : 0, CW = phone ? 820 : SW, dir = phone ? 'hero-m/' : 'hero/';
-    const frames = new Array(N); let want = 0, drawn = '', cssW = 0, cssH = 0;
-    const size = () => {
-      const r = shot.getBoundingClientRect(); if (Math.abs(r.width - cssW) < 1 && Math.abs(r.height - cssH) < 1) return;
-      cssW = r.width; cssH = r.height;
-      // never make the canvas sharper than the frames themselves: fewer pixels to fill each frame
-      const d = Math.min(devicePixelRatio || 1, 2, 1 / Math.max(cssW / SW, cssH / SH));
-      cv.width = Math.round(cssW * d); cv.height = Math.round(cssH * d); drawn = ''; draw(want);
-    };
-    const near = i => { let k = i; while (k > 0 && !frames[k]) k--; return frames[k] ? k : -1; };
-    const put = (k, a) => {
-      const cw = cv.width, ch = cv.height, s = Math.max(cw / SW, ch / SH), fx = innerWidth <= 900 ? .46 : .55, fy = innerWidth <= 900 ? .58 : .5;
-      // the visible part of the full frame, worked out in full-frame pixels, then shifted into the cropped file
-      const vw = cw / s, vh = ch / s, sx = Math.min(SW - vw, Math.max(0, fx * (SW - vw))), sy = Math.min(SH - vh, Math.max(0, fy * (SH - vh)));
-      const x = Math.min(CW - vw, Math.max(0, sx - CX));
-      ctx.globalAlpha = a; ctx.drawImage(frames[k], x, sy, Math.min(vw, CW), vh, 0, 0, cw, ch);
-    };
-    // draws the story at a fractional frame: the next frame fades in over the current one, so 12fps reads as smooth motion
-    const draw = p => {
-      want = p; const a = near(Math.floor(p)); if (a < 0) return;
-      const f = a === Math.floor(p) ? Math.round((p - a) * 24) / 24 : 0, b = f > 0 && frames[a + 1] ? a + 1 : -1, key = a + ':' + (b < 0 ? 0 : f);
-      if (key === drawn || !cv.width) return; drawn = key;
-      put(a, 1); if (b >= 0) put(b, f); ctx.globalAlpha = 1;
-      shot.classList.add('live');
-    };
-    // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
-    const load = i => new Promise(res => {
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=106';
-      im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
-        .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
-    });
-    if (reduce || !window.gsap || !window.ScrollTrigger) {
-      // no scroll story: show the wave
-      hint.remove(); cv.style.transform = shot.querySelector('.poster').style.transform = 'none'; want = N - 1; load(N - 1).then(size); addEventListener('resize', size); return;
-    }
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
-    load(0).then(size);
-    // load the rest in order, a few at a time
-    const rest = async () => { const q = [...Array(N).keys()].slice(1); const run = async () => { while (q.length) await load(q.shift()); }; await Promise.all([run(), run(), run(), run()]); drawn = ''; draw(want); };
-    if (phone) {
-      // phones: let the first view finish loading before the frames start, unless the visitor starts scrolling first
-      const ev = ['scroll', 'touchstart', 'wheel', 'pointerdown']; let go = false;
-      const kick = () => { if (go) return; go = true; ev.forEach(e => removeEventListener(e, kick)); rest(); };
-      ev.forEach(e => addEventListener(e, kick, { passive: true }));
-      const later = () => setTimeout(kick, 600);
-      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
-    } else rest();
-    // Scroll sets a target frame; the drawn frame glides toward it, never faster than about the video's own pace.
-    // If a fast flick runs ahead of the story, the page pauses where it is and lets the story catch up.
-    const FPS = 12, HOLD_FPS = 12, GLIDE = .12;
-    // the opening 2.5s always plays at the video's pace; after it the limit eases up to 3.5x over the next second of story
-    const pace = p => { const k = Math.min(1, Math.max(0, (p - 30) / 10)); return 1 + 2.5 * k * k * (3 - 2 * k); };
-    // speed-aware: a visitor who scrolls hard gets the whole story played out quicker, but never in less than 2 seconds.
-    // rush is how hard they're scrolling (0 calm, 1 hard); it holds until the story has caught up, and boost eases toward it so the pace never jerks
-    const FAST_FPS = (N - 1) / 1.8, CALM = 1.5, HARD = 3; // 1.8s at full pace plus the ease-in and settle comes to about 2s
-    let rush = 0, boost = 0;
-    let target = 0, pos = 0, last = 0, raf = 0, held = 0, ready = false, clampHold = false;
-    const keys = new Set([' ', 'ArrowDown', 'PageDown', 'End', 'Spacebar']);
-    const stop = e => { if (e.type !== 'keydown' || keys.has(e.key)) e.preventDefault(); };
-    const opts = { passive: false }, root = document.documentElement;
-    const toEnd = () => { if (lenis) lenis.scrollTo(st.end, { immediate: true, force: true }); else scrollTo({ top: st.end, behavior: 'instant' }); };
-    // the lock stops the page where it is (overflow hidden also ends a phone's fling) instead of fighting the scroll back
-    const hold = clamp => { if (held) return; held = performance.now(); clampHold = clamp; root.classList.add('story-hold'); if (lenis) lenis.stop();
-      ['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, stop, opts)); if (clamp) toEnd(); };
-    const release = () => { if (!held) return; held = 0; root.classList.remove('story-hold'); if (lenis) lenis.start(); ['wheel', 'touchmove', 'keydown'].forEach(t => removeEventListener(t, stop, opts)); };
-    let st; const poster = shot.querySelector('.poster');
-    const zoom = p => { const e = p * p * (3 - 2 * p), t = 'scale(' + (1 + .06 * e).toFixed(4) + ')'; cv.style.transform = t; poster.style.transform = t; };
-    const tick = t => {
-      const dt = Math.min((t - last) / 1000, .05); last = t;
-      if (held && clampHold && fine && scrollY > st.end + 1) toEnd();
-      // the story always comes to rest on a whole frame, so a paused scroll never shows two frames blended
-      const goal = Math.round(target), gap = goal - pos;
-      if (!held && Math.abs(gap) < 1) rush *= Math.exp(-dt / .4);
-      boost += (rush - boost) * (1 - Math.exp(-dt / .18));
-      const calm = (held ? HOLD_FPS : FPS) * pace(pos), cap = (calm + (FAST_FPS - calm) * boost) * dt;
-      let step = gap * (1 - Math.exp(-dt / GLIDE));
-      if (Math.abs(step) > cap) step = Math.sign(gap) * cap;
-      pos += step; if (Math.abs(goal - pos) < .02) pos = goal;
-      draw(pos); zoom(pos / (N - 1));
-      if (held && (pos >= Math.min(goal, N - 1) - .5 || t - held > 7000)) release();
-      raf = pos === goal && !held && boost < .01 ? 0 : requestAnimationFrame(tick);
-    };
-    const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-    st = ScrollTrigger.create({ trigger: '#stage', start: 'center center', end: () => '+=' + Math.round(innerHeight * 3), pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: s => { target = s.progress * (N - 1); if (!ready) pos = target; hint.classList.toggle('gone', s.progress > .02);
-        if (ready && !window.__navJump) { const v = Math.abs(s.getVelocity()) / innerHeight, k = Math.min(1, Math.max(0, (v - CALM) / (HARD - CALM))); rush = Math.max(rush, k * k * (3 - 2 * k)); }
-        // a hard flick near the end: pause the page inside the pin, so nothing has to jump back
-        if (ready && !window.__navJump && s.direction > 0 && s.progress > .8 && s.progress < 1 && target - pos > 10) hold(false);
-        kick(); },
-      onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
-    setTimeout(() => { ready = true; }, 700);
-    window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
-    addEventListener('resize', size);
-  })();
-
-  // about: my desk, from above. Click or tap an object and its postcard opens over a dimmed page
-  (() => {
-    const desk = document.getElementById('desk'), dlg = document.getElementById('pcd'); if (!desk || !dlg) return;
-    const objs = [...desk.querySelectorAll('button.obj')], bodies = [...dlg.querySelectorAll('.pc-body')], stamp = dlg.querySelector('.pc-stamp i');
-    const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], now = new Date();
-    const dt = document.getElementById('pc-date'); if (dt) dt.textContent = `${now.getDate()} ${months[now.getMonth()]} ${String(now.getFullYear()).slice(2)}`;
-    let from = null, closeT = 0;
-    const open = o => {
-      clearTimeout(closeT); from = o; desk.classList.add('used');
-      const k = o.dataset.k;
-      bodies.forEach(b => { const on = b.dataset.k === k; b.hidden = !on; b.querySelector('.pc-h').id = on ? 'pc-title' : ''; });
-      stamp.style.setProperty('--st', `url(about/obj/${k === 'sketchbook' ? 'diary' : k}.webp?v=106)`);
-      lift(k);
-      if (!dlg.open) dlg.showModal();
-      document.documentElement.classList.add('pc-open'); if (lenis) lenis.stop();
-      dlg.scrollTop = 0;
-      requestAnimationFrame(() => requestAnimationFrame(() => dlg.classList.add('in')));
-    };
-    const close = () => {
-      if (!dlg.open) return;
-      dlg.classList.remove('in');
-      clearTimeout(closeT);
-      closeT = setTimeout(() => { dlg.close(); document.documentElement.classList.remove('pc-open'); if (lenis) lenis.start(); if (!(fine && from && from.matches(':hover'))) lift(null); if (from) from.focus({ preventScroll: true }); }, reduce ? 0 : 320);
-    };
-    // hover (or tap): the object lifts off the desk and the rest dims a little
-    const lift = k => { objs.forEach(o => o.classList.toggle('on', o.dataset.k === k)); desk.classList.toggle('hot', !!k); };
-    let tapT = 0;
-    objs.forEach(o => {
-      o.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !dlg.open) lift(o.dataset.k); });
-      o.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !dlg.open) lift(null); });
-      o.addEventListener('focus', () => { if (!dlg.open && o.matches(':focus-visible')) lift(o.dataset.k); });
-      o.addEventListener('blur', () => { if (!dlg.open) lift(null); });
-      o.addEventListener('click', () => {
-        lift(o.dataset.k); clearTimeout(tapT);
-        if (!fine && !reduce) tapT = setTimeout(() => open(o), 340); else open(o);
-      });
-    });
-    dlg.addEventListener('click', e => { if (e.target.closest('[data-close]') || e.target === dlg) close(); });
-    dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
-    if (reduce || !('IntersectionObserver' in window)) desk.classList.add('in');
-    else {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { desk.classList.add('in'); io.disconnect(); } }, {threshold:.3}); io.observe(desk);
-      new IntersectionObserver(es => es.forEach(e => desk.classList.toggle('live', e.isIntersecting))).observe(desk);
-    }
-    // section breaks draw themselves in once
-    const brks = [...document.querySelectorAll('.brk')];
-    if (reduce || !('IntersectionObserver' in window)) brks.forEach(b => b.classList.add('in'));
-    else { const bo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.parentNode.classList.add('in'); bo.unobserve(e.target); } }), {rootMargin:'0px 0px -12% 0px'}); brks.forEach(b => bo.observe(b.firstElementChild)); }
-  })();
-
-  // footer: Delhi, India with India Gate. Hover (or tap) and the sun rises in the arch; after dark in Delhi it's the moon
-  (() => {
-    const clk = document.querySelector('.end .clk'); if (!clk) return;
-    const hr = new Intl.DateTimeFormat('en-GB', {timeZone:'Asia/Kolkata', hour:'2-digit', hourCycle:'h23'});
-    const sky = () => { const h = +hr.format(new Date()); clk.classList.toggle('night', h < 6 || h >= 19); };
-    sky(); setInterval(sky, 300000);
-    let offT = 0;
-    clk.addEventListener('click', () => { if (fine) return; clk.classList.add('on'); clearTimeout(offT); offT = setTimeout(() => clk.classList.remove('on'), 2600); });
-  })();
-
-  // header: flat at the top, a glass dock once you scroll
-  (() => {
-    const top = document.querySelector('.top'), bar = top && top.querySelector('.bar'); if (!bar) return;
-    // liquid glass: Chromium can bend the page through an SVG filter; Safari and Firefox keep the frosted glass
-    const lens = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches && !!(navigator.userAgentData && navigator.userAgentData.brands && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) && !reduce && CSS.supports('backdrop-filter', 'url(#lg)');
-    const lensMap = (W, H) => {
-      if (!W || !H) return;
-      const R = H / 2, bz = Math.min(24, H * .46), band = Math.min(17, H * .33);
-      const paint = (fn) => {
-        const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); const im = g.createImageData(W, H), d = im.data;
-        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-          const cx = Math.min(Math.max(x + .5, R), W - R), vx = x + .5 - cx, vy = y + .5 - R, dist = Math.hypot(vx, vy) || 1, inside = R - dist;
-          let k = 0, a = 0; if (inside > 0 && inside < bz) { k = 1 - inside / bz; k = k * k * (3 - 2 * k); }
-          if (inside > 0 && inside < band) { a = 1 - inside / band; a = a * a * (3 - 2 * a); }
-          fn(d, (y * W + x) * 4, vx / dist, vy / dist, k, a);
-        }
-        g.putImageData(im, 0, 0); return cv.toDataURL();
-      };
-      // edges pull the page inward (the bend); the middle stays frosted
-      const map = paint((d, i, ux, uy, k) => { d[i] = 128 - ux * k * 127; d[i + 1] = 128 - uy * k * 127; d[i + 2] = 128; d[i + 3] = 255; });
-      const edge = paint((d, i, ux, uy, k, a) => { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(Math.min(1, a * 1.4) * 255); });
-      const f = document.getElementById('lg'), fi = document.getElementById('lgmap'), fe = document.getElementById('lgedge');
-      [f, fi, fe].forEach(n => { n.setAttribute('width', W); n.setAttribute('height', H); });
-      fi.setAttribute('href', map); fe.setAttribute('href', edge); bar.classList.add('lens');
-    };
-    const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = "top docked"; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const r = c.getBoundingClientRect(), w = r.width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); if (lens) lensMap(Math.ceil(w), Math.round(r.height)); };
-    measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
-    let docked = false;
-    const check = () => { const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle("docked", docked); } };
-    addEventListener('scroll', check, {passive:true}); check();
-  })();
-
-  // chai counter
-  const cb = document.getElementById('chaibtn'), cc = document.getElementById('chaicount');
-  const cups = document.getElementById('chaicups');
-  const addCup = (anim) => { if (cups.children.length >= 40) return; const im = new Image(); im.src = 'cup/f5.webp?v=106'; im.alt = ''; im.width = 16; im.height = 22; if (anim && !reduce) im.className = 'new'; cups.appendChild(im); };
-  for (let n = +cc.textContent; n > 0; n--) addCup(false);
-  cb.addEventListener('click', () => { cc.textContent = +cc.textContent + 1; cc.classList.add('bump'); setTimeout(() => cc.classList.remove('bump'), 200); addCup(true); });
-
-  const journey = document.getElementById('journey'), railfill = document.getElementById('railfill');
-  const cup = document.getElementById('cup'), rail = document.getElementById('rail'), railbase = document.getElementById('railbase');
-  const cupImgs = [...cup.querySelectorAll('img')];
-  // a pen-drawn line: gentle, fixed wobble so it looks hand-made but never moves
-  let railLen = 0, railH = 0;
-  // the line runs from the top of the list down to the last job's dot (Infosys Finacle) and stops there
-  // ink-pen stroke: walk the centre line, vary the width like pen pressure, thin it near each biscuit
-  const inkOn = rail.classList.contains('ink'), inkbase = document.getElementById('inkbase'), inkfill = document.getElementById('inkfill'), railcut = document.getElementById('railcut');
-  const drawInk = (h) => {
-    const pins = pinAt();
-    const L = railbase.getTotalLength(), n = Math.max(2, Math.ceil(L / 3)), Lp = [], R = [];
-    let first, last;
-    for (let i = 0; i <= n; i++) {
-      const l = L * i / n, p = railbase.getPointAtLength(l), q = railbase.getPointAtLength(Math.min(L, l + 1)), o = railbase.getPointAtLength(Math.max(0, l - 1));
-      let tx = q.x - o.x, ty = q.y - o.y; const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
-      let w = 2.55 + .75 * Math.sin(p.y * .019 + .7) + .35 * Math.sin(p.y * .061 + 2.1);
-      const dpin = Math.min(...pins.map(y => Math.abs(p.y - y)));
-      const t = Math.min(1, dpin / 46); w *= .5 + .5 * t * t * (3 - 2 * t);
-      w = Math.max(1.5, Math.min(3.5, w)) / 2;
-      Lp.push([p.x - ty * w, p.y + tx * w]); R.push([p.x + ty * w, p.y - tx * w]);
-      if (i === 0) first = w; last = w;
-    }
-    const f = a => a[0].toFixed(2) + ' ' + a[1].toFixed(2);
-    let d = 'M' + f(Lp[0]) + Lp.slice(1).map(a => 'L' + f(a)).join('');
-    d += `A${last.toFixed(2)} ${last.toFixed(2)} 0 0 0 ${f(R[R.length - 1])}`;
-    d += R.slice(0, -1).reverse().map(a => 'L' + f(a)).join('') + `A${first.toFixed(2)} ${first.toFixed(2)} 0 0 0 ${f(Lp[0])}Z`;
-    inkbase.setAttribute('d', d); inkfill.setAttribute('d', d);
-  };
-  // biscuit centres along the line, read from the page layout (steady while scrolling, unlike on-screen positions)
-  const pinAt = () => [...journey.querySelectorAll('.step')].map(st => st.offsetTop + 16 - 6);
-  let pinsL = [];
-  const drawRail = () => {
-    pinsL = pinAt();
-    const h = Math.max(10, Math.round(pinsL.length ? pinsL[pinsL.length - 1] : journey.offsetHeight - 6)); if (h === railH) return; railH = h;
-    let d = 'M12 0', y = 0, k = 0;
-    const wob = n => Math.sin(n * 1.7) * 1.1 + Math.sin(n * 0.63 + 1) * .7;
-    while (y < h) { const y2 = Math.min(h, y + 46), x2 = 12 + wob(++k); d += `Q${(12 + wob(k + .5) * 1.3).toFixed(2)} ${((y + y2) / 2).toFixed(1)} ${x2.toFixed(2)} ${y2.toFixed(1)}`; y = y2; }
-    rail.setAttribute('viewBox', `0 0 24 ${h}`); rail.style.height = h + 'px';
-    railbase.setAttribute('d', d); railfill.setAttribute('d', d);
-    railLen = railbase.getTotalLength(); railfill.style.strokeDasharray = railLen + ' ' + railLen;
-    if (inkOn) drawInk(h);
-  };
-  drawRail();
-  // redraw only when the list really changes size (a picture loading, a new width), never because a phone's address bar slid
-  if (window.ResizeObserver) new ResizeObserver(() => { drawRail(); onScroll(); }).observe(journey);
-  // the glass shows his staged pictures (empty to full) and fades between neighbours; one picture means it stays as is
-  let lastFill = -1;
-  const setFill = f => { const n = cupImgs.length; if (n < 2) return; const x = Math.round(f * (n - 1) * 100) / 100; if (x === lastFill) return; lastFill = x;
-    // each level sits on top of the one below, so the next one fades in over a solid glass and nothing looks see-through mid-way
-    cupImgs.forEach((im, i) => { im.style.opacity = i <= x ? 1 : i - 1 < x ? (x - (i - 1)).toFixed(2) : 0; }); };
-
-  const steps = [...journey.querySelectorAll('.step')];
-  const folders = [...document.querySelectorAll('.folder')];
-  const picked = () => !!document.querySelector('.folders.picked');
-  const navs = [...document.querySelectorAll('[data-nav]')];
-
-  let ticking = false;
-  // the reading line sits at a steady height: a phone's address bar showing or hiding must not make the glass jump
-  let vhS = innerHeight, vwS = innerWidth;
-  const onScroll = () => {
-    ticking = false;
-    const vh = vhS, line = vh * .55;
-    // read every position first, then write, so the browser lays the page out once per frame instead of many times
-    const jr = journey.getBoundingClientRect();
-    const fTops = folders.map(f => f.getBoundingClientRect().top);
-    const secs = ['work','story','about','hi'].map(id => [id, document.getElementById(id).getBoundingClientRect()]);
-    // journey line
-    // dot centres measured along the line (the line starts 6px below the top of the list)
-    const pins = pinsL, p0 = pins[0], p1 = pins[pins.length - 1];
-    // the head follows the reading line and stops at the last dot, so the trip ends at Infosys Finacle
-    const want = reduce ? railH : Math.min(railH, Math.max(0, line - jr.top - 6));
-    const jpp = railH ? want / railH : 0; railfill.style.strokeDashoffset = (railLen * (1 - jpp)).toFixed(1);
-    // glass rides the head of the line; it fills from the first job's dot to the last, full when it arrives
-    const pt = railLen ? railbase.getPointAtLength(railLen * jpp) : { x: 12, y: 0 }, head = pt.y;
-    if (inkOn) railcut.setAttribute('height', (head + 10).toFixed(1));
-    cup.style.transform = `translate3d(${pt.x.toFixed(1)}px,${head.toFixed(1)}px,0)`;
-    setFill(reduce ? 1 : Math.min(1, Math.max(0, (head - p0) / (p1 - p0))));
-    steps.forEach((st, i) => st.classList.toggle('on', reduce || head >= pins[i] - 2));
-    // folders: each one sticks and stays; the ones underneath dim a little, tab and all
-    folders.forEach((f, i) => {
-      if (fTops[i] < vh*.85) f.classList.add('seen');
-      if (picked()) return; // a tab has put another folder in front; the tab script looks after the dimming then
-      if (i === folders.length - 1 || reduce) { f.style.filter = ''; return; }
-      const t = Math.min(1, Math.max(0, 1 - (fTops[i+1] - fTops[i]) / (vh*.6)));
-      f.style.filter = t > 0 ? `brightness(${(1 - t*.035).toFixed(3)})` : '';
-    });
-    // nav
-    let on = '';
-    secs.forEach(([id, r]) => { if (r.top < vh*.5 && r.bottom > vh*.5) on = id; });
-    navs.forEach(a => a.classList.toggle('on', a.dataset.nav === on));
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
-  addEventListener('resize', () => { if (innerWidth !== vwS) { vwS = innerWidth; vhS = innerHeight; drawRail(); } onScroll(); });
-  onScroll();
 })();
 
 // Selected work: the folders stack up as you scroll, exactly as before. Once two or more have stacked, their tabs flip between them:
