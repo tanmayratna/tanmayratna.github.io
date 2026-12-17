@@ -119,11 +119,12 @@ p,li{text-wrap:pretty}
 /* phones: the dark mode switch adds width, so the docked buttons get a touch smaller to keep the bar on screen */
 @media (max-width:420px){.nav a{padding:9px 6px}.top.docked .pill{height:36px}.top.docked .pill.tgl{--tw:60px}}
 @media (max-width:370px){.nav a{padding:9px 4px}.bar .ends{gap:4px}.bar{gap:4px}.top.docked .pill{height:34px}.top.docked .pill.tgl{--tw:56px}}
-/* phones: the header keeps the logo and one menu button; the menu opens full screen with the links, Resume, dark mode and sound */
+/* phones: the header keeps the logo and one menu button; Resume stays beside it; the menu opens full screen with the links, dark mode and sound */
 .opw,.opts{display:contents}
 .pill.mb,.mnu{display:none}
 @media (max-width:640px){
-  .bar .nav,.bar .ends>a.pill{display:none}
+  .bar .nav{display:none}
+  .bar .ends>a.pill{order:-1}
   .opw{position:relative;display:flex}
   .pill.mb{position:relative;display:inline-flex;width:auto;aspect-ratio:1;padding:0;justify-content:center;flex:none;color:var(--ink)}
   .top.docked .pill.mb{padding:0}
@@ -761,7 +762,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
 </div></header>
 <div class="mnu" id="mnu" inert>
   <nav class="mnu-nav" aria-label="Sections"><a href="#work">Work</a><a href="#story">Journey</a><a href="#about">About</a></nav>
-  <div class="mnu-foot" id="mnufoot"><a class="pill dark" href="https://drive.google.com/file/d/1mMBzBlkcL3auvQ1D2xAEqn8Gri2M6Au9/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Resume</a></div>
+  <div class="mnu-foot" id="mnufoot"></div>
 </div>
 
 <main>
