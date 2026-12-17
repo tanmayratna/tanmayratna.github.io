@@ -182,6 +182,7 @@ p,li{text-wrap:pretty}
 .hero h1 > .w{font-family:'Caveat','Segoe Print',cursive;font-size:.6em;font-weight:600;letter-spacing:0;color:var(--blue);line-height:1.1}
 .hero h1 .grp{display:block;margin-top:-.04em}
 .hero h1 .grp .w{color:#000}
+.hero h1 .grp .w{-webkit-tap-highlight-color:transparent}
 /* handwritten side notes around the name: same Caveat hand, grey, thin pen strokes */
 .hero .intro{position:relative;transform:translateY(var(--hy,0px))}
 .hn{position:absolute;inset:0;--e:clamp(64px,8.6vw,128px);pointer-events:none;color:#26262a}
@@ -1298,6 +1299,13 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
       document.documentElement.addEventListener('pointerleave', () => { px = py = -9999; kick(); });
       addEventListener('blur', () => { px = py = -9999; kick(); });
     }
+    // phones and tablets: a tap on the name plays the same swap, letter by letter, and every tap plays it again from the start
+    const grp = nameW.closest('.grp'); let waveT = [];
+    grp.addEventListener('pointerup', e => {
+      if (intro || (fine && e.pointerType === 'mouse') || !e.target.closest('.w')) return;
+      waveT.forEach(clearTimeout); waveT = []; cells.forEach(off);
+      cells.forEach((k, i) => { waveT.push(setTimeout(() => on(k), 60 + i * 90)); waveT.push(setTimeout(() => off(k), 1000 + i * 90)); });
+    });
     // on every load, on laptops and phones alike, play it once letter by letter so people see the name does something;
     // on laptops the hover takes over once the last picture has gone back
     (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => setTimeout(() => {
