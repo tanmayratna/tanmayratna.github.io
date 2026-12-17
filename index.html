@@ -578,6 +578,15 @@ html.pc-open{overflow:hidden}
   text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(40,60,120,.12);margin-top:clamp(56px,7vw,104px);user-select:none}
 .end .base{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13.5px;color:#56607a;margin-top:18px;position:relative;z-index:2}
 
+/* back to the start: a soft pill whose arrow lifts on hover and shoots up on a click, with a quiet whoosh while the page glides up */
+.end .base{align-items:center}
+.end .base .btt{height:40px;padding:0 16px 0 18px;font-size:14px;gap:7px;overflow:hidden}
+.btt svg{width:15px;height:15px;transition:translate .35s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.btt:hover svg{translate:0 -2.5px}}
+.btt.go svg{animation:bttup .7s var(--ease-out)}
+@keyframes bttup{0%{translate:0 0}45%{translate:0 -26px;opacity:0}46%{translate:0 18px;opacity:0}100%{translate:0 0;opacity:1}}
+@media (max-width:640px){.end .base .btt{height:44px}}
+@media (prefers-reduced-motion:reduce){.btt.go svg{animation:none}}
 /* live Delhi time with a little India Gate; on hover the sun (or moon, at night) rises in the arch */
 .end .base .who{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
 .clk{display:inline-flex;align-items:flex-end;gap:7px;cursor:default;outline:none;-webkit-tap-highlight-color:transparent;border-radius:6px}
@@ -1025,7 +1034,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
   <div class="ride" aria-hidden="true"><img class="st" src="pop/bike-still.webp?v=106" alt="" width="480" height="428"></div>
   <span class="wee" aria-hidden="true"><svg viewBox="0 0 14 10"><path d="M1 3.2 Q6 2.4 12 3"/><path d="M3 7.2 Q7 6.6 12 7"/></svg><b style="font-weight:inherit">weeeee!</b></span>
   <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 16"><path d="M22 4.5 C15.5 2.2 8.5 4.2 3.4 11.6"/><path d="M3.4 11.6 L3.6 6.4 M3.4 11.6 L8.4 10.4"/></svg><b class="ck">click to go</b><b class="tp">tap to go</b></span>
-  <div class="base"><span class="who"><span class="clk" tabindex="0"><span class="gate" aria-hidden="true"><span class="sun"></span><img src="foot/gate.webp?v=106" alt="" width="107" height="140" loading="lazy" decoding="async"></span><span class="pl">Delhi, India</span></span></span><a href="#top">Back to the start ↑</a></div>
+  <div class="base"><span class="who"><span class="clk" tabindex="0"><span class="gate" aria-hidden="true"><span class="sun"></span><img src="foot/gate.webp?v=106" alt="" width="107" height="140" loading="lazy" decoding="async"></span><span class="pl">Delhi, India</span></span></span><a class="pill btt" href="#top">Back to the start<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m6 11 6-6 6 6"/></svg></a></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -1108,6 +1117,17 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
     if (ctx.createStereoPanner) { const pn = ctx.createStereoPanner(); pn.pan.setValueAtTime(-.9, t); pn.pan.linearRampToValueAtTime(.2, t + dur); g.connect(pn); pn.connect(out); } else g.connect(out);
     n.start(t, Math.random() * .5); n.stop(t + dur + .05);
   };
+  // back to the start: a very soft airy whoosh that rises in pitch while the page glides up (code-made, centred, about as long as the glide)
+  const rise = (dur = 1.1) => {
+    if (!ready('r')) return;
+    const t = ctx.currentTime + .01, n = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
+    n.buffer = noise; n.loop = true;
+    bp.type = 'bandpass'; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(380, t); bp.frequency.exponentialRampToValueAtTime(2600, t + dur);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.02, t + dur * .4); g.gain.linearRampToValueAtTime(0, t + dur);
+    n.connect(bp); bp.connect(g); g.connect(out);
+    n.start(t, Math.random() * .5); n.stop(t + dur + .05);
+  };
   // Tanmay's own short recorded sounds: the bytes come down early and are decoded after the first click or tap; a quick repeat cuts the one still playing short instead of stacking on it
   const clip = (url, key, vol) => {
     const bytes = fetch(url).then(r => r.arrayBuffer()).catch(() => null);
@@ -1143,7 +1163,7 @@ html.theming,html.theming *:not(.tgl):not(.tgl *){transition:background-color .4
     if (fresh && !quiet && AC) setTimeout(() => { if (on) { hint.classList.add('show'); try { localStorage.setItem('sndhint', '1'); } catch (e) {} sync(); } }, 1600);
     hint.addEventListener('click', () => { if (on) btn.click(); });
   }
-  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap, scribble };
+  window.sfx = { boop, roll: bikeRide, gone: bikeGone, enter, swap, scribble, rise };
 })();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -1484,6 +1504,8 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
     history.replaceState(null, '', '#' + id);
   }));
+  // back to the start: the arrow shoots up and a quiet whoosh rises with the glide (only when sound is on)
+  document.querySelectorAll('.btt').forEach(b => b.addEventListener('click', () => { b.classList.remove('go'); void b.offsetWidth; b.classList.add('go'); if (window.sfx && sfx.rise) sfx.rise(); }));
 
   // rotating word
   const words = ['ride-sharing','real estate','home appliances','fitness'];
