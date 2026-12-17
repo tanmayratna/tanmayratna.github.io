@@ -1094,6 +1094,17 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
     g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + .11);
     o.connect(g); g.connect(out); o.start(t); o.stop(t + .13);
   };
+  // sound button: a soft low dub, like a gentle drum tap, when sound is turned on and just before it goes off (code-made)
+  const dub = () => {
+    if (!ctx || ctx.state !== 'running' || document.hidden) return;
+    const t = ctx.currentTime + .005, o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), g2 = ctx.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(85, t + .14);
+    o2.type = 'sine'; o2.frequency.setValueAtTime(380, t); o2.frequency.exponentialRampToValueAtTime(170, t + .1);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.1, t + .006); g.gain.exponentialRampToValueAtTime(.0001, t + .26);
+    g2.gain.setValueAtTime(0, t); g2.gain.linearRampToValueAtTime(.025, t + .005); g2.gain.exponentialRampToValueAtTime(.0001, t + .12);
+    o.connect(g); g.connect(out); o2.connect(g2); g2.connect(out);
+    o.start(t); o.stop(t + .28); o2.start(t); o2.stop(t + .13);
+  };
   // dark switch: a soft round bloop, a bubble that rises in pitch going to light and falls going to dark, under half a second (code-made)
   const bloop = (up = true) => {
     if (!on || !wake()) return;
@@ -1181,7 +1192,7 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
   ['pointerdown', 'keydown', 'touchend'].forEach(e => addEventListener(e, unlock, { capture: true, passive: true }));
   if (btn) btn.addEventListener('click', () => {
     on = !on; show(); hintOff(); try { localStorage.setItem('snd', on ? 'on' : 'off'); } catch (e) {}
-    if (on && wake()) { const go = () => { lastAt.o = 0; boop(); }; ctx.state === 'running' ? go() : ctx.resume().then(go); }
+    if (wake()) ctx.state === 'running' ? dub() : ctx.resume().then(dub, () => {}); // a dub both ways; turning off it still plays, then the site goes quiet
   });
   show();
   if (hint && btn) {
