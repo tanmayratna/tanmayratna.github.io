@@ -958,7 +958,7 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
           <span class="hs"><i style="--d:300ms"></i><i style="--d:420ms"></i><i style="--d:520ms"></i></span>
           <span class="ss"><i style="--d:350ms"></i><i style="--d:480ms"></i><i style="--d:610ms"></i></span></div>
       </div>
-      <div class="clip" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=200" alt="" fetchpriority="high"><script>if(document.documentElement.dataset.theme==='dark')document.currentScript.previousElementSibling.src='hero-n/001.webp?v=1'</script><canvas id="herocanvas" aria-hidden="true"></canvas></div>
+      <div class="clip" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=201" alt="" fetchpriority="high"><script>if(document.documentElement.dataset.theme==='dark')document.currentScript.previousElementSibling.src='hero-n/001.webp?v=1'</script><canvas id="herocanvas" aria-hidden="true"></canvas></div>
       <div class="say"><p class="hand">I design apps, <br class="d">and sometimes <br class="m">I <span class="ul">build<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7C16 2 27 10 42 6S70 3 98 6"/></svg></span> them too</p><svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M97 12C80 2 62 6 62 19S79 33 78 21 52 10 9 41"/><path pathLength="1" d="M23 40 8 42 13 27"/></svg></div>
       <p class="say bank"><span>banking apps at</span> <img src="logos/finacle-wordmark.webp?v=106" alt="Infosys Finacle" width="132" height="22"></p>
       <span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span>
@@ -1603,7 +1603,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
       const g = gen;
-      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=200';
+      const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=201';
       im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { if (g === gen) frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
@@ -1672,7 +1672,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
     setTimeout(() => { ready = true; }, 700);
     addEventListener('resize', () => { if ((innerWidth <= 600) === phone) return; gen++; mode(); frames.fill(undefined); drawn = ''; shot.classList.remove('live'); cssW = 0; const k = Math.floor(want); load(k).then(() => { size(); rest(); }); });
-    addEventListener('themechange', () => { const was = dir; mode(); if (dir === was) return; gen++; frames.fill(undefined); shot.querySelector('.poster').src = dir.replace('hero-nm', 'hero-n').replace('hero-m', 'hero') + '001.webp?v=200'; const k = Math.floor(want), g = gen; load(k).then(() => { if (g === gen) { drawn = ''; draw(want); rest(); } }); });
+    addEventListener('themechange', () => { const was = dir; mode(); if (dir === was) return; gen++; frames.fill(undefined); shot.querySelector('.poster').src = dir.replace('hero-nm', 'hero-n').replace('hero-m', 'hero') + '001.webp?v=201'; const k = Math.floor(want), g = gen; load(k).then(() => { if (g === gen) { drawn = ''; draw(want); rest(); } }); });
     window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
     addEventListener('resize', size);
   })();
