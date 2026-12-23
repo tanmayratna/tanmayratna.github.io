@@ -1406,19 +1406,19 @@ h2,.folder h3,.step p.tl,.co-name{letter-spacing:-.01em!important;word-spacing:.
     });
     const h1 = nameW.closest('h1'), hs = document.querySelector('.hn .hs');
     // the word is centred, so it grows by half its extra width on the left: move the hearts that much (plus a little room)
-    const push = () => { if (!hs) return; let d = 0, any = false; cells.forEach(k => { if (k.on) { any = true; d += Math.max(k.w0, tile * .96) - k.w0; } });
+    const push = () => { if (!hs) return; let d = 0, any = false; cells.forEach(k => { if (k.on) { any = true; d += k.w0 - k.w0; } });
       const px = any ? d / 2 + tile * .08 : 0; hs.style.setProperty('--push', px.toFixed(2) + 'px'); hs.style.setProperty('--k', tile ? Math.min(1, px / (tile * .7)).toFixed(3) : 0); };
     let tile = 0, intro = true;
     const measure = () => {
-      const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .78;
-      cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? Math.max(k.w0, tile * .96) : k.w0).toFixed(2) + 'px'); });
+      const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .62;
+      cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? k.w0 : k.w0).toFixed(2) + 'px'); });
       h1.style.setProperty('--tile', tile.toFixed(2) + 'px'); push();
     };
     const on = k => {
       if (k.on) return; k.on = true; k.out = 0;
       k.o.style.setProperty('--r', R(-9, 9).toFixed(1) + 'deg'); k.o.style.setProperty('--r0', R(-40, 40).toFixed(1) + 'deg');
       k.o.style.setProperty('--rx', R(38, 74).toFixed(0) + 'deg'); k.o.style.setProperty('--rise', R(.16, .42).toFixed(3) + 'em');
-      k.c.style.setProperty('--w', Math.max(k.w0, tile * .96).toFixed(2) + 'px'); k.c.classList.add('on'); push();
+      k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.add('on'); push();
       if (!intro && window.sfx) sfx.boop(470 + cells.indexOf(k) * 45);
     };
     const off = k => { if (!k.on) return; k.on = false; k.out = 0; k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.remove('on'); push(); };
@@ -1427,7 +1427,7 @@ h2,.folder h3,.step p.tl,.co-name{letter-spacing:-.01em!important;word-spacing:.
     if (fine) {
       let px = -9999, py = -9999, raf = 0;
       const tick = () => {
-        raf = 0; if (intro) return; const now = performance.now(), rad = tile / .78 * .45;
+        raf = 0; if (intro) return; const now = performance.now(), rad = tile / .62 * .45;
         let busy = false;
         cells.forEach(k => {
           const b = k.c.getBoundingClientRect(), near = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) < rad;
