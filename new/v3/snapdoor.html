@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>(()=>{let t;try{t=localStorage.getItem('theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})()</script>
+<title>Snapdoor case study · Tanmay Ratna</title>
+<meta name="description" content="How I redesigned the step-by-step tool people use to sell a home on Snapdoor, in three tested rounds.">
+<link rel="canonical" href="https://tanmayratna.github.io/new/v3/snapdoor.html">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="article"><meta property="og:title" content="Snapdoor case study · Tanmay Ratna"><meta property="og:description" content="How I redesigned the step-by-step tool people use to sell a home on Snapdoor, in three tested rounds."><meta property="og:image" content="https://tanmayratna.github.io/new/v3/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="case.css">
+<style>:root{--bg:var(--paper);--fg:var(--ink);--sd:#05708f;--teal:#0683a8;--sky:#d1f1f9}
+html[data-theme=dark]{--teal:#5cc6e4;--sky:#123c49}
+.nav{border-bottom:1px solid var(--line)}
+.col{max-width:1000px;margin-inline:auto;padding-inline:var(--g)}.t{max-width:680px;margin-inline:auto}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:15px;font-weight:500;margin-top:26px}
+.hero h1{font-size:clamp(32px,4.4vw,58px);line-height:1.06;letter-spacing:-.02em;max-width:none;margin-top:18px}.hero h1 span{display:block;color:var(--teal)}
+.tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags li{background:var(--soft);border-radius:99px;padding:7px 15px;font-size:15px}
+.cover{background:#e7e7e9;margin-top:22px;height:clamp(250px,calc(100svh - 392px),540px);display:flex;justify-content:center;overflow:hidden;border-radius:18px;padding-top:clamp(18px,3vw,34px)}.cover img{width:min(86%,800px);height:auto;align-self:start;border-radius:10px 10px 0 0;box-shadow:0 18px 40px -20px rgba(0,0,0,.4)}
+.t h2{font-size:clamp(25px,2.5vw,34px);line-height:1.18;margin-top:clamp(54px,6vw,80px)}.t h3{margin-top:30px}.t p{margin-top:14px;color:var(--ink-2)}.t h2+p{margin-top:16px}
+.t ul,.t ol{margin-top:14px;padding-left:22px;color:var(--ink-2)}.t li{margin-top:10px;padding-left:4px}.t li b{color:var(--ink);font-weight:600}
+.pull{font:600 clamp(22px,2.2vw,30px)/1.28 var(--d);letter-spacing:-.01em;color:var(--teal)!important;margin-block:30px!important}
+.fig{background:var(--sky);border-radius:18px;margin-top:36px;overflow:hidden;padding:clamp(22px,3.6vw,44px) clamp(18px,5vw,64px) 0;position:relative}
+.fig h3{font-size:clamp(20px,2vw,27px)}.fig p{font-size:16px;color:var(--ink-2);max-width:56ch;margin-top:8px}
+.fig img{width:100%;margin-top:26px;border-radius:10px 10px 0 0;max-height:min(440px,54svh);object-fit:cover;object-position:50% 0;box-shadow:0 16px 40px -22px rgba(3,45,60,.6)}
+.fig.side{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-right:0}.fig.side img{margin-top:0;border-radius:10px 0 0 0;object-position:0 0;height:min(420px,54svh)}.fig.side>div{padding-block:10px 30px}
+.cmp{position:relative;margin-top:44px;border-radius:16px;overflow:hidden;aspect-ratio:1326/752;max-height:min(566px,calc(100svh - 120px));width:100%;background:#fff;box-shadow:0 30px 80px -30px rgba(3,45,60,.6)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .o{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:4px;margin-left:-2px;background:#05303d;pointer-events:none}
+.cmp .k{position:absolute;left:var(--x,50%);top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#05303d;color:#fff;display:grid;place-items:center;font-size:22px;pointer-events:none;letter-spacing:-2px}
+.cmp input:focus-visible~.k{outline:3px solid #2f8cff;outline-offset:3px}
+.cmp em{position:absolute;bottom:14px;font:600 24px/1 'Caveat',cursive;background:#05303d;color:#fff;padding:7px 14px 9px;border-radius:99px;pointer-events:none}.cmp .a{left:14px}.cmp .b{right:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.tabs button{height:48px;padding:0 20px;border-radius:99px;border:0;background:var(--soft);font-weight:500;font-size:16px}
+.tabs button[aria-selected=true]{background:var(--sd);color:#fff}
+.demo{margin-top:18px;background:#e7f7fb;color:#12262d;border-radius:26px;padding:clamp(12px,2.4vw,30px)}
+.app{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 60px -34px rgba(3,45,60,.5);min-height:0;display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(16px,2.4vw,30px);border-bottom:1px solid #e6ecee;font-size:15px}
+.bar b{font-size:19px;color:var(--sd)}
+.steps{display:flex;gap:9px;padding:14px clamp(16px,2.4vw,30px);background:#f2f6f7;overflow-x:auto;scrollbar-width:none}
+.steps button{flex:none;border:0;background:#fff;border-radius:99px;min-height:44px;padding:0 17px;font-size:15px;font-weight:500;color:#3d5159}
+.steps button[aria-current]{background:var(--sd);color:#fff}
+.nums{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px clamp(16px,2.4vw,30px)}
+.nums span{display:flex;gap:7px}.nums .n{width:30px;height:30px;border-radius:50%;background:#dfe4e6;display:grid;place-items:center;font-size:14px;font-weight:600;color:#3d5159}.nums .n.on{background:var(--sd);color:#fff}
+.app .pn{border:1px solid #cfdade;background:#fff;border-radius:99px;min-height:44px;padding:0 16px;font-size:15px;font-weight:500;white-space:nowrap;color:#12262d}.app .pn:disabled{opacity:.35;cursor:default}
+.main{padding:clamp(16px,2vw,24px) clamp(16px,2.4vw,30px);flex:1;background:#fafbfb}
+.crumb{font-size:14px;color:#4c636c}.crumb b{color:var(--sd);font-weight:600}
+.main h4{font:600 clamp(20px,2vw,27px)/1.12 var(--d);letter-spacing:-.01em;margin-top:8px}.main p{color:#4c636c;font-size:16px;margin-top:8px}
+.old{display:flex;gap:clamp(18px,4vw,48px);flex:1;background:linear-gradient(#fff,#a3a3a3);padding:22px clamp(16px,4vw,60px)}.old .col{gap:7px;display:grid;align-content:start;background:#fff;border:2px solid #f6cf82;border-radius:99px;padding:11px;height:max-content}
+.old .col button{width:22px;height:22px;border-radius:50%;border:1.5px solid #b8bcc2;background:#d0d3d6;padding:0}.old .col button.r{background:#ec614a;border-color:#ec614a}.old .col button.e{background:#fff}
+.old .card{background:#fff;flex:1;padding:24px;align-self:start;color:#333}
+.ov{display:grid;gap:8px;margin-top:14px}.ov>*{display:grid;grid-template-columns:38px minmax(0,1fr) 36px;gap:14px;align-items:center;text-align:left;background:#fff;border:0;border-radius:12px;padding:9px 14px;box-shadow:0 0 0 1px #dfe9ec;color:#12262d}.ov i{font-style:normal;width:38px;height:38px;border-radius:50%;background:#eef4f6;color:var(--sd);display:grid;place-items:center;font-weight:600}.ov b{display:block;font-weight:600;font-size:16px;line-height:1.25}.ov small{display:block;color:#4c636c;font-size:14px;line-height:1.35;margin-top:2px}.ov button::after{content:"›";width:36px;height:36px;border-radius:50%;background:var(--sd);color:#fff;display:grid;place-items:center;font-size:24px;line-height:1}
+.fld{margin-top:20px;background:#fff;border-radius:14px;box-shadow:0 0 0 1px #dfe9ec;padding:clamp(16px,2vw,26px);max-width:620px}.fld b{font-weight:600;font-size:17px}.fld span{display:block;height:48px;border-radius:10px;box-shadow:inset 0 0 0 1.5px #c4d2d7;margin-top:12px;padding:0 14px;line-height:48px;color:#4c636c;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.fld i{display:block;height:12px;border-radius:9px;background:#e4ecef;margin-top:14px}
+.hd{display:flex;gap:14px;align-items:center;padding:14px clamp(16px,2.4vw,30px)}.hd b{display:block;font-weight:600;font-size:19px;line-height:1.2}.hd small{color:#4c636c;font-size:14px}.arw{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;background:#f2f6f7;padding:0 10px}.arw .steps{padding-inline:10px}.arw .pn{width:44px;padding:0}
+
+.app h4{color:#12262d}.demo .old{padding-block:16px}.demo .old .col{padding:9px;gap:4px;margin:0;max-width:none}
+.said{margin-top:26px;gap:clamp(20px,3vw,44px)}.said p{color:var(--ink-2);margin-top:8px}
+.nums2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}.nums2 div{background:var(--sky);border-radius:18px;padding:clamp(20px,3vw,34px)}.nums2 b{display:block;font:600 clamp(40px,5.6vw,68px)/1 var(--d);letter-spacing:-.025em}.nums2 span{display:block;margin-top:8px;font-size:16px}
+.next{margin-top:clamp(70px,8vw,120px)}
+@media (max-width:760px){.fig.side{grid-template-columns:minmax(0,1fr);padding-right:0}.fig.side>div{padding:0 18px 0 0}.fig.side img{height:270px}.fig img{max-height:300px}.cover{height:auto}.cover img{width:92%}.fig:not(.side) img{height:210px;object-position:0 0}}
+@media (max-width:640px){.ov>*{grid-template-columns:32px minmax(0,1fr) 34px;gap:11px;padding:12px}.ov i{width:32px;height:32px;font-size:15px}.ov button::after{width:34px;height:34px}.tabs{gap:6px}.tabs button{padding:0 13px;font-size:15px}.nums .n{width:24px;height:24px;font-size:12px}.nums span{gap:3px}.nums .pn{font-size:0;padding:0 13px}.nums .pn::after{content:attr(data-s);font-size:18px}.cmp .k{width:44px;height:44px;margin:-22px;font-size:17px}.cmp em{font-size:19px;bottom:8px;padding:5px 11px 7px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="nav"><a class="logo" href="index.html" aria-label="Tanmay, home"><img src="logo/signature.svg" alt="" width="329" height="111"></a><nav aria-label="Main"><a href="index.html#work">Work</a><a class="x" href="index.html#story">Journey</a><a class="x" href="index.html#about">About</a><a href="https://drive.google.com/file/d/1mMBzBlkcL3auvQ1D2xAEqn8Gri2M6Au9/view?usp=sharing" target="_blank" rel="noopener">Resume</a><button class="th" id="th" type="button" role="switch" aria-label="Dark mode"></button></nav></div>
+<div class="col"><a class="back" href="index.html#work">← Back</a>
+<h1><span>Snapdoor:</span> Redesigning Pipeline Navigator</h1>
+<ul class="tags"><li>Real estate</li><li>PWA</li><li>UX designer, freelance</li></ul>
+<div class="cover"><img src="case/img/sd-new.webp" alt="The final Snapdoor design: a bar of labelled steps, a back arrow and one clear question"></div></div></header>
+<main class="col"><div class="t">
+<h2>The project in short</h2>
+<p>Snapdoor is a real estate platform that gives people the tools to list and sell their home. The Pipeline Navigator is the part that holds it together. It takes a seller through every step, from the first intro call and a short questionnaire to the walkthrough of the home and the listing itself.</p>
+<p>That's a long road, and for most people it's a new one. The Navigator was meant to make it feel manageable. Instead, it was the part people found overwhelming. My job was to make it simple enough for someone selling for the first time, without taking away anything they needed to finish the sale.</p>
+<h2>What was going wrong</h2>
+<p>The old Navigator was a strip of thirteen small dots beside a crowded card. The dots showed that there were steps. They didn't say what any of them were.</p>
+<ul><li><b>Too much at once.</b> Every screen carried so much information that people felt overwhelmed.</li><li><b>No sense of place.</b> The cues were unclear, so it was hard to tell where you were or what came next.</li><li><b>It looked its age.</b> The visual design was dated, and it didn't invite anyone to keep going.</li></ul></div>
+<div class="cmp" id="cmp"><img src="case/img/sd-new.webp" alt="After: a horizontal bar with a named label on every step"><img class="o" src="case/img/sd-old.webp" alt="Before: a vertical strip of unlabelled dots beside a dense card"><input type="range" min="0" max="100" value="50" aria-label="Compare the old and new design"><span class="k" aria-hidden="true">‹ ›</span><em class="a">before</em><em class="b">after</em></div>
+<p style="text-align:center;font-size:15px;margin-top:12px;color:var(--ink-2)">Move the slider to see the difference</p>
+<div class="t">
+<h2>Finding out why</h2>
+<p>Before drawing anything, I looked at how people were using the existing version. I used two kinds of evidence, because each one answers a different question.</p>
+<ul><li><b>Analytics told me where.</b> They showed the points in the process where people ran into trouble most often.</li><li><b>Interviews and surveys told me why.</b> They gave me the frustration behind those numbers, in people's own words.</li></ul>
+<p>Both pointed the same way. People wanted a more direct path through the listing, with less confusion and more support along it. So the work wasn't only about a cleaner look. I had to rethink how the information was arranged and how you moved through it.</p>
+<p class="pull">I didn't try to solve it all in one go. I made a change, tested it with users, and let what they struggled with decide the next round.</p>
+<h2>Round 1: Clear the clutter</h2>
+<p>I started with what got in the way first: the visual noise. If people couldn't see the steps, nothing else I did would matter.</p>
+<ol><li><b>The strip became a bar.</b> I moved the navigation from a vertical strip to a horizontal bar, a pattern people already know from other websites.</li><li><b>Every step got a name.</b> Each one now has a clear label, and finished steps get a tick. You can understand the bar at a glance.</li></ol></div>
+<figure class="fig"><h3>Simplified navigation bar</h3><p>Less information at once, and a clear label on every step, so you know where you are.</p><img src="case/img/sd-r1.webp" alt="Round 1: a horizontal bar of named steps, with Declutter Your Home selected" loading="lazy"></figure>
+<div class="t"><h3>What testing told me</h3>
+<p>People said it felt less cluttered and more appealing, and the process was easier to follow. That was the good news.</p>
+<p>But they still had trouble moving around. Going back a step was hard, and so was jumping to a step that wasn't the next one. The screen was clearer. Getting through it wasn't.</p>
+<h2>Round 2: Make it easy to move</h2>
+<p>So the second round was about one thing: moving forward and back without having to think about it.</p>
+<ol><li><b>Previous and Next, on every step.</b> Two plain buttons, so nobody has to guess how to continue or return.</li><li><b>Breadcrumbs that follow you.</b> They update as you progress, show where you are inside the process, and let you go straight to another part.</li><li><b>Tooltips where they help.</b> Short hints for people who are new to the platform or less comfortable online, without adding to the screen for everyone else.</li></ol></div>
+<figure class="fig"><h3>Previous, Next and breadcrumbs</h3><p>The buttons sit at both ends of the numbered steps. The breadcrumbs sit right above the title, where you start reading.</p><img src="case/img/sd-r2.webp" alt="Round 2: Previous Step and Next Step buttons, numbered steps and breadcrumbs" loading="lazy"></figure>
+<div class="t"><h3>What testing told me</h3>
+<p>People felt more in control, and they made noticeably fewer navigation errors. The buttons and the breadcrumbs were doing their job.</p>
+<p>One problem was left, and it was the original one. There was still too much to take in. Now I could see that it wasn't a styling problem or a button problem. It was how the information was organised.</p>
+<h2>Round 3: Split it in two</h2>
+<p>Until now, the whole process and the details of each step shared one screen. I separated them. The first screen answers "where am I in the sale?" The second one answers "what do I do now?"</p></div>
+<figure class="fig side"><div><h3>Overview screen</h3><p>The starting point. It shows only the main stages of selling a home, and a button that takes you to the step you were on.</p></div><img src="case/img/sd-r3a.webp" alt="Round 3 overview: Welcome John, with four main stages listed" loading="lazy"></figure><figure class="fig side"><div><h3>Detail screen</h3><p>Open a stage and you see its own steps and nothing else. The arrow takes you back to the overview.</p></div><img src="case/img/sd-r3b.webp" alt="Round 3 detail screen: Basic Information, with its own steps and one question" loading="lazy"></figure>
+<div class="t"><h3>How I tested it</h3>
+<p>Splitting one screen into two can also go wrong, because people can get lost between them. So I gave participants specific tasks that needed both screens, and watched how they moved between the overview and the details. I wanted to know whether the split helped them understand the process or got in the way.</p>
+<h2>Try all the versions</h2>
+<p>I rebuilt the Navigator here so you can feel the difference between the rounds. Click around in each one.</p></div>
+<div class="tabs" role="tablist" aria-label="Versions" id="tabs"></div>
+<div class="demo" id="panel" role="tabpanel"><div class="app" id="app"></div></div>
+<div class="two said" id="said" aria-live="polite"></div>
+<div class="t"><h2>What it changed</h2>
+<p>The clearer path showed up in the numbers, and in how people used the product.</p>
+<div class="nums2"><div><b>+24%</b><span>conversions</span></div><div><b>−35%</b><span>bounce rate</span></div></div>
+<ul><li><b>More people finished their listing.</b> With a process that was easier to follow, they stayed with it for longer, and fewer dropped off on the way.</li><li><b>Fewer people needed help.</b> Support requests went down, because sellers could work out the next step on their own.</li></ul>
+<h2>What I took from it</h2>
+<p>Each round fixed the problem I could see and uncovered the one behind it. The clutter was hiding a movement problem, and the movement problem was hiding a structure problem. If I had stopped after round one, I would have shipped something that looked better and still didn't work.</p>
+<p>That's the part I carry into other projects: test early, change one thing at a time, and don't trust a clean screen until someone has tried to use it.</p></div>
+</main>
+<a class="next" href="tripcircle.html" style="--nbg:#d3262f;--nfg:#fff"><span class="w"><span><small>Next project</small><b>Tripcircle</b></span><i aria-hidden="true">→</i></span></a>
+<footer class="w bye"><h2>Got something in mind? Chai's on me.</h2><div class="r"><a class="pill" href="mailto:tanmayratna@gmail.com">Mail me</a><a class="pill alt" href="https://calendly.com/tanmayratna/30min" target="_blank" rel="noopener">Book a 30-min call</a></div><div class="l"><a href="https://www.linkedin.com/in/tanmayratna/">LinkedIn</a><a href="https://www.behance.net/tanmayratna">Behance</a><a href="https://dribbble.com/tanmayratna">Dribbble</a><span>Delhi, India</span></div></footer>
+<script>{const b=document.getElementById('th'),h=document.documentElement,p=()=>{const d=h.dataset.theme==='dark';b.setAttribute('aria-checked',d);b.textContent=d?'☀':'☾'};b.onclick=()=>{h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('theme',h.dataset.theme)}catch(e){}p()};p()}</script>
+<script>{
+const c=document.getElementById('cmp'),r=c.querySelector('input'),set=()=>c.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set();
+const S=['Book an Intro Call','Brief Questionnaire','Your Intro Call with Snapdoor','Schedule Walkthrough of Home','Walkthrough of Your Home','Schedule Personalized Listing','Your Custom Listing'];
+const V=[
+ {t:'Before',a:['What it was','A strip of thirteen dots beside the page, with no names on them.'],b:['What people said','The process was overwhelming, and the cues to move through it were unclear.']},
+ {t:'Round 1',a:['What I changed','The strip became a horizontal bar, and every step got a name.'],b:['What testing told me','It felt less cluttered and easier to follow. But people still struggled to go back, or to skip to a step further on.']},
+ {t:'Round 2',a:['What I changed','Previous and Next buttons on every step, numbered steps, and breadcrumbs that update as you move.'],b:['What testing told me','People felt more in control and made fewer navigation errors. There was still a lot on one screen.']},
+ {t:'Round 3',a:['What I changed','I split it in two. An overview shows the main stages. Open one, and you get a screen with only its own steps.'],b:['What came of it','I gave people set tasks that made them move between both screens. After this round more listings were finished, and support requests went down.']}];
+const G=[['Prepare your home','Get your property ready for listing by cleaning, decluttering, and making necessary repairs.'],['Make Your Home Market Ready','Stage your home to attract buyers, take high-quality photos, and write a compelling description.'],['Market Your Home','List your property on Snapdoor and other major real estate platforms to reach a wide audience.'],['Track Buyer Activity','Monitor inquiries and the bidding process to ensure competitive offers.']];let v=0,i=1,o=-1,ov=true;const app=document.getElementById('app'),tabs=document.getElementById('tabs'),said=document.getElementById('said');
+const bar='<div class="bar"><b>Snapdoor</b><span>1612 N. Emerson Ave.</span></div>',
+ crumb=()=>`<div class="crumb">Sell &nbsp;›&nbsp; <b>${S[i]}</b></div>`,
+ form=()=>i===1?`<div class="fld"><b>What's your address?</b><p>Please provide us with the street address of the home you wish to sell.</p><span>1612 N. Emerson Ave., Arlington VA 22203</span></div>`:`<div class="fld" aria-hidden="true"><i style="width:46%;margin:0"></i><i style="width:88%"></i><i style="width:70%"></i><i style="height:44px;width:130px;border-radius:99px"></i></div>`,
+ main=x=>`<div class="main">${x?crumb():''}<h4>${S[i]}</h4>${v<3?`<p>Step ${i+1} of ${S.length}</p>`:''}${form()}</div>`,
+ pill=()=>`<div class="steps">${S.map((s,k)=>`<button data-i="${k}" ${k===i?'aria-current="step"':''}>${s}</button>`).join('')}</div>`,
+ pn=(d,t,s)=>`<button class="pn" data-d="${d}" data-s="${s}" aria-label="${t}" ${i+d<0||i+d>=S.length?'disabled':''}>${t}</button>`;
+function draw(f){
+ let h=bar;
+ if(v===0)h+=`<div class="old"><div class="col">${Array.from({length:13},(_,k)=>`<button data-o="${k}" class="${k===(o<0?6:o)?'r':k>(o<0?6:o)?'e':''}" aria-label="Unlabelled dot ${k+1}"></button>`).join('')}</div><div class="card"><h4 style="font:600 20px/1.2 var(--d)">${o<0?'Where am I?':'Dot '+(o+1)+'.'}</h4><p style="margin-top:8px;font-size:16px">${o<0?'Pick any dot and see if you can tell what it is.':o>11?'The last one? Nothing on the page says so.':['What is this step called? The page never says.','How far along is this? You would have to count.','What comes after it? Another dot.'][o%3]}</p></div></div>`;
+ if(v===1)h+=pill()+main(0);
+ if(v===2)h+=`<div class="nums">${pn(-1,'← Previous step','←')}<span>${S.map((s,k)=>`<i class="n ${k===i?'on':''}" style="font-style:normal">${k+1}</i>`).join('')}</span>${pn(1,'Next step →','→')}</div>`+pill()+main(1);
+ if(v===3)h+=ov?`<div class="main"><h4>Welcome, John</h4><p>Complete these simple steps to sell your property.</p><div class="ov">${G.map((g,k)=>{const t=`<i>${k+1}</i><span><b>${g[0]}</b><small>${g[1]}</small></span>`;return k?`<div>${t}</div>`:`<button data-g="1">${t}</button>`}).join('')}</div><p style="font-size:15px">In this demo, the first stage opens.</p></div>`
+  :`<div class="hd"><button class="pn" data-b="1" aria-label="Back to the overview" style="width:44px;padding:0">←</button><span><b>Basic Information</b><small>${i}/7 steps done</small></span></div><div class="arw"><button class="pn" data-d="-1" aria-label="Previous step" ${i<1?'disabled':''}>‹</button>${pill()}<button class="pn" data-d="1" aria-label="Next step" ${i>5?'disabled':''}>›</button></div>`+main(1);
+ const p=app.querySelector('.steps')?.scrollLeft||0;app.innerHTML=h;
+ const st=app.querySelector('.steps'),cu=st&&st.querySelector('[aria-current]');if(cu){st.scrollLeft=p;st.scrollTo({left:cu.offsetLeft-st.offsetLeft-60,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(f)(app.querySelector(f+':not(:disabled)')||app.querySelector('button:not(:disabled)')).focus({preventScroll:true});
+}
+function pick(n,f){v=n;ov=true;o=-1;[...tabs.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===n);b.tabIndex=k===n?0:-1;if(f&&k===n)b.focus()});said.innerHTML=[V[n].a,V[n].b].map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('');draw()}
+V.forEach((x,k)=>{const b=document.createElement('button');b.textContent=x.t;b.setAttribute('role','tab');b.setAttribute('aria-controls','panel');b.addEventListener('click',()=>pick(k));tabs.append(b)});
+tabs.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick((v+d+V.length)%V.length,1)}});
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.o){o=+d.o;draw(`[data-o="${o}"]`)}else if(d.i){i=+d.i;draw(`[data-i="${i}"]`)}else if(d.d){i+=+d.d;draw(`[data-d="${d.d}"]`)}else if(d.g){i=1;ov=false;draw('[data-b]')}else if(d.b){ov=true;draw('[data-g]')}});
+pick(3);
+}</script>
+</body>
+</html>
