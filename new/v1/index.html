@@ -1436,9 +1436,9 @@ html[data-theme=dark] .say .now img{filter:brightness(0) invert(1)}
   // the name: each letter swaps for one of his things when the pointer comes near (on phones, once on load)
   const nameW = document.querySelector('.hero h1 .w.accent');
   if (nameW && !reduce) {
-    const pics = ['bike', 'chai', 'laptop', 'headphones', 'backpack', 'pencil', 'helmet'];
+    const pics = ['bike', 'chai', 'laptop', 'headphones', 'backpack', 'helmet', 'pencil'];
     const R = (a, b) => a + Math.random() * (b - a);
-    const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
+    const cells = [...nameW.querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
       o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=106)';
