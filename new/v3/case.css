@@ -42,3 +42,5 @@ p{text-wrap:pretty}
 @media (max-width:800px){.two{grid-template-columns:minmax(0,1fr)}body{font-size:17px}.nav nav .x{display:none}.nav{padding-block:12px}.nav nav{font-size:15px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @view-transition{navigation:auto}
+
+.nav .logo .ld,html[data-theme=dark] .nav .logo .ll{display:none}html[data-theme=dark] .nav .logo .ld{display:block}
