@@ -840,8 +840,8 @@ html.splashing::view-transition-new(root){-webkit-mask-image:url('data:image/svg
 
 /* ================= the room: his name is painted on the wall behind him ================= */
 h2{font-size:clamp(32px,4vw,54px);line-height:1.04;max-width:16ch}
-.hero{--n:min(19vw,33svh);--dip:calc(var(--n) * .2);padding-top:0;overflow:clip;overflow-clip-margin:0}
-.stage{margin:0;padding-top:calc(84px + var(--n) * .98 - var(--dip))}
+.hero{--n:min(14.6vw,27svh);--dip:calc(var(--n) * .2);padding-top:0;overflow:clip;overflow-clip-margin:0}
+.stage{margin:0;padding-top:calc(128px + var(--n) * .98 - var(--dip))}
 .stage .shot{container-type:size;isolation:isolate}
 .stage .shot .clip{background:none;z-index:2;overflow:visible}
 .stage .shot .poster{object-position:55% 0}
@@ -854,54 +854,38 @@ h2{font-size:clamp(32px,4vw,54px);line-height:1.04;max-width:16ch}
 .hero h1 > .w{font-size:.25em;line-height:1;color:#2a1610}
 .hero h1 > .grp{margin-top:.02em}
 .hero h1 > .w + .w{margin-left:.14em}
-.hn{--e:calc(var(--n) * .42);inset:0}
-.hn .hs{left:calc(50% + var(--n) * .42);top:calc(var(--n) * .47)}
-.say{position:absolute;z-index:3;left:71.5%;top:calc(var(--n) * .5);width:25%;opacity:calc(1 - var(--p,0) * 14);color:#2a1610}
-.say .hand{font:600 clamp(28px,2.75vw,44px)/.98 'Caveat','Segoe Print',cursive;rotate:-3deg;transform-origin:0 100%;white-space:nowrap}
-
+/* scribbles around the name, in the same hand as before */
+.hn{--e:calc(var(--n) * .5);inset:0;color:#2a1610}
+.hn .nt{font-size:clamp(19px,1.7vw,27px)}
+.hn .nt br,.say br.m2{display:none}
+.hn .nl{left:auto;right:calc(50% + var(--n) * .52);top:calc(var(--n) * .4);rotate:-5deg}
+.hn .al{left:auto;right:calc(50% + var(--n) * .52 + clamp(150px,13.4vw,212px));top:calc(var(--n) * .5);width:calc(var(--n) * .3);height:calc(var(--n) * .3);scale:-1 1}
+.hn .hs{left:calc(50% + var(--n) * 2.08);top:calc(var(--n) * .66)}
+.hn .hs i{translate:var(--push,0px) 0}
+.hn .ss{left:calc(50% + var(--n) * .6);top:calc(var(--n) * .3)}
+.say{position:absolute;z-index:3;left:73%;top:calc(var(--n) * .46);opacity:calc(1 - var(--p,0) * 14);color:#2a1610}
+.say .hand,.say.bank{font:600 clamp(20px,1.85vw,29px)/1.08 'Caveat','Segoe Print',cursive;white-space:nowrap}
+.say .hand{rotate:3deg;transform-origin:0 0}
+.say.bank{left:26.5%;top:calc(var(--n) * .52);rotate:-4deg;margin:0}
+.say.bank span,.say.bank img{display:block}.say.bank img{height:1em;width:auto;margin-top:.22em}
 .say .ul{position:relative;display:inline-block;color:#1259c3}
 .say .ul svg{position:absolute;left:-4%;bottom:-.16em;width:108%;height:.26em;overflow:visible}
-.say path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.say .arr{position:absolute;right:calc(100% + 8px);top:.4em;width:clamp(50px,5.4vw,84px);overflow:visible;rotate:-6deg}
-.say .arr path{stroke-width:2.2}
-.hero .say .ctas{justify-content:flex-start;margin-top:22px}
-.say .now{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font:500 14.5px/1.3 var(--body);margin-top:16px;color:#4a2c20}
-.say .now img{height:15px;width:auto}
+.say path{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.say .arr{position:absolute;right:calc(100% + 8px);top:.5em;width:clamp(44px,4.4vw,70px);overflow:visible;rotate:-6deg}
 .stage .hint{z-index:5}
 .stage .brush.bot{z-index:4}
 .top:not(.docked)::after{opacity:0}
 .top:not(.docked) .nav a{color:#4a2c20}
-/* night: the lamp is off and the garden is dark */
-html[data-theme=dark] .room,html[data-theme=dark] .stage .clip{filter:brightness(.5) saturate(.9) contrast(1.06)}
-html[data-theme=dark] .hero h1,html[data-theme=dark] .hero h1 .grp .w{color:#7db8ff}
-html[data-theme=dark] .hero h1 > .w,html[data-theme=dark] .say,html[data-theme=dark] .top:not(.docked) .nav a{color:#ffeadd}
-html[data-theme=dark] .say .now img{filter:brightness(0) invert(1)}
-
-
-html[data-theme=dark] .say .ul{color:#8ec1ff}html[data-theme=dark] .say .now{color:#ecd3c5}
-/* ================= work: your card. The folder and its tab carry the colour, the paper inside stays white ================= */
-.folder{--tint:#eee;--tab:#222}
-.f-sculpt{--tint:#cfe9d8;--tab:#0d4d33}.f-snap{--tint:#c8ebf5;--tab:#064a5f}.f-trip{--tint:#fbd3d2;--tab:#86161c}.f-gust{--tint:#dcd4f7;--tab:#372073}
-html[data-theme=dark] .f-sculpt{--tint:#1c4634;--tab:#c5efd5}html[data-theme=dark] .f-snap{--tint:#164555;--tab:#c3ecf8}html[data-theme=dark] .f-trip{--tint:#5a2226;--tab:#ffd5d4}html[data-theme=dark] .f-gust{--tint:#392a6b;--tab:#ded5ff}
-.folder .body{background:var(--tint);border:0;padding:12px;height:clamp(400px,56svh,480px);grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
-.folder .tab,html[data-theme=dark] .folder .tab{background:var(--tint);border:0;color:var(--tab)}
-.folder.in:not(.front) .tab{color:var(--tab)}
-.folder .tab::before{color:var(--tab);opacity:.65}
-.folder .tab::after{background:var(--tint);left:0;right:0}
-.folder .meta{background:var(--card);border-radius:14px;padding:clamp(22px,2.3vw,32px)}
-.folder h3{font-family:'Clash Display','Inter Tight',system-ui,sans-serif;letter-spacing:-.02em}
-.folder .pic,html[data-theme=dark] .folder .pic{background:none;border:0;aspect-ratio:auto;height:100%;container-type:size;overflow:visible}
-.folder .pic .ph{position:absolute;left:var(--l);top:var(--t);width:min(27%,46cqh);border:min(1.1cqw,7px) solid #0d0d10;border-radius:min(4.8cqw,32px);overflow:hidden;background:#0d0d10;box-shadow:0 22px 40px -20px rgba(20,20,40,.45)}
-.folder .pic .ph img,.folder .pic .win img{width:100%;height:auto;object-fit:fill;transform:none}
-.folder .pic .ph img{border-radius:min(3.9cqw,26px)}
-.f-trip .pic .ph{border-color:#333;background:#333}
-.folder .pic .front{width:min(29%,49cqh);z-index:2}
-.f-gust .pic .ph{width:min(30%,50cqh)}.f-gust .pic .front{width:min(32%,53cqh)}
-.f-sculpt .pic .ph:nth-of-type(1),.f-trip .pic .ph:nth-of-type(2){left:67%}.f-sculpt .pic .ph:nth-of-type(2),.f-trip .pic .ph:nth-of-type(1){left:7%}
-.folder .pic .phulka{position:absolute;z-index:3;width:20%;height:auto;left:1%;bottom:0;object-fit:contain;transform:none;filter:drop-shadow(0 10px 12px rgba(0,0,0,.22))}
-.folder .pic .win{position:absolute;left:14%;top:26%;width:82%;border-radius:10px;overflow:hidden;box-shadow:0 24px 44px -22px rgba(3,45,60,.55),0 0 0 1px rgba(3,45,60,.1);z-index:2}
-.folder .pic .win.old{left:5%;top:8%;width:62%;z-index:1;rotate:-3deg}
-
+/* night: a moon outside, a soft lamp inside. The pictures themselves are relit, so nothing is dimmed here */
+.room .night{opacity:0}
+html[data-theme=dark] .room .night{opacity:1}
+html[data-theme=dark] .stage .clip{background:none}
+html[data-theme=dark] .hero h1,html[data-theme=dark] .hero h1 .grp .w{color:#fff}
+html[data-theme=dark] .hero h1 > .w{color:#a9d0ff}
+html[data-theme=dark] .hn,html[data-theme=dark] .say{color:#fff3e8}
+html[data-theme=dark] .top:not(.docked) .nav a{color:#ffeadd}
+html[data-theme=dark] .say.bank img{filter:brightness(0) invert(1)}
+html[data-theme=dark] .say .ul{color:#a9d0ff}
 /* ================= journey: just a little more presence ================= */
 .step p.tl{font:600 clamp(20px,1.7vw,25px)/1.2 'Clash Display','Inter Tight',system-ui,sans-serif;letter-spacing:-.01em;max-width:20ch}
 .mnu-nav a:nth-child(4){--dl:.21s}
@@ -909,36 +893,33 @@ html[data-theme=dark] .f-sculpt{--tint:#1c4634;--tab:#c5efd5}html[data-theme=dar
 
 /* ================= after dark the bike switches its headlight on ================= */
 .ride .beam,.ride .lamp,.ride .tail,.word-mark.lit{display:none}
-.word-mark.lit{position:absolute;margin:0;z-index:3;pointer-events:none}
+.word-mark.lit{position:absolute;margin:0;padding-bottom:.4em!important;z-index:3;pointer-events:none}
 html[data-theme=dark] .ride :is(.beam,.lamp,.tail){display:block;position:absolute;pointer-events:none}
 html[data-theme=dark] .ride .lamp{left:80%;top:44.5%;width:7%;height:13%;border-radius:50%;background:#fffbe8;box-shadow:0 0 6px 2px #fff3c4,0 0 18px 7px rgba(255,226,140,.75),0 0 46px 18px rgba(255,214,120,.3);z-index:2}
 html[data-theme=dark] .ride .tail{left:4%;top:55%;width:7%;height:5%;border-radius:40%;background:#ff4a3a;box-shadow:0 0 12px 4px rgba(255,50,40,.6);z-index:2}
-html[data-theme=dark] .ride .beam{left:84%;top:51%;width:620%;height:330%;translate:0 -50%;rotate:5deg;transform-origin:0 50%;rotate:5deg;clip-path:polygon(0 48.6%,100% 4%,100% 96%,0 51.4%);
-  background:radial-gradient(ellipse 100% 74% at 0 50%,rgba(255,240,196,.62),rgba(255,228,160,.26) 34%,rgba(255,222,150,.09) 66%,transparent 100%);
-  -webkit-mask:linear-gradient(180deg,transparent 6%,#000 40%,#000 60%,transparent 94%);mask:linear-gradient(180deg,transparent 6%,#000 40%,#000 60%,transparent 94%)}
+html[data-theme=dark] .ride .beam{left:84%;top:51%;width:640%;height:460%;translate:0 -50%;rotate:4deg;transform-origin:0 50%;filter:blur(5px);mix-blend-mode:screen}
+html[data-theme=dark] .ride .beam::before,html[data-theme=dark] .ride .beam::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 100% 100% at 0 50%,rgba(255,236,190,.62),rgba(255,226,168,.3) 14%,rgba(255,220,158,.16) 36%,rgba(255,216,150,.05) 68%,transparent 96%);
+  -webkit-mask:conic-gradient(from 66deg at 0 50%,transparent 0,rgba(0,0,0,.05) 6deg,rgba(0,0,0,.34) 14deg,#000 24deg,rgba(0,0,0,.34) 34deg,rgba(0,0,0,.05) 42deg,transparent 48deg);mask:conic-gradient(from 66deg at 0 50%,transparent 0,rgba(0,0,0,.05) 6deg,rgba(0,0,0,.34) 14deg,#000 24deg,rgba(0,0,0,.34) 34deg,rgba(0,0,0,.05) 42deg,transparent 48deg)}
+html[data-theme=dark] .ride .beam::after{opacity:.8;-webkit-mask:conic-gradient(from 76deg at 0 50%,transparent 0,rgba(0,0,0,.25) 6deg,#000 14deg,rgba(0,0,0,.25) 22deg,transparent 28deg);mask:conic-gradient(from 76deg at 0 50%,transparent 0,rgba(0,0,0,.25) 6deg,#000 14deg,rgba(0,0,0,.25) 22deg,transparent 28deg)}
 html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-shadow:none;
-  -webkit-mask-image:conic-gradient(from calc(74deg + var(--la,0rad)) at var(--lx,0) var(--ly,0),transparent 0,#000 9deg,#000 36deg,transparent 46deg),radial-gradient(circle 46vw at var(--lx,0) var(--ly,0),rgba(0,0,0,.95),rgba(0,0,0,.35) 55%,transparent);
-  mask-image:conic-gradient(from calc(74deg + var(--la,0rad)) at var(--lx,0) var(--ly,0),transparent 0,#000 9deg,#000 36deg,transparent 46deg),radial-gradient(circle 46vw at var(--lx,0) var(--ly,0),rgba(0,0,0,.95),rgba(0,0,0,.35) 55%,transparent);
+  -webkit-mask-image:conic-gradient(from calc(74deg + var(--la,0rad)) at var(--lx,0) var(--ly,0),transparent 0,rgba(0,0,0,.35) 10deg,#000 24deg,rgba(0,0,0,.4) 40deg,transparent 58deg),radial-gradient(circle 46vw at var(--lx,0) var(--ly,0),rgba(0,0,0,.95),rgba(0,0,0,.35) 55%,transparent);
+  mask-image:conic-gradient(from calc(74deg + var(--la,0rad)) at var(--lx,0) var(--ly,0),transparent 0,rgba(0,0,0,.35) 10deg,#000 24deg,rgba(0,0,0,.4) 40deg,transparent 58deg),radial-gradient(circle 46vw at var(--lx,0) var(--ly,0),rgba(0,0,0,.95),rgba(0,0,0,.35) 55%,transparent);
   -webkit-mask-composite:source-in;mask-composite:intersect}
 
 @media (max-width:900px){
-  .hero{--n:min(20.5vw,22svh);--dip:calc(var(--n) * .24)}
-  .stage{padding-top:calc(206px + var(--n) * 1.05 - var(--dip))}
+  .hero{--n:min(17.4vw,20svh);--dip:calc(var(--n) * .24)}
+  .stage{padding-top:calc(196px + var(--n) * 1.5 - var(--dip))}
   .stage .shot .poster{object-position:46% 0}
   .room .plate{left:calc((var(--W) - 100cqw) * -.46)}
-  .hn{display:none}
+  .hn .nt{font-size:clamp(17px,4.6vw,24px);line-height:.95;text-align:left;gap:.35em}.hn .nt br{display:inline}
+  .hn .nl{left:auto;right:calc(50% + var(--n) * .66);top:calc(var(--n) * .36)}.hn .al{display:none}.hn .nt .dd{width:2em;height:2em}
+  .hn .hs{left:calc(50% + var(--n) * .8);top:calc(var(--n) * .28)}.hn .ss{left:calc(50% + var(--n) * 1.45);top:calc(var(--n) * .26)}
   .hero h1 > .w{font-size:.38em}
-  .say{left:0;right:0;width:auto;top:auto;bottom:calc(100% + var(--n) * 1.3 - var(--dip));padding:0 20px;text-align:center}
-  .say .hand{font-size:clamp(27px,7.6vw,40px);rotate:-2deg;transform-origin:50% 100%}
-  .say .hand .d{display:none}
-  .say .arr,.hero .say .ctas{display:none}
-  .say .now{justify-content:center;font-size:13.5px;margin-top:10px}.say .now img{height:13px}
-  .folder .body{display:flex;flex-direction:column;height:auto;padding:10px;border-radius:22px}
-  .folder .pic{order:-1;width:100%;height:auto!important;aspect-ratio:16/11!important;overflow:hidden!important}
-  .folder .pic .ph{width:29%}.folder .pic .front{width:32%;left:34%!important;top:7%}
-  .f-gust .pic .ph:nth-of-type(1){left:14%;width:33%}.f-gust .pic .front{left:51%!important;width:35%}
-  .folder .meta{min-height:0;padding:20px 18px 18px;position:relative;z-index:4}
-  .folder h3{font-size:28px}
+  .say{left:0;right:0;width:auto;top:auto;bottom:calc(100% + var(--n) * 1.62 - var(--dip) + 34px);padding:0 20px;text-align:center}
+  .say .hand{font-size:clamp(24px,6.8vw,38px);rotate:-2deg;transform-origin:50% 100%}
+  .say .hand .d,.say .arr{display:none}
+  .say.bank{left:0;top:auto;bottom:calc(100% + var(--n) * 1.62 - var(--dip));rotate:0deg;font-size:clamp(18px,4.8vw,26px);display:flex;justify-content:center;align-items:center;gap:8px}.say.bank img{margin:0;height:.82em}
 }
 @view-transition{navigation:auto}
 </style>
@@ -968,14 +949,18 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
 <section class="hero" aria-label="Intro">
   <figure class="stage" id="stage">
     <div class="shot" id="shot">
-      <div class="room" aria-hidden="true"><img class="plate" src="hero/plate.webp" alt="" width="1600" height="1160" fetchpriority="high"></div>
+      <div class="room" aria-hidden="true"><img class="plate" src="hero/plate.webp" alt="" width="1600" height="1160" fetchpriority="high"><img class="plate night" src="hero/plate-night.webp" alt="" width="1600" height="1160"></div>
       <div class="intro">
         <h1 data-split data-accent="Tanmay">Hi, I'm Tanmay.</h1>
-        <div class="hn" id="hn" aria-hidden="true"><span class="hs"><i style="--d:300ms"></i><i style="--d:420ms"></i><i style="--d:520ms"></i></span></div>
+        <div class="hn" id="hn" aria-hidden="true">
+          <span class="nt nl" style="--d:0ms"><i class="dd" style="--d:150ms"></i><span>product <br class="m">designer</span></span>
+          <svg class="al" viewBox="0 0 100 100"><path pathLength="1" style="--d:150ms" d="M3 15C17 7 34 6 42 17C50 28 45 42 34 40C23 38 27 23 40 24C56 25 70 44 79 65C83 75 86 83 89 91"/><path pathLength="1" style="--d:900ms" d="M77 85C81 87 85 90 89 92C90 88 91 83 92 79"/></svg>
+          <span class="hs"><i style="--d:300ms"></i><i style="--d:420ms"></i><i style="--d:520ms"></i></span>
+          <span class="ss"><i style="--d:350ms"></i><i style="--d:480ms"></i><i style="--d:610ms"></i></span></div>
       </div>
-      <div class="clip" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=200" alt="" fetchpriority="high"><canvas id="herocanvas" aria-hidden="true"></canvas></div>
-      <div class="say"><p class="hand">I design apps, <br class="d">and sometimes <br class="m">I <span class="ul">build<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7C16 2 27 10 42 6S70 3 98 6"/></svg></span> them too.</p><svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M97 12C80 2 62 6 62 19S79 33 78 21 52 10 9 41"/><path pathLength="1" d="M23 40 8 42 13 27"/></svg><div class="ctas"><a class="pill dark" href="#work">See my work</a></div>
-        <p class="now">designed banking apps at <img src="logos/finacle-wordmark.webp?v=106" alt="Infosys Finacle" width="132" height="22"></p></div>
+      <div class="clip" role="img" aria-label="Tanmay at a desk by a window, sipping chai. He notices you, sets the glass down and waves hello."><img class="poster" src="hero/001.webp?v=200" alt="" fetchpriority="high"><script>if(document.documentElement.dataset.theme==='dark')document.currentScript.previousElementSibling.src='hero-n/001.webp?v=1'</script><canvas id="herocanvas" aria-hidden="true"></canvas></div>
+      <div class="say"><p class="hand">I design apps, <br class="d">and sometimes <br class="m">I <span class="ul">build<svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7C16 2 27 10 42 6S70 3 98 6"/></svg></span> them too</p><svg class="arr" viewBox="0 0 100 60" aria-hidden="true"><path pathLength="1" d="M97 12C80 2 62 6 62 19S79 33 78 21 52 10 9 41"/><path pathLength="1" d="M23 40 8 42 13 27"/></svg></div>
+      <p class="say bank"><span>banking apps at</span> <img src="logos/finacle-wordmark.webp?v=106" alt="Infosys Finacle" width="132" height="22"></p>
       <span class="brush bot" aria-hidden="true"></span><span class="hint" id="hint" aria-hidden="true">Scroll to say hi</span>
     </div>
   </figure>
@@ -991,46 +976,46 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
       <p class="sub reveal" style="--d:200ms">An app I built myself, then real estate, family safety and fitness.</p>
     </div>
     <ol class="folders">
-        <li class="folder f-sculpt first" style="--x:0%">
+        <li class="folder first" style="--x:0%">
           <button class="tab" type="button" tabindex="-1" data-n="01"><span class="tn">Sculpt</span></button>
           <div class="body">
             <div class="meta">
               <h3>Sculpt<span class="tagside">my own app</span></h3>
               <p class="one">A food tracker for Indian meals that counts in katoris, not grams. I designed it, then built it.</p>
-              <ul class="rows"><li><span>Industry</span><span>Health and food</span></li><li><span>Platform</span><span>Mobile app, built by me</span></li><li><span>Status</span><span>v1.0, live on Android</span></li></ul>
-              <div class="act two"><a class="pill dark" href="https://tanmayratna.github.io/sculpt-site/case-study/">Read the case study</a><a class="pill" href="https://tanmayratna.github.io/sculpt-site/"><img class="droid" src="work/android.png" width="274" height="189" alt="">Download Android app</a></div>
+              <ul class="rows"><li><span>Industry</span><span>Health and food</span></li><li><span>Platform</span><span>Mobile app, built by me</span></li></ul>
+              <div class="act two"><a class="pill dark" href="https://tanmayratna.github.io/sculpt-site/case-study/" target="_blank" rel="noopener">Read the case study</a><a class="pill" href="https://tanmayratna.github.io/sculpt-site/" target="_blank" rel="noopener"><img class="droid" src="work/android.png" width="274" height="189" alt="">Download Android app</a></div>
             </div>
-            <div class="pic"><span class="ph " style="--l:69%;--t:22%;--r:0deg"><img src="case/img/sc-cook-dishes.webp" alt="Three dishes you can cook from what you have" loading="lazy" decoding="async"></span><span class="ph " style="--l:3%;--t:30%;--r:0deg"><img src="case/img/sc-home.webp" alt="Home screen with protein and calories left today" loading="lazy" decoding="async"></span><span class="ph front" style="--l:36%;--t:9%;--r:0deg"><img src="case/img/sc-plate.webp" alt="A dinner plate with dal, eggs and rotis" loading="lazy" decoding="async"></span><img class="phulka" src="case/img/phulka.webp" alt="Phulka, the waving roti who lives in the app" loading="lazy"></div>
+            <div class="pic"><img src="work/sculpt.webp?v=106" data-dark="work/sculpt-dark.webp?v=108" alt="Two Sculpt screens: a dinner plate with dal, eggs and rotis, and three dishes you can cook from what you have"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
-        <li class="folder f-snap" style="--x:24%">
+        <li class="folder" style="--x:24%">
           <button class="tab" type="button" tabindex="-1" data-n="02"><span class="tn">Snapdoor</span></button>
           <div class="body">
             <div class="meta">
               <h3>Snapdoor</h3>
-              <p class="one">A redesign of the step-by-step tool people use to list and sell a home. Three rounds, tested each time.</p>
-              <ul class="rows"><li><span>Industry</span><span>Real estate</span></li><li><span>Platform</span><span>Web app (PWA)</span></li><li><span>Result</span><span>+24% conversions, −35% bounce</span></li></ul>
+              <p class="one">A redesign of the tool real estate agents use to track every deal. Conversions went up 24%.</p>
+              <ul class="rows"><li><span>Industry</span><span>Real estate</span></li><li><span>Platform</span><span>Web app (PWA)</span></li></ul>
               <div class="act"><a class="pill dark" href="snapdoor.html">Read the case study</a></div>
             </div>
-            <div class="pic"><span class="win old"><img src="case/img/sd-old.webp" alt="The old Snapdoor screen with thirteen unlabelled dots" loading="lazy"></span><span class="win"><img src="case/img/sd-new.webp" alt="The redesigned Snapdoor screen with labelled steps" loading="lazy"></span></div>
+            <div class="pic"><img src="work/snapdoor.webp" data-dark="work/snapdoor-dark.webp?v=108" alt="Snapdoor seller flow in a browser window"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
-        <li class="folder f-trip" style="--x:48%">
+        <li class="folder" style="--x:48%">
           <button class="tab" type="button" tabindex="-1" data-n="03"><span class="tn">Tripcircle</span></button>
           <div class="body">
             <div class="meta">
               <h3>Tripcircle</h3>
               <p class="one">A family safety app with live location and an SOS button.</p>
-              <ul class="rows"><li><span>Industry</span><span>Lifestyle</span></li><li><span>Platform</span><span>Mobile app</span></li><li><span>My part</span><span>Structure, onboarding</span></li></ul>
+              <ul class="rows"><li><span>Industry</span><span>Lifestyle</span></li><li><span>Platform</span><span>Mobile app</span></li></ul>
               <div class="act"><a class="pill dark" href="tripcircle.html">Read the case study</a></div>
             </div>
-            <div class="pic"><span class="ph " style="--l:3%;--t:26%"><img src="case/img/tc-home.webp" alt="Family members on a live map" loading="lazy" decoding="async"></span><span class="ph " style="--l:69%;--t:26%"><img src="case/img/tc-sos3.webp" alt="SOS sent, with buttons for I am safe and call 911" loading="lazy" decoding="async"></span><span class="ph front" style="--l:36%;--t:9%"><img src="case/img/tc-sos2.webp" alt="SOS countdown at 29 seconds" loading="lazy" decoding="async"></span></div>
+            <div class="pic"><img src="work/tripcircle.webp" data-dark="work/tripcircle-dark.webp?v=108" alt="Two Tripcircle screens: family members on a map, and how SOS works"></div>
           </div>
         </li>
         <li class="gap" aria-hidden="true"></li>
-        <li class="folder f-gust" style="--x:72%">
+        <li class="folder" style="--x:72%">
           <button class="tab" type="button" tabindex="-1" data-n="04"><span class="tn">Gust</span></button>
           <div class="body">
             <div class="meta">
@@ -1039,7 +1024,7 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
               <ul class="rows"><li><span>Industry</span><span>Health and wellness</span></li><li><span>Platform</span><span>Mobile app</span></li></ul>
               <div class="act"><a class="pill dark" href="https://www.behance.net/gallery/166299089/Gust-Fitness-Tracker-App" target="_blank" rel="noopener">See it on Behance</a></div>
             </div>
-            <div class="pic"><span class="ph " style="--l:14%;--t:24%"><img src="case/img/gust1.webp" alt="Choosing a main goal" loading="lazy" decoding="async"></span><span class="ph front" style="--l:52%;--t:9%"><img src="case/img/gust2.webp" alt="Calories, water and distance for the day" loading="lazy" decoding="async"></span></div>
+            <div class="pic"><img src="work/gust.webp" data-dark="work/gust-dark.webp?v=108" alt="Gust Fitness tracker screens"></div>
           </div>
         </li>
         <li class="hold" aria-hidden="true"></li>
@@ -1429,9 +1414,9 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
   // the name: each letter swaps for one of his things when the pointer comes near (on phones, once on load)
   const nameW = document.querySelector('.hero h1 .w.accent');
   if (nameW && !reduce) {
-    const pics = ['bike', 'chai', 'laptop', 'headphones', 'backpack', 'helmet', 'pencil'];
+    const pics = ['bike', 'chai', 'laptop', 'headphones', 'backpack', 'pencil', 'helmet'];
     const R = (a, b) => a + Math.random() * (b - a);
-    const cells = [...nameW.querySelectorAll('.l')].map((l, i) => {
+    const cells = [...nameW.closest('.grp').querySelectorAll('.l')].map((l, i) => {
       const ch = l.textContent, c = document.createElement('span'), g = document.createElement('i'), o = document.createElement('span');
       c.className = 'pc'; g.className = 'pg'; g.textContent = ch; o.className = 'po';
       o.style.backgroundImage = 'url(pop/' + pics[i % pics.length] + '.webp?v=106)';
@@ -1441,19 +1426,19 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
     });
     const h1 = nameW.closest('h1'), hs = document.querySelector('.hn .hs');
     // the word is centred, so it grows by half its extra width on the left: move the hearts that much (plus a little room)
-    const push = () => { if (!hs) return; let d = 0, any = false; cells.forEach(k => { if (k.on) { any = true; d += k.w0 - k.w0; } });
+    const push = () => { if (!hs) return; let d = 0, any = false; cells.forEach(k => { if (k.on) { any = true; d += Math.max(k.w0, tile * .96) - k.w0; } });
       const px = any ? d / 2 + tile * .08 : 0; hs.style.setProperty('--push', px.toFixed(2) + 'px'); hs.style.setProperty('--k', tile ? Math.min(1, px / (tile * .7)).toFixed(3) : 0); };
     let tile = 0, intro = true;
     const measure = () => {
-      const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .62;
-      cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? k.w0 : k.w0).toFixed(2) + 'px'); });
+      const fs = parseFloat(getComputedStyle(h1).fontSize); tile = fs * .78;
+      cells.forEach(k => { k.c.style.removeProperty('--w'); k.w0 = k.c.getBoundingClientRect().width; k.c.style.setProperty('--w', (k.on ? Math.max(k.w0, tile * .96) : k.w0).toFixed(2) + 'px'); });
       h1.style.setProperty('--tile', tile.toFixed(2) + 'px'); push();
     };
     const on = k => {
       if (k.on) return; k.on = true; k.out = 0;
       k.o.style.setProperty('--r', R(-9, 9).toFixed(1) + 'deg'); k.o.style.setProperty('--r0', R(-40, 40).toFixed(1) + 'deg');
       k.o.style.setProperty('--rx', R(38, 74).toFixed(0) + 'deg'); k.o.style.setProperty('--rise', R(.16, .42).toFixed(3) + 'em');
-      k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.add('on'); push();
+      k.c.style.setProperty('--w', Math.max(k.w0, tile * .96).toFixed(2) + 'px'); k.c.classList.add('on'); push();
       if (!intro && window.sfx) sfx.boop(470 + cells.indexOf(k) * 45);
     };
     const off = k => { if (!k.on) return; k.on = false; k.out = 0; k.c.style.setProperty('--w', k.w0.toFixed(2) + 'px'); k.c.classList.remove('on'); push(); };
@@ -1462,7 +1447,7 @@ html[data-theme=dark] .word-mark.lit{display:block;opacity:0;color:#ffe6a6;text-
     if (fine) {
       let px = -9999, py = -9999, raf = 0;
       const tick = () => {
-        raf = 0; if (intro) return; const now = performance.now(), rad = tile / .62 * .45;
+        raf = 0; if (intro) return; const now = performance.now(), rad = tile / .78 * .45;
         let busy = false;
         cells.forEach(k => {
           const b = k.c.getBoundingClientRect(), near = Math.hypot(b.left + b.width / 2 - px, b.top + b.height / 2 - py) < rad;
@@ -1589,7 +1574,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d'), hint = document.getElementById('hint');
     // phones get frames cropped to the part of the picture they show (about half the memory and download)
     let phone, CX, CW, dir, gen = 0;
-    const mode = () => { phone = innerWidth <= 600; CX = phone ? 360 : 0; CW = phone ? 820 : SW; dir = phone ? 'hero-m/' : 'hero/'; };
+    const mode = () => { phone = innerWidth <= 600; CX = phone ? 360 : 0; CW = phone ? 820 : SW; const dk = document.documentElement.dataset.theme === 'dark'; dir = phone ? (dk ? 'hero-nm/' : 'hero-m/') : (dk ? 'hero-n/' : 'hero/'); };
     mode();
     const frames = new Array(N); let want = 0, drawn = '', cssW = 0, cssH = 0;
     const size = () => {
@@ -1687,6 +1672,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
     setTimeout(() => { ready = true; }, 700);
     addEventListener('resize', () => { if ((innerWidth <= 600) === phone) return; gen++; mode(); frames.fill(undefined); drawn = ''; shot.classList.remove('live'); cssW = 0; const k = Math.floor(want); load(k).then(() => { size(); rest(); }); });
+    addEventListener('themechange', () => { const was = dir; mode(); if (dir === was) return; gen++; frames.fill(undefined); shot.querySelector('.poster').src = dir.replace('hero-nm', 'hero-n').replace('hero-m', 'hero') + '001.webp?v=200'; const k = Math.floor(want), g = gen; load(k).then(() => { if (g === gen) { drawn = ''; draw(want); rest(); } }); });
     window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
     addEventListener('resize', size);
   })();
