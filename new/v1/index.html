@@ -1595,7 +1595,9 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     const N = 63, pad = n => String(n).padStart(3, '0'), SW = 1600, SH = 900;
     const shot = document.getElementById('shot'), cv = document.getElementById('herocanvas'), ctx = cv.getContext('2d'), hint = document.getElementById('hint');
     // phones get frames cropped to the part of the picture they show (about half the memory and download)
-    const phone = innerWidth <= 600, CX = phone ? 360 : 0, CW = phone ? 820 : SW, dir = phone ? 'hero-m/' : 'hero/';
+    let phone, CX, CW, dir, gen = 0;
+    const mode = () => { phone = innerWidth <= 600; CX = phone ? 360 : 0; CW = phone ? 820 : SW; dir = phone ? 'hero-m/' : 'hero/'; };
+    mode();
     const frames = new Array(N); let want = 0, drawn = '', cssW = 0, cssH = 0;
     const size = () => {
       const r = shot.getBoundingClientRect(); if (Math.abs(r.width - cssW) < 1 && Math.abs(r.height - cssH) < 1) return;
@@ -1622,8 +1624,9 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
     };
     // each frame is fully decoded before it's ever drawn, and kept decoded, so a fast scroll never waits on a decode
     const load = i => new Promise(res => {
+      const g = gen;
       const im = new Image(); im.src = dir + pad(i + 1) + '.webp?v=200';
-      im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { frames[i] = bm; }, () => {})
+      im.decode().then(() => window.createImageBitmap ? createImageBitmap(im).catch(() => im) : im).then(bm => { if (g === gen) frames[i] = bm; }, () => {})
         .finally(() => { if (i === 0 || Math.floor(want) === i || Math.floor(want) === i - 1) { drawn = ''; draw(want); } res(); });
     });
     if (reduce || !window.gsap || !window.ScrollTrigger) {
@@ -1687,6 +1690,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
         kick(); },
       onLeave: () => { if (ready && !window.__navJump && pos < N - 1.5) { hold(true); kick(); } } });
     setTimeout(() => { ready = true; }, 700);
+    addEventListener('resize', () => { if ((innerWidth <= 600) === phone) return; gen++; mode(); frames.fill(undefined); drawn = ''; shot.classList.remove('live'); cssW = 0; const k = Math.floor(want); load(k).then(() => { size(); rest(); }); });
     window.__hero = { st, get pos() { return pos; }, get target() { return target; }, get held() { return !!held; }, get boost() { return boost; } };
     addEventListener('resize', size);
   })();
@@ -1779,7 +1783,7 @@ rings(); if (window.ResizeObserver) { const ro = new ResizeObserver(rings); docu
       fi.setAttribute('href', map); fe.setAttribute('href', edge); bar.classList.add('lens');
     };
     const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = "top docked"; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const r = c.getBoundingClientRect(), w = r.width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); if (lens) lensMap(Math.ceil(w), Math.round(r.height)); };
-    measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+    measure(); let mT; addEventListener('resize', () => { measure(); clearTimeout(mT); mT = setTimeout(measure, 400); }); addEventListener('load', () => setTimeout(measure, 300)); if (document.fonts) document.fonts.ready.then(measure);
     let docked = false;
     const check = () => { const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle("docked", docked); } };
     addEventListener('scroll', check, {passive:true}); check();
